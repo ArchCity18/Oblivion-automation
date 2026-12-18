@@ -360,3 +360,4 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #93
 .pricing-three .price-card{grid-template-rows:24px 36px 78px auto auto auto 1fr auto}
 .pricing-three .scope-price{font-size:19px;line-height:1.3}
 .pricing-three .price-note{font-size:13px;line-height:1.5;color:#5b6b78;margin:4px 0 10px;min-height:60px}
+.pricing-grid.pricing-three{margin-inline:auto;width:100%}
