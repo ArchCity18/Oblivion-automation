@@ -132,3 +132,27 @@ html,body{overflow-x:clip}
   .pricing-three .price-card>p{min-height:0}
   .pricing-three .price-more{min-height:0}
 }
+
+/* n8n-style clarity pass: workflow canvas strip under the hero. */
+.hero-proof{flex-wrap:wrap;gap:8px 22px}
+.workflow-strip{margin-top:44px;padding:26px 0 6px;border-top:1px solid #172f4226}
+.workflow-strip-label{display:block;margin-bottom:18px;color:#934533;font:700 12px Montserrat,Arial,sans-serif;letter-spacing:.09em}
+.workflow-nodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none}
+.workflow-nodes li{position:relative;padding:16px 18px 16px 20px;border:1px solid #172f4226;border-left:0;background:#fffaf2}
+.workflow-nodes li:first-child{border-left:1px solid #172f4226;border-radius:6px 0 0 6px}
+.workflow-nodes li:last-child{border-radius:0 6px 6px 0}
+.workflow-nodes li:not(:last-child):after{position:absolute;z-index:2;top:50%;right:-11px;width:20px;height:20px;border:1px solid #172f4233;border-radius:50%;background:#f3eee4;color:#934533;content:"→";font-size:12px;line-height:19px;text-align:center;transform:translateY(-50%)}
+.workflow-nodes b{display:block;color:#172f42;font:600 16px/1.35 Montserrat,Arial,sans-serif}
+.workflow-nodes small{display:block;margin-top:4px;color:#526273;font:400 13px/1.45 Montserrat,Arial,sans-serif}
+.workflow-nodes .node-human{background:#172f42;border-color:#172f42}
+.workflow-nodes .node-human b{color:#fffaf2}
+.workflow-nodes .node-human small{color:#e9c9b8}
+.workflow-strip-note{margin:18px 0 0;color:#435967;font:400 15px/1.6 Montserrat,Arial,sans-serif}
+.workflow-strip-note a{color:#934533;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){
+  .workflow-nodes{grid-template-columns:1fr}
+  .workflow-nodes li{border-left:1px solid #172f4226;border-top:0;border-radius:0}
+  .workflow-nodes li:first-child{border-top:1px solid #172f4226;border-radius:6px 6px 0 0}
+  .workflow-nodes li:last-child{border-radius:0 0 6px 6px}
+  .workflow-nodes li:not(:last-child):after{top:auto;right:18px;bottom:-11px;content:"↓";transform:none}
+}

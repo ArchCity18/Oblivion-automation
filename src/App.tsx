@@ -133,14 +133,24 @@ export default function App() {
     <main id="main-content">
       <section className="hero"><div className="hero-glow" /><div className="container hero-grid">
         <motion.div className="hero-copy" initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>
-          <div className="eyebrow"><span className="hero-wordmark">OBLIVION AUTOMATION</span><span aria-hidden="true">/</span> FOR SMALL TEAMS WITH FULL DAYS</div>
+          <div className="eyebrow"><span className="hero-wordmark">OBLIVION AUTOMATION</span><span aria-hidden="true">/</span> CUSTOMER ENQUIRY AUTOMATION FOR SMALL TEAMS IN GHANA</div>
           <h1>Reply to the next customer,<br /><span className="hero-accent">while you’re with this one.</span></h1>
-          <p className="hero-lead">When calls run over or the team is serving someone, enquiries can slip through. We set up helpful first replies and clear handoffs, while your team stays in charge of decisions that need a person.</p>
+          <p className="hero-lead">For clinics, dispatch teams and agencies whose enquiries arrive while everyone is busy. We build one workflow at a time: every message classified, a reply drafted from information you approve, and nothing sent until your team says yes.</p>
           <div className="hero-actions"><a className="button button-primary" href="#sandbox" onClick={pulse}>Try a sample enquiry <span>↓</span></a><a className="button button-quiet" href={whatsappHref} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp <span>↗</span></a></div>
-          <ul className="hero-proof" aria-label="How the service works"><li><span className="hero-check" aria-hidden="true">✓</span>Answers use information you approve</li><li><span className="hero-check" aria-hidden="true">✓</span>Your team handles the exceptions</li></ul>
+          <ul className="hero-proof" aria-label="How the service works"><li><span className="hero-check" aria-hidden="true">✓</span>Answers use information you approve</li><li><span className="hero-check" aria-hidden="true">✓</span>Your team handles the exceptions</li><li><span className="hero-check" aria-hidden="true">✓</span>Urgent cases go straight to a person</li></ul>
         </motion.div>
         <div className="hero-visual"><div className="visual-meta"><span><i className="pulse-dot" /> HERE WHEN YOU NEED A HAND</span><span>YOUR TEAM STAYS IN CONTROL</span></div><div className="scene-wrap agent-scene" aria-hidden="true">{showHeroScene ? <Suspense fallback={<SceneFallback />}><NeuralRouter pulseKey={0} /></Suspense> : <SceneFallback />}</div><div className="visual-foot"><span>A QUICK, HELPFUL FIRST REPLY</span><span>YOUR TEAM CAN TAKE IT FROM HERE</span></div></div>
-      </div><nav className="container trust-strip journey-nav" aria-label="Explore Oblivion Automation"><a href="#sandbox"><span>01</span><b>Try the demo</b><i>↘</i></a><a href="#services"><span>02</span><b>Find your task</b><i>↘</i></a><a href="#pricing"><span>03</span><b>See how we work</b><i>↘</i></a><a href="#contact"><span>04</span><b>Talk it through</b><i>↘</i></a></nav></section>
+      </div><div className="container workflow-strip" aria-label="How an enquiry moves through Oblivion Automation">
+          <span className="workflow-strip-label">ONE ENQUIRY, END TO END</span>
+          <ol className="workflow-nodes">
+            <li><b>Enquiry arrives</b><small>WhatsApp or form</small></li>
+            <li><b>Classified</b><small>Intent + urgency</small></li>
+            <li><b>Draft prepared</b><small>Approved facts only</small></li>
+            <li className="node-human"><b>You approve</b><small>Nothing sends without you</small></li>
+            <li><b>Lead logged</b><small>Follow-up ready</small></li>
+          </ol>
+          <p className="workflow-strip-note">Built for dental &amp; medical clinics, logistics &amp; dispatch, and real estate agencies — <a href="#sandbox">try the sample</a> or <a href="#services">find your task</a>.</p>
+        </div></section>
 
       <motion.section className="sandbox section" id="sandbox" {...fade(Boolean(reduced))}><div className="container"><div className="section-heading"><div><span className="kicker">A CUSTOMER MESSAGE, STEP BY STEP</span><h2>Try a question.<br /><span>See how the team gets it.</span></h2></div><p>Choose a business, use a sample or write your own message. This is an on-page demonstration using example rules. It is not connected to live AI, WhatsApp, a CRM or a calendar. Nothing is sent or saved.</p></div>
         <div className="sandbox-window"><div className="window-bar"><div className="window-brand"><span className="window-mark">O</span> YOUR CUSTOMER CONVERSATION</div><div className="window-live"><i className="pulse-dot" /> INTERACTIVE SAMPLE</div></div>
