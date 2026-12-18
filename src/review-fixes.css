@@ -289,3 +289,14 @@ html,body{overflow-x:clip}
 }
 @media(prefers-reduced-motion:reduce){.workflow-step{opacity:1;animation:none}.workflow-node,.workflow-link,.workflow-subs span{animation:none}}
 .workflows .section-heading p{margin-inline:auto;text-align:center}
+
+/* Pricing alignment pass + anchor offset under floating nav. */
+section[id]{scroll-margin-top:110px}
+.pricing-three .price-card{display:grid;grid-template-rows:24px 36px 78px 34px auto 1fr auto;align-content:start}
+.pricing-three .plan-label{display:flex;align-items:center}
+.pricing-three .price-card h3{display:flex;align-items:center;margin:0}
+.pricing-three .price-card>p{margin:0;display:flex;align-items:flex-start}
+.pricing-three .scope-price{display:flex;align-items:center;margin:0}
+.pricing-three .price-more{margin:0}
+.pricing-three .price-factors{align-self:end;margin-top:26px}
+.pricing-three .price-card .button{align-self:end;margin-top:26px}
