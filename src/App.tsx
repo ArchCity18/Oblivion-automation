@@ -100,6 +100,37 @@ function IndustryWorkflows() {
   </div></section>
 }
 
+
+const trustPoints = [
+  { title:'Full visibility on every enquiry', body:'Watch each message move through the workflow, or open any past enquiry and see exactly what was checked, drafted and approved.', note:['WHAT DID IT DO?','Checked your approved price list twice before drafting.'] },
+  { title:'Rules around every reply', body:'Structured classification, approved facts only, and human approval before anything reaches the customer. No invented prices, no silent sends.', note:["WHAT DIDN'T IT DO?",'Quote a discount. That needs the owner, so it asked first.'] },
+  { title:'Urgent means a person, fast', body:'Pain, complaints and anything ambiguous escalate to your team immediately with the full context attached — never a generic bot answer.', note:['ESCALATED IN 40 SECONDS','Severe pain flagged. Reception alerted with the summary.'] },
+] as const
+function TrustSection() {
+  const [active, setActive] = useState(0)
+  const point = trustPoints[active]
+  return <section className="trust section" id="trust"><div className="container trust-grid">
+    <div className="trust-copy">
+      <span className="kicker">SEE + UNDERSTAND + TRUST</span>
+      <h2>See every decision.<br />Approve every reply.</h2>
+      <p className="trust-lead">Every enquiry is classified, drafted from information you approve, and held for a person when it matters.</p>
+      <div className="trust-accordions">{trustPoints.map((t, i) => <div key={t.title} className={`trust-item${i === active ? ' active' : ''}`}><button type="button" aria-expanded={i === active} onClick={() => setActive(i)}>{t.title}<span aria-hidden="true">{i === active ? '−' : '+'}</span></button>{i === active && <p>{t.body}</p>}</div>)}</div>
+    </div>
+    <div className="trust-canvas" aria-label="Example workflow run showing checks and human approval">
+      <div className="trust-note trust-note-top" key={point.note[0]}><small>{point.note[0]}</small><p>{point.note[1]}</p></div>
+      <div className="trust-flow">
+        <div className="trust-node trust-step-1"><span aria-hidden="true">✉</span><b>New enquiry</b><small>WhatsApp</small><i className="trust-check" aria-hidden="true">✓</i></div>
+        <span className="trust-link" aria-hidden="true" />
+        <div className="trust-node trust-node-wide trust-step-2"><span aria-hidden="true">✳</span><b>Classify &amp; draft</b><small>Approved facts only</small><i className="trust-check" aria-hidden="true">✓</i></div>
+        <span className="trust-link" aria-hidden="true" />
+        <div className="trust-node trust-node-final trust-step-3"><span aria-hidden="true">✋</span><b>Ask the owner</b><small>Approve · edit · take over</small><i className="trust-check" aria-hidden="true">✓</i></div>
+      </div>
+      <div className="trust-subs" aria-hidden="true"><span>✓ Approved facts</span><span>✓ Calendar</span><span>✓ Lead log</span><span className="trust-sub-held">Held: discounts &amp; promises</span></div>
+      <p className="trust-caption">A run, replayed. Green means checked. Held means a person decides.</p>
+    </div>
+  </div></section>
+}
+
 export default function App() {
   const reduced = useReducedMotion()
   const [showHeroScene, setShowHeroScene] = useState(false)
@@ -223,6 +254,7 @@ export default function App() {
       <FounderSection />
 
       <IndustryWorkflows />
+      <TrustSection />
       <motion.section className="services section" id="services" {...fade(Boolean(reduced))}><div className="container"><div className="section-heading centered"><span className="kicker">THE WORK WE CAN TAKE OFF YOUR PLATE</span><h2>Five useful places<br />to begin.</h2><p>Choose the task that sounds familiar. Open a service for the details; you don’t need to understand all five to get started.</p></div><div className="service-grid">{offers.map(offer => <motion.article className="service-card service-detail-card" key={offer.n} {...(!reduced ? { whileHover: { y: -3, transition: { duration: .2 } } } : {})}><div className="service-top"><span className="service-no">{offer.n} / SERVICE</span></div><h3>{offer.title}</h3><p className="service-summary">{offer.problem}</p><details className="service-more"><summary>How it could work <span aria-hidden="true">＋</span></summary><dl className="service-details"><div><dt>How it works</dt><dd>{offer.works}</dd></div><div><dt>What improves</dt><dd>{offer.gain}</dd></div><div><dt>Where a person steps in</dt><dd>{offer.human}</dd></div></dl><div className="service-flow" role="img" aria-label={`Example process: ${offer.flow}`}>{offer.flow.split(' → ').map((step, j) => <span key={step}>{j > 0 && <i aria-hidden="true">→</i>}{step}</span>)}</div></details><button type="button" className="service-link" onClick={() => openAudit(offer.title)}>Talk through this task <span>↗</span></button></motion.article>)}</div></div></motion.section>
 
       <PricingSection openAudit={openAudit} reducedMotion={Boolean(reduced)} />

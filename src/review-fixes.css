@@ -316,3 +316,44 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #93
 .price-card,.service-card{transition:transform .25s ease,box-shadow .25s ease}
 .price-card:hover{transform:translateY(-4px);box-shadow:0 24px 50px #1732491f}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.price-card:hover{transform:none}}
+
+/* Trust section — accordions + replayed run canvas. */
+.trust-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:center}
+.trust-copy h2{font:600 clamp(36px,4.4vw,56px)/1.08 Montserrat,Arial,sans-serif;letter-spacing:-.045em;color:#173249;margin:14px 0}
+.trust-lead{color:#43586a;line-height:1.65;max-width:460px}
+.trust-accordions{margin-top:30px;border-top:1px solid #17324926}
+.trust-item{border-bottom:1px solid #17324926}
+.trust-item button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:20px 2px;font:600 19px Montserrat,Arial,sans-serif;color:#173249;cursor:pointer;text-align:left;min-height:44px}
+.trust-item button span{color:#934533;font-size:22px}
+.trust-item p{margin:0 0 20px;color:#43586a;line-height:1.65;max-width:480px;animation:workflow-in .45s ease}
+.trust-canvas{background:#10151c;background-image:radial-gradient(#ffffff26 1px,transparent 1px);background-size:22px 22px;border-radius:28px;padding:clamp(26px,3.4vw,46px);color:#f7f1e6;box-shadow:0 30px 70px #17324933;overflow:hidden}
+.trust-note{background:#2a2f38;border-radius:14px;padding:14px 18px;max-width:340px;margin:0 auto 34px;animation:workflow-in .5s ease}
+.trust-note small{font:700 10px Montserrat,Arial,sans-serif;letter-spacing:.14em;color:#9fb3c4}
+.trust-note p{margin:6px 0 0;font-size:14px;line-height:1.5}
+.trust-flow{display:flex;align-items:center;justify-content:center}
+.trust-node{position:relative;background:#1d242e;border:2px solid #3a4656;border-radius:18px;padding:18px 14px;width:150px;text-align:center;animation:trust-run 9s ease-in-out infinite}
+.trust-node-wide{width:180px}
+.trust-node-final{background:#934533;border-color:#934533}
+.trust-step-2{animation-delay:1.4s}
+.trust-step-3{animation-delay:2.8s}
+.trust-node span{display:block;font-size:22px;margin-bottom:8px}
+.trust-node b{display:block;font:600 14px Montserrat,Arial,sans-serif}
+.trust-node small{display:block;margin-top:4px;color:#9fb3c4;font-size:11px}
+.trust-node-final small{color:#f3d9cf}
+.trust-check{position:absolute;right:-9px;bottom:-9px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#35c759;color:#fff;font-size:13px;font-style:normal;opacity:0;animation:trust-check-in 9s ease-in-out infinite}
+.trust-step-2 .trust-check{animation-delay:1.4s}
+.trust-step-3 .trust-check{animation-delay:2.8s}
+.trust-link{width:36px;height:2px;flex:none;background:repeating-linear-gradient(90deg,#35c759 0 6px,transparent 6px 12px);background-size:24px 2px;animation:canvas-flow 1.1s linear infinite}
+.trust-subs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px}
+.trust-subs span{border:1px dashed #35c75988;color:#b9e8c6;border-radius:999px;padding:7px 15px;font:600 11px Montserrat,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.trust-subs .trust-sub-held{border-color:#e8a58c88;color:#f3d9cf}
+.trust-caption{text-align:center;color:#9fb3c4;font-size:13px;margin:24px 0 0}
+@keyframes trust-run{0%,12%,100%{border-color:#3a4656;box-shadow:none}20%,55%{border-color:#35c759;box-shadow:0 0 0 3px #35c75933,0 18px 36px #00000055}}
+@keyframes trust-check-in{0%,14%,100%{opacity:0;transform:scale(.5)}22%,60%{opacity:1;transform:scale(1)}}
+@media(max-width:1000px){.trust-grid{grid-template-columns:1fr}.trust-node{width:132px}.trust-node-wide{width:152px}}
+@media(max-width:640px){
+  .trust-flow{flex-direction:column}
+  .trust-node,.trust-node-wide{width:min(300px,80vw)}
+  .trust-link{width:2px;height:28px;background:repeating-linear-gradient(180deg,#35c759 0 6px,transparent 6px 12px);background-size:2px 24px;animation:canvas-flow-v 1.1s linear infinite}
+}
+@media(prefers-reduced-motion:reduce){.trust-node,.trust-check,.trust-link,.trust-note,.trust-item p{animation:none}.trust-check{opacity:1}}
