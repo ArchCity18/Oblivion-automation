@@ -26,17 +26,18 @@ export const founder = {
 export const pricingPlans = [
   {
     id: 'starter',
-    eyebrow: 'START SMALL',
+    eyebrow: 'FOUNDING PILOT',
     title: 'First workflow',
     suitableFor:
       'One enquiry workflow, scoped and reviewed with your team before anything goes live.',
-    fromPrice: '',
-    currency: 'GH₵',
-    featuredReason: '',
+    priceLine: 'GH₵500 setup + GH₵300/month',
+    priceNote: 'Founding price while we build our first case studies. Standard setup from GH₵1,800 after the founding places fill.',
+    featuredReason: 'Best first step',
     includes: [
       'One customer-enquiry workflow',
       'Replies based on information you approve',
       'Human handoff for exceptions',
+      'Monthly tuning and support included in care plan',
       'Handover notes for your team',
     ],
   },
@@ -46,12 +47,13 @@ export const pricingPlans = [
     title: 'Guided pilot',
     suitableFor:
       'A short pilot on real enquiries, with human approval while accuracy is proven.',
-    fromPrice: '',
-    currency: 'GH₵',
-    featuredReason: 'Best first step',
+    priceLine: 'From GH₵3,500 setup + GH₵500/month',
+    priceNote: 'For teams that want lead capture, calendar checks and staff handoff from day one.',
+    featuredReason: '',
     includes: [
       'Everything in First workflow',
       'Lead summary for follow-up',
+      'Calendar or availability checks',
       'Review of sample replies with your team',
       'Adjustments during the pilot',
     ],
@@ -62,8 +64,8 @@ export const pricingPlans = [
     title: 'Operations support',
     suitableFor:
       'Additional workflows once the first one is earning its keep.',
-    fromPrice: '',
-    currency: 'GH₵',
+    priceLine: 'From GH₵800/month',
+    priceNote: 'Ongoing tuning, new flows and a monthly review of what the workflow handled.',
     featuredReason: '',
     includes: [
       'Additional agreed workflows',

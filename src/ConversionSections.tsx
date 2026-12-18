@@ -21,15 +21,15 @@ export function FounderSection() {
 }
 
 export function PricingSection({ openAudit, reducedMotion }: { openAudit: (topic: string) => void; reducedMotion: boolean }) {
-  return <motion.section className="pricing section" id="pricing" initial={reducedMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reducedMotion ? 0 : 0.5 }}><div className="container"><div className="section-heading centered"><span className="kicker">A SCOPE WE AGREE BEFORE WORK STARTS</span><h2>Small first step.<br /><span>Room to build on it.</span></h2><p>Tell us what you need. We’ll outline the work, quote it clearly and talk through support before anything begins.</p></div>
+  return <motion.section className="pricing section" id="pricing" initial={reducedMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reducedMotion ? 0 : 0.5 }}><div className="container"><div className="section-heading centered"><span className="kicker">A SCOPE WE AGREE BEFORE WORK STARTS</span><h2>Small first step.<br /><span>Room to build on it.</span></h2><p>Honest cedis, no surprises. Founding pilot places are limited to our first three clients — after that, standard pricing applies.</p></div>
     <div className="pricing-grid pricing-three">{pricingPlans.map((plan: Plan) => <article className={`price-card${plan.featuredReason ? ' price-featured' : ''}`} key={plan.id}>
       {plan.featuredReason && <span className="featured-ribbon">{plan.featuredReason}</span>}<span className="plan-label">{plan.eyebrow}</span><h3>{plan.title}</h3><p>{plan.suitableFor}</p>
-      <div className="scope-price">{plan.fromPrice ? `From ${plan.currency} ${plan.fromPrice}` : 'Request a quote'}</div>
+      <div className="scope-price">{plan.priceLine}</div><p className="price-note">{plan.priceNote}</p>
       <details className="price-more"><summary>Scope details</summary><ul>{plan.includes.map((item: string) => <li key={item}>{item}</li>)}</ul></details>
-      {!plan.fromPrice && <div className="price-factors"><strong>What affects the price</strong><ul><li>Number of workflows</li><li>Channels connected</li><li>Languages required</li><li>Support level</li></ul></div>}
+      <div className="price-factors"><strong>What affects the price</strong><ul><li>Number of workflows</li><li>Channels connected</li><li>Languages required</li><li>Support level</li></ul></div>
       <button type="button" className={`button ${plan.featuredReason ? 'button-primary' : 'button-quiet'} full`} onClick={() => openAudit(plan.title)}>Request a quote <span aria-hidden="true">↗</span></button>
     </article>)}</div>
-    <p className="pricing-note">Every quote explains the deliverables, assumptions, handover and optional maintenance. No automatic booking or external connection is implied.</p>
+    <p className="pricing-note">Prices in Ghana cedis. 50% to start, 50% on handover. Meta WhatsApp and AI usage fees are separate and itemised in your written quote after a free audit — the quote fixes the final figure before work begins.</p>
     <p className="conversation-note">Typical first conversation: 15 minutes on WhatsApp. No obligation.</p>
   </div></motion.section>
 }

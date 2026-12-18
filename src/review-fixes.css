@@ -357,3 +357,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #93
   .trust-link{width:2px;height:28px;background:repeating-linear-gradient(180deg,#35c759 0 6px,transparent 6px 12px);background-size:2px 24px;animation:canvas-flow-v 1.1s linear infinite}
 }
 @media(prefers-reduced-motion:reduce){.trust-node,.trust-check,.trust-link,.trust-note,.trust-item p{animation:none}.trust-check{opacity:1}}
+.pricing-three .price-card{grid-template-rows:24px 36px 78px auto auto auto 1fr auto}
+.pricing-three .scope-price{font-size:19px;line-height:1.3}
+.pricing-three .price-note{font-size:13px;line-height:1.5;color:#5b6b78;margin:4px 0 10px;min-height:60px}
