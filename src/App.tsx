@@ -77,6 +77,29 @@ function WorkflowCanvas() {
   </div>
 }
 
+
+const industryWorkflows = [
+  { id:'clinic', tab:'Dental & Medical Clinic', title:'The 9pm tooth-pain message, handled before morning.', nodes:[['✉','Patient messages','WhatsApp · 9:04pm'],['✓','Check approved info','Hours · services · rules'],['✳','Classify urgency','Pain level + intent'],['✎','Draft reply','Next open slot offered'],['✋','Reception approves','Owner decides']], subs:['Approved facts','Calendar','Patient log'], outcome:'Urgent cases escalate to a person immediately. Routine questions get a drafted reply your receptionist approves in one tap.' },
+  { id:'logistics', tab:'Logistics & Dispatch', title:'“Where is my parcel?” answered without stopping the vans.', nodes:[['✉','Customer asks','WhatsApp · tracking'],['✓','Check dispatch sheet','Status · rider · ETA'],['✳','Classify the issue','Delay · complaint · new job'],['✎','Draft update','Clear ETA, no guessing'],['✋','Dispatcher approves','Owner decides']], subs:['Dispatch sheet','Rider list','Job log'], outcome:'Customers get honest status updates drafted from your own dispatch data — and complaints reach a person before they become public.' },
+  { id:'realestate', tab:'Real Estate Agency', title:'Viewing requests qualified while your agents are out showing homes.', nodes:[['✉','Buyer enquires','WhatsApp · listing link'],['✓','Check listings','Price · area · availability'],['✳','Qualify the buyer','Budget + timeline'],['✎','Draft viewing options','Times that fit the agent'],['✋','Agent approves','Owner decides']], subs:['Listings','Agent calendar','Lead log'], outcome:'Every enquiry captured with budget and area, viewing options drafted, and the agent walks in already knowing who is serious.' },
+] as const
+function IndustryWorkflows() {
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+  useEffect(() => { if (paused) return; const id = window.setInterval(() => setActive(a => (a + 1) % industryWorkflows.length), 7000); return () => window.clearInterval(id) }, [paused])
+  const wf = industryWorkflows[active]
+  return <section className="workflows section" id="workflows"><div className="container">
+    <div className="section-heading centered"><span className="kicker">SEE YOUR WORKFLOW</span><h2>Built for the way<br />your customers already message you.</h2><p>Pick your business. This is the exact path every enquiry takes — classified, drafted from information you approve, and sent only when your team says yes.</p></div>
+    <div className="workflow-tabs" role="tablist" aria-label="Industry workflows">{industryWorkflows.map((w, i) => <button key={w.id} type="button" role="tab" aria-selected={i === active} className={i === active ? 'active' : ''} onClick={() => { setActive(i); setPaused(true) }}>{w.tab}</button>)}</div>
+    <div className="workflow-panel" key={wf.id} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <h3>{wf.title}</h3>
+      <div className="workflow-canvas">{wf.nodes.map((n, i) => <div className="workflow-step" key={n[1]} style={{ animationDelay: `${i * 0.55}s` }}><div className={`workflow-node${i === wf.nodes.length - 1 ? ' workflow-node-final' : ''}`}><span className="workflow-node-icon" aria-hidden="true">{n[0]}</span><b>{n[1]}</b><small>{n[2]}</small></div>{i < wf.nodes.length - 1 && <span className="workflow-link" aria-hidden="true" />}</div>)}</div>
+      <div className="workflow-subs" aria-hidden="true">{wf.subs.map(s2 => <span key={s2}>{s2}</span>)}</div>
+      <p className="workflow-outcome">{wf.outcome}</p>
+    </div>
+  </div></section>
+}
+
 export default function App() {
   const reduced = useReducedMotion()
   const [showHeroScene, setShowHeroScene] = useState(false)
@@ -199,6 +222,7 @@ export default function App() {
       <ProofSection />
       <FounderSection />
 
+      <IndustryWorkflows />
       <motion.section className="services section" id="services" {...fade(Boolean(reduced))}><div className="container"><div className="section-heading centered"><span className="kicker">THE WORK WE CAN TAKE OFF YOUR PLATE</span><h2>Five useful places<br />to begin.</h2><p>Choose the task that sounds familiar. Open a service for the details; you don’t need to understand all five to get started.</p></div><div className="service-grid">{offers.map(offer => <motion.article className="service-card service-detail-card" key={offer.n} {...(!reduced ? { whileHover: { y: -3, transition: { duration: .2 } } } : {})}><div className="service-top"><span className="service-no">{offer.n} / SERVICE</span></div><h3>{offer.title}</h3><p className="service-summary">{offer.problem}</p><details className="service-more"><summary>How it could work <span aria-hidden="true">＋</span></summary><dl className="service-details"><div><dt>How it works</dt><dd>{offer.works}</dd></div><div><dt>What improves</dt><dd>{offer.gain}</dd></div><div><dt>Where a person steps in</dt><dd>{offer.human}</dd></div></dl><div className="service-flow" role="img" aria-label={`Example process: ${offer.flow}`}>{offer.flow.split(' → ').map((step, j) => <span key={step}>{j > 0 && <i aria-hidden="true">→</i>}{step}</span>)}</div></details><button type="button" className="service-link" onClick={() => openAudit(offer.title)}>Talk through this task <span>↗</span></button></motion.article>)}</div></div></motion.section>
 
       <PricingSection openAudit={openAudit} reducedMotion={Boolean(reduced)} />
