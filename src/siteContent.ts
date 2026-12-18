@@ -15,7 +15,7 @@ export const proof = {
 }
 
 export const founder = {
-  name: 'Archilles',
+  name: 'Archilles Kwame Amankwah Ahwireng',
   role: 'Founder, Oblivion Automation',
   city: 'Accra, Ghana',
   background:
