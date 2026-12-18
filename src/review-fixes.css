@@ -1,0 +1,61 @@
+/* Review fixes — imported last so these readability and usability rules win. */
+.skip-link{position:fixed;z-index:100;top:10px;left:10px;padding:11px 14px;border-radius:4px;background:#172f42;color:#fffaf2;font:600 15px Montserrat,Arial,sans-serif;transform:translateY(-160%)}
+.skip-link:focus{transform:none}
+.review-header{display:block!important;position:relative;z-index:5;border-bottom:1px solid #172f4222;background:#f3eee4}
+.review-header .site-header-inner{display:flex;min-height:68px;align-items:center;justify-content:space-between;gap:24px}
+.review-nav{display:flex;align-items:center;gap:22px;color:#30495c;font:600 15px Montserrat,Arial,sans-serif}
+.review-nav a{min-height:44px;display:inline-flex;align-items:center}
+.review-nav .site-header-cta{min-height:44px;padding-inline:17px;color:#fffaf2}
+.brand-mark{display:grid;width:36px;height:36px;flex:none;place-items:center;border:1px solid #347c78;border-radius:50%;color:#245c55;font:700 18px Montserrat,Arial,sans-serif}
+.site-footer .brand-mark{border-color:#e9ad8e;color:#fffaf2}
+.hero-copy .eyebrow{font-size:14px;line-height:1.45}
+.hero-lead{max-width:560px;color:#3f5362;font-size:16px;line-height:1.65}
+.hero-proof{font-size:15px;line-height:1.45}
+.journey-nav a{grid-template-columns:32px 1fr 14px;min-height:56px}
+.journey-nav a>span,.journey-nav a>b{font-size:14px}
+.journey-nav a>b{white-space:normal}
+.kicker,.panel-kicker,.prompt-title,.sandbox-caption,.window-brand,.window-live,.trace-id,.visual-meta,.visual-foot{font-size:12px;line-height:1.45}
+.section-heading>p{color:#435967;font-size:15px;line-height:1.65}
+.industry-tab,.prompt-button{min-height:50px;font-size:14px;line-height:1.45}
+.prompt-button{justify-content:flex-start;text-align:left}
+.sample-privacy-note{margin:9px 0 0;color:#526273;font:400 13px/1.5 Montserrat,Arial,sans-serif}
+.pipeline-step>div>b{font-size:14px;line-height:1.4}
+.pipeline-step>div>small{font-size:12px;line-height:1.45}
+.handling-result b{font-size:14px}
+.handling-result span{font-size:14px;line-height:1.55}
+.service-card h3{font-size:19px;line-height:1.4}
+.service-summary{color:#435967;font-size:15px;line-height:1.65}
+.service-more summary,.price-more summary{min-height:46px;font-size:14px}
+.service-details dt{font-size:12px}
+.service-details dd{color:#435967;font-size:14px;line-height:1.6}
+.service-flow{font-size:12px;line-height:1.55}
+.service-detail-card .service-link{min-height:44px;font-size:14px;line-height:1.4}
+.footer-bottom{font-size:13px;line-height:1.5}
+.scene-fallback{position:relative;display:grid;place-items:center;align-content:center;gap:18px;height:100%;color:#f8f3e9;font:600 13px Montserrat,Arial,sans-serif;letter-spacing:.08em}
+.scene-fallback:before,.scene-fallback:after{position:absolute;border:1px solid #7fc7ad55;border-radius:50%;content:""}
+.scene-fallback:before{width:230px;height:230px}
+.scene-fallback:after{width:330px;height:330px;border-color:#e9ad8e33}
+.fallback-core{position:relative;z-index:1;width:76px;height:76px;border:1px solid #e9ad8e;background:#17354acc;box-shadow:0 0 42px #347c7855;transform:rotate(45deg)}
+.scene-fallback span{position:relative;z-index:1}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #934533;outline-offset:3px}
+.telemetry a:focus-visible,.telemetry button:focus-visible,.site-footer a:focus-visible,.site-footer button:focus-visible{outline-color:#e9ad8e}
+@media(max-width:760px){
+  .review-nav{gap:14px}
+  .review-nav a:not(.site-header-cta){display:none}
+  .review-header .site-header-inner{min-height:62px}
+  .hero-proof{font-size:14px}
+  .journey-nav a{grid-template-columns:28px 1fr 12px;padding-inline:8px}
+  .journey-nav a>span,.journey-nav a>b{font-size:14px}
+  .service-summary,.service-details dd{font-size:14px}
+}
+@media(max-width:390px){
+  .hero-copy .eyebrow{font-size:13px}
+  .hero-lead{font-size:16px;line-height:1.55}
+  .hero-proof{font-size:14px}
+  .journey-nav a{grid-template-columns:24px 1fr 10px}
+  .journey-nav a>span,.journey-nav a>b{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

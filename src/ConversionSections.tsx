@@ -1,0 +1,70 @@
+import { useState, type FormEvent, type Ref } from 'react'
+import { motion } from 'framer-motion'
+import { contactEmail, contactWhatsAppDisplay, contactWhatsAppNumber, faqItems, founder, pricingPlans, proof } from './siteContent'
+
+type ContactProps = { intakeRef?: Ref<HTMLDivElement>; reducedMotion: boolean }
+type Plan = (typeof pricingPlans)[number]
+const waConversation = `https://wa.me/${contactWhatsAppNumber}?text=${encodeURIComponent("Hi Oblivion Automation, I'd like a 15-minute WhatsApp conversation about my business. I understand this first conversation is no-obligation.")}`
+
+export function ProofSection() {
+  if (!proof.walkthrough.url && !proof.pilotNote && !proof.quote.text) return null
+  return <section className="optional-proof section" aria-label="Proof"><div className="container proof-grid"><div><span className="kicker">A CLOSER LOOK</span><h2>See the work for yourself.</h2></div>
+    {proof.walkthrough.url && <figure className="proof-walkthrough">{proof.walkthrough.type === 'video' ? <video controls preload="metadata" src={proof.walkthrough.url} aria-label={proof.walkthrough.alt || 'Screen-recorded WhatsApp workflow walkthrough'} /> : <img src={proof.walkthrough.url} alt={proof.walkthrough.alt || 'WhatsApp workflow walkthrough'} loading="lazy" />}{proof.walkthrough.caption && <figcaption>{proof.walkthrough.caption}</figcaption>}</figure>}
+    {proof.pilotNote && <p className="proof-note">{proof.pilotNote}</p>}
+    {proof.quote.text && <blockquote className="proof-quote"><p>“{proof.quote.text}”</p>{proof.quote.attribution && <cite>{proof.quote.attribution}</cite>}</blockquote>}
+  </div></section>
+}
+
+export function FounderSection() {
+  if (!founder.name) return null
+  return <section className="founder section" aria-labelledby="founder-title"><div className={`container founder-layout${founder.photoUrl ? ' has-photo' : ' no-photo'}`}>{founder.photoUrl && <div className="founder-portrait"><img src={founder.photoUrl} alt={`Portrait of ${founder.name}`} loading="lazy" /></div>}<div><span className="kicker">WHO WE ARE</span><h2 id="founder-title">Who’s behind this</h2><h3>{founder.name}</h3>{founder.role && <p className="founder-role">{founder.role}</p>}{founder.city && <p className="founder-city">{founder.city}</p>}{founder.background && <p className="founder-background">{founder.background}</p>}</div></div></section>
+}
+
+export function PricingSection({ openAudit, reducedMotion }: { openAudit: (topic: string) => void; reducedMotion: boolean }) {
+  return <motion.section className="pricing section" id="pricing" initial={reducedMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reducedMotion ? 0 : 0.5 }}><div className="container"><div className="section-heading centered"><span className="kicker">A SCOPE WE AGREE BEFORE WORK STARTS</span><h2>Small first step.<br /><span>Room to build on it.</span></h2><p>Tell us what you need. We’ll outline the work, quote it clearly and talk through support before anything begins.</p></div>
+    <div className="pricing-grid pricing-three">{pricingPlans.map((plan: Plan) => <article className={`price-card${plan.featuredReason ? ' price-featured' : ''}`} key={plan.id}>
+      {plan.featuredReason && <span className="featured-ribbon">{plan.featuredReason}</span>}<span className="plan-label">{plan.eyebrow}</span><h3>{plan.title}</h3><p>{plan.suitableFor}</p>
+      <div className="scope-price">{plan.fromPrice ? `From ${plan.currency} ${plan.fromPrice}` : 'Request a quote'}</div>
+      <details className="price-more"><summary>Scope details</summary><ul>{plan.includes.map((item: string) => <li key={item}>{item}</li>)}</ul></details>
+      {!plan.fromPrice && <div className="price-factors"><strong>What affects the price</strong><ul><li>Number of workflows</li><li>Channels connected</li><li>Languages required</li><li>Support level</li></ul></div>}
+      <button type="button" className={`button ${plan.featuredReason ? 'button-primary' : 'button-quiet'} full`} onClick={() => openAudit(plan.title)}>Request a quote <span aria-hidden="true">↗</span></button>
+    </article>)}</div>
+    <p className="pricing-note">Every quote explains the deliverables, assumptions, handover and optional maintenance. No automatic booking or external connection is implied.</p>
+    <p className="conversation-note">Typical first conversation: 15 minutes on WhatsApp. No obligation.</p>
+  </div></motion.section>
+}
+
+export function ContactSection({ intakeRef, reducedMotion }: ContactProps) {
+  const [form, setForm] = useState({ businessName: '', email: '', phone: '', businessActivity: '', automationNeeds: '' })
+  const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState('')
+  const [copied, setCopied] = useState<'email' | 'whatsapp' | null>(null)
+  const [copyFailed, setCopyFailed] = useState(false)
+  const briefText = `Business: ${form.businessName}\nEmail: ${form.email || 'Not provided'}\nPhone: ${form.phone || 'Not provided'}\nWhat we do: ${form.businessActivity || 'Not provided'}\nWhat we want to make easier: ${form.automationNeeds}`
+  const emailHref = `mailto:${contactEmail}?subject=${encodeURIComponent(`Automation enquiry from ${form.businessName || 'a business'}`)}&body=${encodeURIComponent(briefText)}`
+  const whatsappHref = `https://wa.me/${contactWhatsAppNumber}?text=${encodeURIComponent(`Hi Oblivion Automation,\n\n${briefText}`)}`
+  function change(field: keyof typeof form, value: string) { setForm(current => ({ ...current, [field]: value })) }
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!event.currentTarget.reportValidity()) return
+    if (!form.email.trim() && !form.phone.trim()) { setError('Add an email address or phone number so we can prepare your reply.'); return }
+    setError('')
+    setSubmitted(true)
+  }
+  async function copy(kind: 'email' | 'whatsapp', value: string) {
+    try { await navigator.clipboard.writeText(value); setCopyFailed(false); setCopied(kind); window.setTimeout(() => setCopied(null), 1800) } catch { setCopied(null); setCopyFailed(true) }
+  }
+  return <motion.section className="intake-section section" id="contact" initial={reducedMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reducedMotion ? 0 : 0.5 }}><div className="container contact-faq"><div><span className="kicker">A FEW THINGS PEOPLE ASK</span><h2>Good to know.</h2></div><div className="faq-list">
+    <details><summary>What happens if the assistant isn’t sure?</summary><p>It sticks to information you approve, asks a follow-up when it needs context, and passes the conversation to your team when a person should take over.</p></details>
+    <details><summary>Will it sound like our business?</summary><p>We shape replies around how you speak to customers, what you offer and the boundaries your team follows. You review answers before anything goes live.</p></details>
+    <details><summary>Do we need to replace our tools?</summary><p>We first look at the tools your team already relies on and explain any connection limits before work begins.</p></details>
+    {faqItems.filter(item => item.confirmed && item.answer.trim()).map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}
+  </div></div><div className="container intake-layout" ref={intakeRef}><div className="intake-intro"><span className="kicker">WHEN YOU’RE READY</span><h2>Tell us where the day gets stuck.</h2><p>Share a few details, then choose whether to prepare an email or WhatsApp message. Nothing is sent until you send it.</p><div className="intake-alt"><a className="button button-primary" href={waConversation} target="_blank" rel="noopener noreferrer">Talk it through on WhatsApp <span aria-hidden="true">↗</span></a><a className="button button-quiet contact-email-cta" href={`mailto:${contactEmail}`}>Email us <span aria-hidden="true">↗</span></a></div></div>
+    <div className="intake-card">{submitted ? <div className="intake-success" role="status"><span className="intake-badge">✓ BRIEF READY</span><h3>Thanks, {form.businessName}.</h3><p>Your message is ready. Choose how you’d like to send it. This form does not send anything by itself.</p><div className="intake-summary"><div><b>Business</b><span>{form.businessName}</span></div><div><b>What to make easier</b><span>{form.automationNeeds}</span></div></div><div className="intake-actions"><a className="button button-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">Continue in WhatsApp <span aria-hidden="true">↗</span></a><a className="button button-quiet" href={emailHref}>Open email draft <span aria-hidden="true">↗</span></a></div><div className="contact-copy-list"><div><b>Email</b><span>{contactEmail}</span><button type="button" onClick={() => copy('email', contactEmail)}>{copied === 'email' ? 'Copied' : 'Copy'}</button></div><div><b>WhatsApp</b><span>{contactWhatsAppDisplay}</span><button type="button" onClick={() => copy('whatsapp', contactWhatsAppDisplay)}>{copied === 'whatsapp' ? 'Copied' : 'Copy'}</button></div></div>{copyFailed && <p className="contact-form-error" role="alert">Copying did not work in this browser. You can select the email or WhatsApp number above and copy it manually.</p>}<p className="no-send-note">The form does not send or store your details. It prepares a draft for you to send.</p><button type="button" className="intake-reset" onClick={() => setSubmitted(false)}>Edit details</button></div> : <form className="intake-form" onSubmit={submit} noValidate>
+      <label><span>Business name</span><input type="text" required autoComplete="organization" maxLength={120} placeholder="Your business name" value={form.businessName} onChange={event => change('businessName', event.target.value)} /></label>
+      <div className="intake-row"><label><span>Email address <small>optional if you add a phone number</small></span><input type="email" autoComplete="email" maxLength={160} placeholder="you@company.com" value={form.email} onChange={event => change('email', event.target.value)} /></label><label><span>Phone number <small>optional if you add an email</small></span><input type="tel" autoComplete="tel" maxLength={32} placeholder="+233 50 000 0000" value={form.phone} onChange={event => change('phone', event.target.value)} /></label></div>
+      <label><span>What does your business do? <small>optional</small></span><input type="text" maxLength={160} placeholder="For example, a clinic or delivery service" value={form.businessActivity} onChange={event => change('businessActivity', event.target.value)} /></label>
+      <label><span>What would you like to make easier?</span><textarea rows={4} required maxLength={1500} aria-describedby={error ? 'intake-error' : undefined} placeholder="Tell us about the task" value={form.automationNeeds} onChange={event => change('automationNeeds', event.target.value)} /></label>
+      {error && <p className="contact-form-error" id="intake-error" role="alert">{error}</p>}<p className="no-send-note">This form does not send anything by itself. You’ll choose an email or WhatsApp draft to send.</p><button type="submit" className="button button-primary full">Review your brief <span aria-hidden="true">→</span></button>
+  </form>}</div></div></motion.section>
+}
