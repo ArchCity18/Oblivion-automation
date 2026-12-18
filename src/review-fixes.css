@@ -246,3 +246,9 @@ html,body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
   .canvas-node,.canvas-node-icon,.canvas-link,.canvas-click-tag,.canvas-subnodes span{animation:none}
 }
+
+/* True centering: override legacy left-column hero widths. */
+.hero-center .hero-copy{width:100%;max-width:960px;margin-inline:auto}
+.hero-center h1{max-width:920px;margin-inline:auto;text-align:center}
+.hero-center .eyebrow{width:100%;margin-inline:auto}
+.hero-center .hero-lead{margin-inline:auto;text-align:center}
