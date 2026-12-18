@@ -59,3 +59,34 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Services list alignment: one clean baseline grid at every width. */
+.service-detail-card{
+  grid-template-columns:96px minmax(250px,1fr) minmax(260px,1.05fr) auto;
+  grid-template-areas:"marker title summary action" "marker details details action";
+  column-gap:28px;row-gap:6px;align-items:start;padding:24px 8px;
+}
+.service-detail-card .service-top{grid-area:marker;padding-top:5px}
+.service-no{display:block;white-space:nowrap;font-size:12px;line-height:1.4;letter-spacing:.06em;color:#526273}
+.service-detail-card h3{grid-area:title;margin:0;padding-top:1px;font-size:20px;line-height:1.35}
+.service-summary{grid-area:summary;margin:0;padding:3px 0 0 20px;border-left:1px solid #d96e5650;font-size:15px;line-height:1.6}
+.service-more{grid-area:details;margin:0}
+.service-more summary{justify-content:flex-start;gap:10px;width:fit-content;min-height:44px;padding:0}
+.service-detail-card .service-link{grid-area:action;justify-self:end;align-self:start;padding-top:5px;white-space:nowrap;text-align:right}
+.price-card .scope-price{color:#172f42}
+.handling-result.human{color:#ffb59d}
+.footer-phone{font:600 15px Montserrat,Arial,sans-serif}
+@media(max-width:1020px){
+  .service-detail-card{grid-template-columns:88px minmax(210px,1fr) minmax(210px,1fr) auto;column-gap:20px}
+  .service-detail-card h3{font-size:18px}
+}
+@media(max-width:820px){
+  .service-detail-card{grid-template-columns:84px minmax(0,1fr) auto;grid-template-areas:"marker title action" "marker summary summary" "marker details details";column-gap:16px}
+  .service-summary{padding:2px 0 0;border-left:0}
+  .service-detail-card .service-link{white-space:normal;max-width:150px}
+}
+@media(max-width:560px){
+  .service-detail-card{grid-template-columns:1fr auto;grid-template-areas:"marker action" "title title" "summary summary" "details details";padding:20px 4px}
+  .service-detail-card .service-top{padding-top:0}
+  .service-detail-card .service-link{padding-top:0;max-width:130px}
+}

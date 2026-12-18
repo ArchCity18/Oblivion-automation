@@ -99,10 +99,4 @@ export const faqItems: { question: string; answer: string; confirmed: boolean }[
       'Pricing is quoted after a short scoping conversation, because it depends on the workflow, channels, and support level. You will know the full quote before anything goes live.',
     confirmed: true,
   },
-  {
-    question: 'What happens when the system is unsure?',
-    answer:
-      'It should not guess. Uncertain, sensitive, or urgent enquiries are summarised and handed to your team with the customer details needed to follow up.',
-    confirmed: true,
-  },
 ]

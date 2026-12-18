@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { contactEmail, contactWhatsAppNumber } from './siteContent'
+import { contactEmail, contactWhatsAppDisplay, contactWhatsAppNumber } from './siteContent'
 import { ContactSection, FounderSection, PricingSection, ProofSection } from './ConversionSections'
 const whatsappHref = `https://wa.me/${contactWhatsAppNumber}?text=${encodeURIComponent("Hi Oblivion Automation, I'd like a 15-minute WhatsApp conversation about my business. I understand this first conversation is no-obligation.")}`
 const liveDemoWhatsAppHref = `https://wa.me/${contactWhatsAppNumber}?text=${encodeURIComponent("Hi Oblivion Automation, I'd like to talk about a WhatsApp enquiry pilot for my business.")}`
@@ -166,7 +166,7 @@ export default function App() {
 
       <ContactSection intakeRef={intakeSection} reducedMotion={Boolean(reduced)} />
     </main>
-    <footer className="site-footer"><div className="container footer-main"><div><Logo /><p>Good systems give people more time to do good work.</p></div><div className="footer-contact"><a className="button button-primary footer-whatsapp" href={whatsappHref} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp <span aria-hidden="true">↗</span></a><a className="footer-email" href={`mailto:${contactEmail}`}>Email us at {contactEmail}</a></div></div><div className="container footer-bottom"><span>© 2026 OBLIVION AUTOMATION</span><span>BUILT AROUND PEOPLE. MADE TO HELP.</span></div></footer>
+    <footer className="site-footer"><div className="container footer-main"><div><Logo /><p>Good systems give people more time to do good work.</p></div><div className="footer-contact"><a className="button button-primary footer-whatsapp" href={whatsappHref} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp <span aria-hidden="true">↗</span></a><span className="footer-phone">WhatsApp: {contactWhatsAppDisplay}</span><a className="footer-email" href={`mailto:${contactEmail}`}>Email us at {contactEmail}</a></div></div><div className="container footer-bottom"><span>© 2026 OBLIVION AUTOMATION</span><span>BUILT AROUND PEOPLE. MADE TO HELP.</span></div></footer>
     <div className={`mobile-contact-bar${contactInView ? ' is-hidden' : ''}`} aria-hidden={contactInView}><a className="button button-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer" tabIndex={contactInView ? -1 : 0}>WhatsApp us <span aria-hidden="true">↗</span></a></div>
   </div>
 }
