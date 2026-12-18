@@ -189,7 +189,7 @@ export default function App() {
 
   return <div className="site-shell" id="top">
     <a className="skip-link" href="#main-content">Skip to main content</a>
-    <header className="site-header review-header"><div className="container site-header-inner"><Logo /><nav className="review-nav" aria-label="Main navigation"><a href="#sandbox">Demo</a><a href="#services">Services</a><a href="#pricing">How we work</a><a className="button button-primary site-header-cta" href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp us</a></nav></div></header>
+    <header className="site-header review-header"><div className="container site-header-inner"><Logo /><nav className="review-nav" aria-label="Main navigation"><a href="#sandbox">Demo</a><a href="#workflows">Workflows</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a className="button button-primary site-header-cta" href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp us</a></nav></div></header>
     <main id="main-content">
       <section className="hero hero-canvas">
         <div className="container hero-center">

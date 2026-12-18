@@ -300,3 +300,19 @@ section[id]{scroll-margin-top:110px}
 .pricing-three .price-more{margin:0}
 .pricing-three .price-factors{align-self:end;margin-top:26px}
 .pricing-three .price-card .button{align-self:end;margin-top:26px}
+
+/* World-class consistency pass. */
+html{scroll-behavior:smooth}
+::selection{background:#934533;color:#fffaf0}
+.section-heading.centered{text-align:center}
+.section-heading.centered>p{margin-inline:auto;text-align:center;max-width:640px}
+.service-summary{font-size:15px!important;line-height:1.55;color:#43586a}
+.button{border-radius:999px!important}
+input,textarea,select{border-radius:14px!important}
+input:focus,textarea:focus,select:focus{outline:2px solid #93453355;outline-offset:1px;border-color:#934533}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #934533;outline-offset:3px;border-radius:6px}
+.review-nav a{transition:color .2s}
+.review-nav a:hover{color:#934533}
+.price-card,.service-card{transition:transform .25s ease,box-shadow .25s ease}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 24px 50px #1732491f}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.price-card:hover{transform:none}}
