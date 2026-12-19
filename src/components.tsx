@@ -135,6 +135,8 @@ export function IndustryWorkflows() {
   const [hoverPaused, setHoverPaused] = useState(false)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
   const [execStep, setExecStep] = useState(-1)
+  const pausedRef = useRef(false)
+  pausedRef.current = paused
   const [panelInView, setPanelInView] = useState(false)
   const sectionRef = useRef<HTMLElement | null>(null)
   const rotationPaused = paused || hoverPaused || Boolean(reducedMotion)
@@ -153,12 +155,23 @@ export function IndustryWorkflows() {
       await wait(700)
       while (!cancelled) {
         for (let step = 0; step < 5 && !cancelled; step++) {
+          while (pausedRef.current && !cancelled) await wait(200)
+          if (cancelled) break
           setExecStep(step)
-          await wait(780)
+          let elapsed = 0
+          while (elapsed < 780 && !cancelled) {
+            await wait(120)
+            if (!pausedRef.current) elapsed += 120
+          }
         }
         if (cancelled) break
         setExecStep(5)
-        await wait(2200)
+        let held = 0
+        while (held < 2200 && !cancelled) {
+          await wait(200)
+          if (!pausedRef.current) held += 200
+        }
+        if (cancelled) break
         setExecStep(-1)
         await wait(650)
       }
