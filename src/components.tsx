@@ -44,10 +44,10 @@ export function WorkflowCanvas() {
     { icon: '✳', label: 'Classify & draft', sub: 'Intent + urgency', agent: true },
     { icon: '✋', label: 'Ask for approval', sub: 'Owner decides', human: true },
   ]
-  return <div className="canvas-wrap">
+  return <div className={`canvas-wrap${expanded ? ' is-expanded' : ''}`}>
     <div className="canvas-flow" aria-label="Example workflow: enquiry arrives, approved information is checked, the message is classified and a reply drafted, then the owner approves before anything is sent.">
-      {nodes.map((n, i) => <div className="canvas-step" key={n.label} style={{ animationDelay: `${0.35 + i * 0.55}s` }}>
-        {i > 0 && <span className="canvas-link" aria-hidden="true" style={{ animationDelay: `${0.1 + i * 0.55}s` }} />}
+      {nodes.map((n, i) => <div className="canvas-step" key={n.label} style={{ animationDelay: `${0.15 + i * 0.14}s` }}>
+        {i > 0 && <span className="canvas-link" aria-hidden="true" style={{ animationDelay: `${0.05 + i * 0.14}s` }} />}
         <div className={`canvas-node${n.human ? ' node-approval' : ''}${n.agent ? ' node-agent' : ''}`}>
           <span className="canvas-node-icon" aria-hidden="true">{n.icon}</span>
           <b>{n.label}</b><small>{n.sub}</small>
@@ -59,15 +59,15 @@ export function WorkflowCanvas() {
           <span><i>Lead log</i><em>TOOL</em></span>
         </div>}
       </div>)}
-      <div className="canvas-step canvas-expand-step" style={{ animationDelay: '2.6s' }}>
-        <span className="canvas-link" aria-hidden="true" style={{ animationDelay: '2.35s' }} />
+      <div className="canvas-step canvas-expand-step" style={{ animationDelay: '0.85s' }}>
+        <span className="canvas-link" aria-hidden="true" style={{ animationDelay: '0.75s' }} />
         <span className="canvas-click-tag" aria-hidden="true">CLICK HERE</span>
         <button type="button" className="canvas-expand" aria-expanded={expanded} aria-controls="canvas-branches" aria-label="Reveal what happens after approval" onClick={() => setExpanded(v => !v)}>{expanded ? '−' : '+'}</button>
       </div>
     </div>
     {expanded && <div className="canvas-branches" id="canvas-branches" role="status">
-      <div className="branch branch-yes"><b>Approved</b><span>Reply sent → lead logged → follow-up set</span></div>
-      <div className="branch branch-no"><b>Not yet</b><span>Draft held → owner reminded → nothing reaches the customer</span></div>
+      <div className="branch branch-yes" style={{ animationDelay: '0.15s' }}><b>Approved</b><span>Reply sent → lead logged → follow-up set</span></div>
+      <div className="branch branch-no" style={{ animationDelay: '0.3s' }}><b>Not yet</b><span>Draft held → owner reminded → nothing reaches the customer</span></div>
     </div>}
     <p className="workflow-strip-note">Built for dental &amp; medical clinics, logistics &amp; dispatch, and real estate agencies — <a href="#sandbox">try the sample</a> or <a href="#services">find your task</a>.</p>
   </div>
@@ -100,7 +100,7 @@ export function IndustryWorkflows() {
     <div className="workflow-tabs" role="tablist" aria-label="Industry workflows">{industryWorkflows.map((w, i) => <button key={w.id} ref={el => { tabRefs.current[i] = el }} id={`workflow-tab-${w.id}`} type="button" role="tab" aria-selected={i === active} aria-controls={`workflow-panel-${w.id}`} tabIndex={i === active ? 0 : -1} className={i === active ? 'active' : ''} onClick={() => { setActive(i); setPaused(true) }} onKeyDown={event => onTabKeyDown(event, i)}>{w.tab}</button>)}<button type="button" className="workflow-pause" aria-pressed={paused} onClick={() => setPaused(v => !v)}>{paused ? 'Resume rotation' : 'Pause rotation'}</button></div>
     <div className="workflow-panel" key={wf.id} id={`workflow-panel-${wf.id}`} role="tabpanel" aria-labelledby={`workflow-tab-${wf.id}`} onMouseEnter={() => setHoverPaused(true)} onMouseLeave={() => setHoverPaused(false)} onFocus={() => setHoverPaused(true)} onBlur={() => setHoverPaused(false)}>
       <h3>{wf.title}</h3>
-      <div className="workflow-canvas">{wf.nodes.map((n, i) => <div className="workflow-step" key={n[1]} style={{ animationDelay: `${i * 0.55}s` }}><div className={`workflow-node${i === wf.nodes.length - 1 ? ' workflow-node-final' : ''}`}><span className="workflow-node-icon" aria-hidden="true">{n[0]}</span><b>{n[1]}</b><small>{n[2]}</small></div>{i < wf.nodes.length - 1 && <span className="workflow-link" aria-hidden="true" />}</div>)}</div>
+      <div className="workflow-canvas">{wf.nodes.map((n, i) => <div className="workflow-step" key={n[1]} style={{ animationDelay: `${i * 0.13}s` }}><div className={`workflow-node${i === wf.nodes.length - 1 ? ' workflow-node-final' : ''}`}><span className="workflow-node-icon" aria-hidden="true">{n[0]}</span><b>{n[1]}</b><small>{n[2]}</small></div>{i < wf.nodes.length - 1 && <span className="workflow-link" aria-hidden="true" />}</div>)}</div>
       <div className="workflow-subs" aria-hidden="true">{wf.subs.map(s2 => <span key={s2}>{s2}</span>)}</div>
       <p className="workflow-outcome">{wf.outcome}</p>
     </div>
@@ -116,7 +116,7 @@ export function TrustSection() {
       <span className="kicker">SEE + UNDERSTAND + TRUST</span>
       <h2>See every decision.<br />Approve every reply.</h2>
       <p className="trust-lead">Every enquiry is classified, drafted from information you approve, and held for a person when it matters.</p>
-      <div className="trust-accordions">{trustPoints.map((t, i) => <div key={t.title} className={`trust-item${i === active ? ' active' : ''}`}><button type="button" id={`trust-button-${i}`} aria-expanded={i === active} aria-controls={`trust-panel-${i}`} onClick={() => setActive(i === active ? -1 : i)}>{t.title}<span aria-hidden="true">{i === active ? '−' : '+'}</span></button>{i === active && <p id={`trust-panel-${i}`} role="region" aria-labelledby={`trust-button-${i}`}>{t.body}</p>}</div>)}</div>
+      <div className="trust-accordions">{trustPoints.map((t, i) => <div key={t.title} className={`trust-item${i === active ? ' active' : ''}`}><button type="button" id={`trust-button-${i}`} aria-expanded={i === active} aria-controls={`trust-panel-${i}`} onClick={() => setActive(i === active ? -1 : i)}>{t.title}<span aria-hidden="true">{i === active ? '−' : '+'}</span></button><div className={`trust-panel${i === active ? ' is-open' : ''}`}><div className="trust-panel-inner"><p id={`trust-panel-${i}`} role="region" aria-labelledby={`trust-button-${i}`} aria-hidden={i !== active}>{t.body}</p></div></div></div>)}</div>
     </div>
     <div className="trust-canvas" aria-label="Example workflow run showing checks and human approval">
       <div className="trust-note trust-note-top" key={point.note[0]}><small>{point.note[0]}</small><p>{point.note[1]}</p></div>
