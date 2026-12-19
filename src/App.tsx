@@ -1,11 +1,9 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { contactEmail, contactWhatsAppDisplay, contactWhatsAppNumber } from './siteContent'
+import { contactEmail, contactWhatsAppDisplay } from './siteContent'
+import { classifyDemoMessage } from './demoClassifier'
+import { conversationMessage, whatsappHref } from './whatsapp'
 import { ContactSection, FounderSection, PricingSection, ProofSection } from './ConversionSections'
-const whatsappHref = `https://wa.me/${contactWhatsAppNumber}?text=${encodeURIComponent("Hi Oblivion Automation, I'd like a 15-minute WhatsApp conversation about my business. I understand this first conversation is no-obligation.")}`
-const liveDemoWhatsAppHref = `https://wa.me/${contactWhatsAppNumber}?text=${encodeURIComponent("Hi Oblivion Automation, I'd like to talk about a WhatsApp enquiry pilot for my business.")}`
-const NeuralRouter = lazy(() => import('./NeuralRouter'))
-function SceneFallback() { return <div className="scene-fallback"><div className="fallback-core" /><span>ROUTING PREVIEW</span></div> }
 type Industry = 'clinic' | 'logistics' | 'property'
 type Handling = 'automated' | 'approval' | 'human'
 type Scenario = { prompt: string; reply: string; intent: string; value: string; next: string; handling: Handling; extracted: Record<string, string> }
@@ -38,7 +36,7 @@ const offers = [
 ]
 const workflowSteps = ['Incoming enquiry', 'Intent identified', 'Key details extracted', 'Approved information checked', 'Draft reply prepared', 'Human handoff decision', 'Lead summary ready']
 const fade = (reduced: boolean) => ({ initial: reduced ? false : { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.18 as const }, transition: { duration: reduced ? 0 : 0.5 } })
-function Logo() { const [markFailed, setMarkFailed] = useState(false); return <a href="#top" className="brand brand-image" aria-label="Oblivion Automation home">{markFailed ? <span className="brand-mark" aria-hidden="true">O</span> : <img src="/oblivion-mark.png" alt="" aria-hidden="true" onError={() => setMarkFailed(true)} />}<span className="brand-copy"><b>OBLIVION <i>AUTOMATION</i></b></span></a> }
+function Logo() { return <a href="#top" className="brand brand-image" aria-label="Oblivion Automation home"><svg className="brand-mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#172f42" /><circle cx="30" cy="34" r="15" fill="none" stroke="#f3eee4" strokeWidth="6" /><circle cx="47" cy="17" r="6" fill="#d96e56" /></svg><span className="brand-copy"><b>OBLIVION <i>AUTOMATION</i></b></span></a> }
 
 function WorkflowCanvas() {
   const [expanded, setExpanded] = useState(false)
@@ -49,7 +47,7 @@ function WorkflowCanvas() {
     { icon: '✋', label: 'Ask for approval', sub: 'Owner decides', human: true },
   ]
   return <div className="canvas-wrap">
-    <div className="canvas-flow" role="img" aria-label="Example workflow: enquiry arrives, approved information is checked, the message is classified and a reply drafted, then the owner approves before anything is sent.">
+    <div className="canvas-flow" aria-label="Example workflow: enquiry arrives, approved information is checked, the message is classified and a reply drafted, then the owner approves before anything is sent.">
       {nodes.map((n, i) => <div className="canvas-step" key={n.label} style={{ animationDelay: `${0.35 + i * 0.55}s` }}>
         {i > 0 && <span className="canvas-link" aria-hidden="true" style={{ animationDelay: `${0.1 + i * 0.55}s` }} />}
         <div className={`canvas-node${n.human ? ' node-approval' : ''}${n.agent ? ' node-agent' : ''}`}>
@@ -66,10 +64,10 @@ function WorkflowCanvas() {
       <div className="canvas-step canvas-expand-step" style={{ animationDelay: '2.6s' }}>
         <span className="canvas-link" aria-hidden="true" style={{ animationDelay: '2.35s' }} />
         <span className="canvas-click-tag" aria-hidden="true">CLICK HERE</span>
-        <button type="button" className="canvas-expand" aria-expanded={expanded} aria-label="Reveal what happens after approval" onClick={() => setExpanded(v => !v)}>{expanded ? '−' : '+'}</button>
+        <button type="button" className="canvas-expand" aria-expanded={expanded} aria-controls="canvas-branches" aria-label="Reveal what happens after approval" onClick={() => setExpanded(v => !v)}>{expanded ? '−' : '+'}</button>
       </div>
     </div>
-    {expanded && <div className="canvas-branches" role="status">
+    {expanded && <div className="canvas-branches" id="canvas-branches" role="status">
       <div className="branch branch-yes"><b>Approved</b><span>Reply sent → lead logged → follow-up set</span></div>
       <div className="branch branch-no"><b>Not yet</b><span>Draft held → owner reminded → nothing reaches the customer</span></div>
     </div>}
@@ -84,14 +82,30 @@ const industryWorkflows = [
   { id:'realestate', tab:'Real Estate Agency', title:'Viewing requests qualified while your agents are out showing homes.', nodes:[['✉','Buyer enquires','WhatsApp · listing link'],['✓','Check listings','Price · area · availability'],['✳','Qualify the buyer','Budget + timeline'],['✎','Draft viewing options','Times that fit the agent'],['✋','Agent approves','Owner decides']], subs:['Listings','Agent calendar','Lead log'], outcome:'Every enquiry captured with budget and area, viewing options drafted, and the agent walks in already knowing who is serious.' },
 ] as const
 function IndustryWorkflows() {
+  const reducedMotion = useReducedMotion()
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
-  useEffect(() => { if (paused) return; const id = window.setInterval(() => setActive(a => (a + 1) % industryWorkflows.length), 7000); return () => window.clearInterval(id) }, [paused])
+  const [hoverPaused, setHoverPaused] = useState(false)
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const rotationPaused = paused || hoverPaused || Boolean(reducedMotion)
+  useEffect(() => { if (rotationPaused) return; const id = window.setInterval(() => setActive(a => (a + 1) % industryWorkflows.length), 7000); return () => window.clearInterval(id) }, [rotationPaused])
   const wf = industryWorkflows[active]
+  function onTabKeyDown(event: React.KeyboardEvent, index: number) {
+    let next: number | null = null
+    if (event.key === 'ArrowRight') next = (index + 1) % industryWorkflows.length
+    else if (event.key === 'ArrowLeft') next = (index - 1 + industryWorkflows.length) % industryWorkflows.length
+    else if (event.key === 'Home') next = 0
+    else if (event.key === 'End') next = industryWorkflows.length - 1
+    if (next === null) return
+    event.preventDefault()
+    setActive(next)
+    setPaused(true)
+    tabRefs.current[next]?.focus()
+  }
   return <section className="workflows section" id="workflows"><div className="container">
     <div className="section-heading centered"><span className="kicker">SEE YOUR WORKFLOW</span><h2>Built for the way<br />your customers already message you.</h2><p>Pick your business. This is the exact path every enquiry takes — classified, drafted from information you approve, and sent only when your team says yes.</p></div>
-    <div className="workflow-tabs" role="tablist" aria-label="Industry workflows">{industryWorkflows.map((w, i) => <button key={w.id} type="button" role="tab" aria-selected={i === active} className={i === active ? 'active' : ''} onClick={() => { setActive(i); setPaused(true) }}>{w.tab}</button>)}</div>
-    <div className="workflow-panel" key={wf.id} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <div className="workflow-tabs" role="tablist" aria-label="Industry workflows">{industryWorkflows.map((w, i) => <button key={w.id} ref={el => { tabRefs.current[i] = el }} id={`workflow-tab-${w.id}`} type="button" role="tab" aria-selected={i === active} aria-controls={`workflow-panel-${w.id}`} tabIndex={i === active ? 0 : -1} className={i === active ? 'active' : ''} onClick={() => { setActive(i); setPaused(true) }} onKeyDown={event => onTabKeyDown(event, i)}>{w.tab}</button>)}<button type="button" className="workflow-pause" aria-pressed={paused} onClick={() => setPaused(v => !v)}>{paused ? 'Resume rotation' : 'Pause rotation'}</button></div>
+    <div className="workflow-panel" key={wf.id} id={`workflow-panel-${wf.id}`} role="tabpanel" aria-labelledby={`workflow-tab-${wf.id}`} onMouseEnter={() => setHoverPaused(true)} onMouseLeave={() => setHoverPaused(false)} onFocus={() => setHoverPaused(true)} onBlur={() => setHoverPaused(false)}>
       <h3>{wf.title}</h3>
       <div className="workflow-canvas">{wf.nodes.map((n, i) => <div className="workflow-step" key={n[1]} style={{ animationDelay: `${i * 0.55}s` }}><div className={`workflow-node${i === wf.nodes.length - 1 ? ' workflow-node-final' : ''}`}><span className="workflow-node-icon" aria-hidden="true">{n[0]}</span><b>{n[1]}</b><small>{n[2]}</small></div>{i < wf.nodes.length - 1 && <span className="workflow-link" aria-hidden="true" />}</div>)}</div>
       <div className="workflow-subs" aria-hidden="true">{wf.subs.map(s2 => <span key={s2}>{s2}</span>)}</div>
@@ -108,13 +122,13 @@ const trustPoints = [
 ] as const
 function TrustSection() {
   const [active, setActive] = useState(0)
-  const point = trustPoints[active]
+  const point = trustPoints[Math.max(active, 0)]
   return <section className="trust section" id="trust"><div className="container trust-grid">
     <div className="trust-copy">
       <span className="kicker">SEE + UNDERSTAND + TRUST</span>
       <h2>See every decision.<br />Approve every reply.</h2>
       <p className="trust-lead">Every enquiry is classified, drafted from information you approve, and held for a person when it matters.</p>
-      <div className="trust-accordions">{trustPoints.map((t, i) => <div key={t.title} className={`trust-item${i === active ? ' active' : ''}`}><button type="button" aria-expanded={i === active} onClick={() => setActive(i)}>{t.title}<span aria-hidden="true">{i === active ? '−' : '+'}</span></button>{i === active && <p>{t.body}</p>}</div>)}</div>
+      <div className="trust-accordions">{trustPoints.map((t, i) => <div key={t.title} className={`trust-item${i === active ? ' active' : ''}`}><button type="button" id={`trust-button-${i}`} aria-expanded={i === active} aria-controls={`trust-panel-${i}`} onClick={() => setActive(i === active ? -1 : i)}>{t.title}<span aria-hidden="true">{i === active ? '−' : '+'}</span></button>{i === active && <p id={`trust-panel-${i}`} role="region" aria-labelledby={`trust-button-${i}`}>{t.body}</p>}</div>)}</div>
     </div>
     <div className="trust-canvas" aria-label="Example workflow run showing checks and human approval">
       <div className="trust-note trust-note-top" key={point.note[0]}><small>{point.note[0]}</small><p>{point.note[1]}</p></div>
@@ -133,7 +147,6 @@ function TrustSection() {
 
 export default function App() {
   const reduced = useReducedMotion()
-  const [showHeroScene, setShowHeroScene] = useState(false)
   const [industry, setIndustry] = useState<Industry>('clinic')
   const [conversation, setConversation] = useState<{ question: Scenario; answer?: string } | null>(null)
   const [busy, setBusy] = useState(false)
@@ -147,23 +160,6 @@ export default function App() {
   const intakeSection = useRef<HTMLDivElement | null>(null)
   const business = businesses[industry]
   useEffect(() => {
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-    if (reduced || window.innerWidth < 900 || connection?.saveData) return
-    let fallbackTimer = 0
-    let idleHandle: number | undefined
-    const idleWindow = window as Window & {
-      requestIdleCallback?: (callback: IdleRequestCallback, options?: IdleRequestOptions) => number
-      cancelIdleCallback?: (handle: number) => void
-    }
-    const loadScene = () => setShowHeroScene(true)
-    if (idleWindow.requestIdleCallback) idleHandle = idleWindow.requestIdleCallback(loadScene, { timeout: 1200 })
-    else fallbackTimer = window.setTimeout(loadScene, 250)
-    return () => {
-      if (idleHandle !== undefined) idleWindow.cancelIdleCallback?.(idleHandle)
-      if (fallbackTimer) window.clearTimeout(fallbackTimer)
-    }
-  }, [reduced])
-  useEffect(() => {
     const section = intakeSection.current
     if (!section || !('IntersectionObserver' in window)) return
     const observer = new IntersectionObserver(([entry]) => setContactInView(entry.isIntersecting), { threshold: 0.08 })
@@ -172,28 +168,19 @@ export default function App() {
   }, [])
   useEffect(() => { const update = () => setClock(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })); update(); const id = window.setInterval(update, 30000); return () => clearInterval(id) }, [])
   useEffect(() => () => timers.current.forEach(window.clearTimeout), [])
-  function pulse() { window.dispatchEvent(new Event('oblivion:pulse')) }
-  function openAudit(topic = '') { const href = topic ? `https://wa.me/${contactWhatsAppNumber}?text=${encodeURIComponent(`Hi Oblivion Automation, I’d like to ask about ${topic}.`)}` : whatsappHref; window.open(href, '_blank', 'noopener,noreferrer') }
+  function openAudit(message: string, source: string) { window.open(whatsappHref(message, source), '_blank', 'noopener,noreferrer') }
   function chooseIndustry(next: Industry) { timers.current.forEach(window.clearTimeout); timers.current = []; setIndustry(next); setConversation(null); setBusy(false); setPipeline(0); setCustomPrompt('') }
   function buildCustomScenario(text: string): Scenario {
-    const lower = text.toLowerCase()
-    const urgent = /\b(urgent|emergency|bleeding|severe pain|chest pain|accident|can'?t breathe|cannot breathe)\b/.test(lower)
-    if (urgent) {
-      const medical = industry === 'clinic'
-      return {
-        prompt: text,
-        reply: medical
-          ? 'This sample cannot assess urgent symptoms. Please contact the clinic directly now. If you may be in immediate danger, contact local emergency services.'
-          : 'This sample cannot assess an urgent situation. Please contact the business directly now. If anyone may be in immediate danger, contact local emergency services.',
-        intent: 'urgent_human_follow_up', value: text.slice(0, 120), next: 'Contact the business directly; use emergency services if there is immediate danger', handling: 'human',
-        extracted: { urgency: 'Flagged by a rule-based demo', customer_message: text.slice(0, 180) },
-      }
+    const result = classifyDemoMessage(industry, text)
+    return {
+      prompt: text,
+      reply: result.reply,
+      intent: result.intent,
+      value: text.slice(0, 120),
+      next: result.next,
+      handling: result.handling,
+      extracted: result.extracted,
     }
-    const chosen = lower.includes('price') || lower.includes('cost') || lower.includes('how much') ? business.scenarios[2]
-      : lower.includes('book') || lower.includes('appointment') || lower.includes('tomorrow') || lower.includes('available') ? business.scenarios[0]
-      : lower.includes('speak') || lower.includes('person') || lower.includes('custom') || lower.includes('someone') ? business.scenarios[3]
-      : business.scenarios[1]
-    return { ...chosen, prompt: text, value: text.slice(0, 120), extracted: { ...chosen.extracted, customer_message: text.slice(0, 180) } }
   }
   function handleCustomSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -220,7 +207,7 @@ export default function App() {
 
   return <div className="site-shell" id="top">
     <a className="skip-link" href="#main-content">Skip to main content</a>
-    <header className="site-header review-header"><div className="container site-header-inner"><Logo /><nav className="review-nav" aria-label="Main navigation"><a href="#sandbox">Demo</a><a href="#workflows">Workflows</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a className="button button-primary site-header-cta" href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp us</a></nav></div></header>
+    <header className="site-header review-header"><div className="container site-header-inner"><Logo /><nav className="review-nav" aria-label="Main navigation"><a href="#sandbox">Demo</a><a href="#workflows">Workflows</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a className="button button-primary site-header-cta" href={whatsappHref(conversationMessage, 'header')} target="_blank" rel="noopener noreferrer">WhatsApp us</a></nav></div></header>
     <main id="main-content">
       <section className="hero hero-canvas">
         <div className="container hero-center">
@@ -228,7 +215,7 @@ export default function App() {
             <div className="eyebrow"><span className="hero-wordmark">OBLIVION AUTOMATION</span><span aria-hidden="true">/</span> CUSTOMER ENQUIRY AUTOMATION FOR SMALL TEAMS IN GHANA</div>
             <h1>Reply to the next customer.<br /><span className="hero-accent">Stay in control of every reply.</span></h1>
             <p className="hero-lead">For clinics, dispatch teams and agencies whose enquiries arrive while everyone is busy. Every message classified, a reply drafted from information you approve — and nothing sent until your team says yes.</p>
-            <div className="hero-actions"><a className="button button-primary button-pill" href="#sandbox" onClick={pulse}>Try a sample enquiry</a><a className="button button-quiet button-pill" href={whatsappHref} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp</a></div>
+            <div className="hero-actions"><a className="button button-primary button-pill" href="#sandbox">Try a sample enquiry</a><a className="button button-quiet button-pill" href={whatsappHref(conversationMessage, 'hero')} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp</a></div>
             <ul className="hero-proof" aria-label="How the service works"><li><span className="hero-check" aria-hidden="true">✓</span>Answers use information you approve</li><li><span className="hero-check" aria-hidden="true">✓</span>Your team handles the exceptions</li><li><span className="hero-check" aria-hidden="true">✓</span>Urgent cases go straight to a person</li></ul>
           </motion.div>
           <WorkflowCanvas />
@@ -249,20 +236,20 @@ export default function App() {
             </aside>
           </div>
         </div></div></motion.section>
-      <div className="demo-live-cta"><p>Want this working for your business on WhatsApp?</p><a className="button button-primary" href={liveDemoWhatsAppHref} target="_blank" rel="noopener noreferrer">Talk about a WhatsApp pilot <span aria-hidden="true">↗</span></a><small>This opens a WhatsApp message to us. The sample above is not connected to WhatsApp, live AI, a CRM or a calendar.</small></div>
+      <div className="demo-live-cta"><p>Want this working for your business on WhatsApp?</p><a className="button button-primary" href={whatsappHref(`Hi Oblivion Automation, I’d like to talk about a WhatsApp enquiry pilot for my business (${business.name.toLowerCase()}).`, 'sample demo')} target="_blank" rel="noopener noreferrer">Talk about a WhatsApp pilot <span aria-hidden="true">↗</span></a><small>This opens a WhatsApp message to us. The sample above is not connected to WhatsApp, live AI, a CRM or a calendar.</small></div>
       <ProofSection />
       <FounderSection />
 
       <IndustryWorkflows />
       <TrustSection />
-      <motion.section className="services section" id="services" {...fade(Boolean(reduced))}><div className="container"><div className="section-heading centered"><span className="kicker">THE WORK WE CAN TAKE OFF YOUR PLATE</span><h2>Five useful places<br />to begin.</h2><p>Choose the task that sounds familiar. Open a service for the details; you don’t need to understand all five to get started.</p></div><div className="service-grid">{offers.map(offer => <motion.article className="service-card service-detail-card" key={offer.n} {...(!reduced ? { whileHover: { y: -3, transition: { duration: .2 } } } : {})}><div className="service-top"><span className="service-no">{offer.n} / SERVICE</span></div><h3>{offer.title}</h3><p className="service-summary">{offer.problem}</p><details className="service-more"><summary>How it could work <span aria-hidden="true">＋</span></summary><dl className="service-details"><div><dt>How it works</dt><dd>{offer.works}</dd></div><div><dt>What improves</dt><dd>{offer.gain}</dd></div><div><dt>Where a person steps in</dt><dd>{offer.human}</dd></div></dl><div className="service-flow" role="img" aria-label={`Example process: ${offer.flow}`}>{offer.flow.split(' → ').map((step, j) => <span key={step}>{j > 0 && <i aria-hidden="true">→</i>}{step}</span>)}</div></details><button type="button" className="service-link" onClick={() => openAudit(offer.title)}>Talk through this task <span>↗</span></button></motion.article>)}</div></div></motion.section>
+      <motion.section className="services section" id="services" {...fade(Boolean(reduced))}><div className="container"><div className="section-heading centered"><span className="kicker">THE WORK WE CAN TAKE OFF YOUR PLATE</span><h2>Five useful places<br />to begin.</h2><p>Choose the task that sounds familiar. Open a service for the details; you don’t need to understand all five to get started.</p></div><div className="service-grid">{offers.map(offer => <motion.article className="service-card service-detail-card" key={offer.n} {...(!reduced ? { whileHover: { y: -3, transition: { duration: .2 } } } : {})}><div className="service-top"><span className="service-no">{offer.n} / SERVICE</span></div><h3>{offer.title}</h3><p className="service-summary">{offer.problem}</p><details className="service-more"><summary>How it could work <span aria-hidden="true">＋</span></summary><dl className="service-details"><div><dt>How it works</dt><dd>{offer.works}</dd></div><div><dt>What improves</dt><dd>{offer.gain}</dd></div><div><dt>Where a person steps in</dt><dd>{offer.human}</dd></div></dl><div className="service-flow" role="img" aria-label={`Example process: ${offer.flow}`}>{offer.flow.split(' → ').map((step, j) => <span key={step}>{j > 0 && <i aria-hidden="true">→</i>}{step}</span>)}</div></details><button type="button" className="service-link" onClick={() => openAudit(`Hi Oblivion Automation, I’d like to talk through ${offer.title.toLowerCase()} for my business.`, 'services')}>Talk through this task <span aria-hidden="true">↗</span></button></motion.article>)}</div></div></motion.section>
 
       <PricingSection openAudit={openAudit} reducedMotion={Boolean(reduced)} />
 
       <ContactSection intakeRef={intakeSection} reducedMotion={Boolean(reduced)} />
     </main>
-    <footer className="site-footer"><div className="container footer-main"><div><Logo /><p>Good systems give people more time to do good work.</p></div><div className="footer-contact"><a className="button button-primary footer-whatsapp" href={whatsappHref} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp <span aria-hidden="true">↗</span></a><span className="footer-phone">WhatsApp: {contactWhatsAppDisplay}</span><a className="footer-email" href={`mailto:${contactEmail}`}>Email us at {contactEmail}</a></div></div><div className="container footer-bottom"><span>© 2026 OBLIVION AUTOMATION</span><span>BUILT AROUND PEOPLE. MADE TO HELP.</span></div></footer>
-    <div className={`mobile-contact-bar${contactInView ? ' is-hidden' : ''}`} aria-hidden={contactInView}><a className="button button-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer" tabIndex={contactInView ? -1 : 0}>WhatsApp us <span aria-hidden="true">↗</span></a></div>
+    <footer className="site-footer"><div className="container footer-main"><div><Logo /><p>Good systems give people more time to do good work.</p></div><div className="footer-contact"><a className="button button-primary footer-whatsapp" href={whatsappHref(conversationMessage, 'footer')} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp <span aria-hidden="true">↗</span></a><span className="footer-phone">WhatsApp: {contactWhatsAppDisplay}</span><a className="footer-email" href={`mailto:${contactEmail}`}>Email us at {contactEmail}</a></div></div><div className="container footer-bottom"><span>© 2026 OBLIVION AUTOMATION</span><span>BUILT AROUND PEOPLE. MADE TO HELP.</span></div></footer>
+    <div className={`mobile-contact-bar${contactInView ? ' is-hidden' : ''}`} aria-hidden={contactInView}><a className="button button-primary" href={whatsappHref(conversationMessage, 'mobile bar')} target="_blank" rel="noopener noreferrer" tabIndex={contactInView ? -1 : 0}>WhatsApp us <span aria-hidden="true">↗</span></a></div>
   </div>
 }
 

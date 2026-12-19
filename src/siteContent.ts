@@ -98,7 +98,7 @@ export const faqItems: { question: string; answer: string; confirmed: boolean }[
   {
     question: 'How is pricing worked out?',
     answer:
-      'Pricing is quoted after a short scoping conversation, because it depends on the workflow, channels, and support level. You will know the full quote before anything goes live.',
+      'Published prices are the starting point: the First workflow founding pilot is GH₵500 setup + GH₵300/month for our first three clients (standard setup from GH₵1,800 after those places fill), the Guided pilot is from GH₵3,500 setup + GH₵500/month, and Operations support is from GH₵800/month. After a free audit you get a fixed written quote before work begins — 50% to start, 50% on handover, with Meta WhatsApp and AI usage fees itemised separately.',
     confirmed: true,
   },
 ]
