@@ -29,7 +29,9 @@ first replies, clear handoffs, and human approval where it matters.
 
 ## Tech
 
-- React 19 + TypeScript + Vite, framer-motion for reveal animations
+- React 19 + TypeScript + Vite. No animation library: reveals are CSS +
+  IntersectionObserver (`Reveal` in `src/components.tsx`), respecting
+  reduced motion and visible without JS.
 - System font stack (no webfont download); brand mark and favicon are SVG
 - Security and caching headers in `vercel.json` (strict CSP, immutable
   caching for hashed `/assets/*`)
@@ -53,9 +55,24 @@ npm run preview
 ## Content
 
 Business content lives in `src/siteContent.ts`: contact email, WhatsApp
-number, pricing plans, founder details, proof, and FAQ. Keep claims honest —
-no invented pricing, testimonials, or client results. The proof section stays
+number, pricing plans, founder details, proof, FAQ, service offers,
+industry workflows and trust copy — a single content source. Sample demo
+businesses/scenarios live in `src/demoData.ts`. Keep claims honest — no
+invented pricing, testimonials, or client results. The proof section stays
 hidden until there is a real walkthrough, pilot note, or customer quote.
+
+## Structure
+
+- `src/App.tsx` — page shell + sample demo
+- `src/components.tsx` — logo, workflow canvas, industry tabs, trust
+  section, reveal-on-scroll, reduced-motion hook
+- `src/ConversionSections.tsx` — proof, founder, pricing, next steps, contact
+- `src/tokens.css` / `src/base.css` / `src/sections.css` — design tokens,
+  base styles, section styles (in cascade order; later rules override)
+- `src/entry-server.tsx` + `scripts/prerender.mjs` — build-time prerender
+  of the homepage HTML; the client hydrates it. An error boundary in
+  `src/main.tsx` shows contact details instead of a blank page on failure.
+- `.github/dependabot.yml` — weekly npm dependency update PRs.
 
 ## Analytics and privacy decision
 

@@ -78,6 +78,21 @@ export const pricingPlans = [
 
 export const faqItems: { question: string; answer: string; confirmed: boolean }[] = [
   {
+    question: 'What happens if the assistant isn’t sure?',
+    answer: 'It sticks to information you approve, asks a follow-up when it needs context, and passes the conversation to your team when a person should take over.',
+    confirmed: true,
+  },
+  {
+    question: 'Will it sound like our business?',
+    answer: 'We shape replies around how you speak to customers, what you offer and the boundaries your team follows. You review answers before anything goes live.',
+    confirmed: true,
+  },
+  {
+    question: 'Do we need to replace our tools?',
+    answer: 'We first look at the tools your team already relies on and explain any connection limits before work begins.',
+    confirmed: true,
+  },
+  {
     question: 'Is the demo on this page connected to a live AI or WhatsApp?',
     answer:
       'No. The demo is a sample using example rules so you can see the shape of a reply, a team summary, and a human handoff. Nothing you type there is sent or saved. A real pilot is connected only after we agree the workflow, the approved information, and who approves replies.',
@@ -102,3 +117,24 @@ export const faqItems: { question: string; answer: string; confirmed: boolean }[
     confirmed: true,
   },
 ]
+
+// Service offers, industry workflows and trust copy live here with the
+// rest of the business content so there is a single content source.
+
+export const offers = [
+  { n: '01', title: 'Customer enquiry automation', problem: 'Messages arrive while the team is serving someone else.', works: 'A prepared first reply answers common questions from information you approve.', gain: 'Customers get a timely response and know what to do next.', human: 'Unclear, sensitive or unusual questions can be passed to your team.', flow: 'ENQUIRY → FIRST REPLY → TEAM WHEN NEEDED' },
+  { n: '02', title: 'Lead capture & qualification', problem: 'Useful details get buried in chats, calls or email threads.', works: 'A short guided conversation collects the details your team needs.', gain: 'A clearer handoff, with the customer’s request summarised.', human: 'Your team reviews the request and decides how to follow up.', flow: 'MESSAGE → KEY DETAILS → FOLLOW-UP' },
+  { n: '03', title: 'Appointment scheduling', problem: 'Back-and-forth messages make arranging a visit harder than it should be.', works: 'The assistant can collect preferred days, times and contact details.', gain: 'Less manual coordination and a clearer appointment request.', human: 'Without a confirmed calendar connection, your team confirms availability.', flow: 'PREFERENCE → AVAILABILITY CHECK → CONFIRMATION' },
+  { n: '04', title: 'Administrative workflow automation', problem: 'Routine copying and sorting takes time away from customer work.', works: 'A defined workflow can structure information from the documents and inputs you choose.', gain: 'Information arrives in a more consistent format for review.', human: 'A person checks exceptions and approves consequential records.', flow: 'DOCUMENT → STRUCTURED DETAILS → HUMAN REVIEW' },
+  { n: '05', title: 'AI-assisted business operations', problem: 'Small process gaps can create repeated follow-ups and handoff confusion.', works: 'We map one process with your team and identify where a rule-based assistant can help.', gain: 'A practical, clearly scoped workflow that fits the way you work.', human: 'Your team sets the rules, reviews the outcome and owns the decisions.', flow: 'YOUR PROCESS → AGREED RULES → TEAM-LED WORKFLOW' },
+]
+export const industryWorkflows = [
+  { id:'clinic', tab:'Dental & Medical Clinic', title:'The 9pm tooth-pain message, handled before morning.', nodes:[['✉','Patient messages','WhatsApp · 9:04pm'],['✓','Check approved info','Hours · services · rules'],['✳','Classify urgency','Pain level + intent'],['✎','Draft reply','Next open slot offered'],['✋','Reception approves','Owner decides']], subs:['Approved facts','Calendar','Patient log'], outcome:'Urgent cases escalate to a person immediately. Routine questions get a drafted reply your receptionist approves in one tap.' },
+  { id:'logistics', tab:'Logistics & Dispatch', title:'“Where is my parcel?” answered without stopping the vans.', nodes:[['✉','Customer asks','WhatsApp · tracking'],['✓','Check dispatch sheet','Status · rider · ETA'],['✳','Classify the issue','Delay · complaint · new job'],['✎','Draft update','Clear ETA, no guessing'],['✋','Dispatcher approves','Owner decides']], subs:['Dispatch sheet','Rider list','Job log'], outcome:'Customers get honest status updates drafted from your own dispatch data — and complaints reach a person before they become public.' },
+  { id:'realestate', tab:'Real Estate Agency', title:'Viewing requests qualified while your agents are out showing homes.', nodes:[['✉','Buyer enquires','WhatsApp · listing link'],['✓','Check listings','Price · area · availability'],['✳','Qualify the buyer','Budget + timeline'],['✎','Draft viewing options','Times that fit the agent'],['✋','Agent approves','Owner decides']], subs:['Listings','Agent calendar','Lead log'], outcome:'Every enquiry captured with budget and area, viewing options drafted, and the agent walks in already knowing who is serious.' },
+] as const
+export const trustPoints = [
+  { title:'Full visibility on every enquiry', body:'Watch each message move through the workflow, or open any past enquiry and see exactly what was checked, drafted and approved.', note:['WHAT DID IT DO?','Checked your approved price list twice before drafting.'] },
+  { title:'Rules around every reply', body:'Structured classification, approved facts only, and human approval before anything reaches the customer. No invented prices, no silent sends.', note:["WHAT DIDN'T IT DO?",'Quote a discount. That needs the owner, so it asked first.'] },
+  { title:'Urgent means a person, fast', body:'Pain, complaints and anything ambiguous escalate to your team immediately with the full context attached — never a generic bot answer.', note:['ESCALATED IN 40 SECONDS','Severe pain flagged. Reception alerted with the summary.'] },
+] as const

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent, type Ref } from 'react'
-import { motion } from 'framer-motion'
+import { Reveal } from './components'
 import { contactEmail, contactWhatsAppDisplay, faqItems, founder, pricingPlans, proof } from './siteContent'
 import { conversationMessage, whatsappHref } from './whatsapp'
 
-type ContactProps = { intakeRef?: Ref<HTMLDivElement>; reducedMotion: boolean }
+type ContactProps = { intakeRef?: Ref<HTMLDivElement> }
 type Plan = (typeof pricingPlans)[number]
 const waConversation = whatsappHref(conversationMessage, 'contact')
 
@@ -21,8 +21,8 @@ export function FounderSection() {
   return <section className="founder section" aria-labelledby="founder-title"><div className={`container founder-layout${founder.photoUrl ? ' has-photo' : ' no-photo'}`}>{founder.photoUrl && <div className="founder-portrait"><img src={founder.photoUrl} alt={`Portrait of ${founder.name}`} loading="lazy" /></div>}<div><span className="kicker">WHO WE ARE</span><h2 id="founder-title">Who’s behind this</h2><h3>{founder.name}</h3>{founder.role && <p className="founder-role">{founder.role}</p>}{founder.city && <p className="founder-city">{founder.city}</p>}{founder.background && <p className="founder-background">{founder.background}</p>}</div></div></section>
 }
 
-export function PricingSection({ openAudit, reducedMotion }: { openAudit: (message: string, source: string) => void; reducedMotion: boolean }) {
-  return <motion.section className="pricing section" id="pricing" initial={reducedMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reducedMotion ? 0 : 0.5 }}><div className="container"><div className="section-heading centered"><span className="kicker">A SCOPE WE AGREE BEFORE WORK STARTS</span><h2>Small first step.<br /><span>Room to build on it.</span></h2><p>Honest cedis, no surprises. Founding pilot places are limited to our first three clients — after that, standard pricing applies.</p></div>
+export function PricingSection({ openAudit }: { openAudit: (message: string, source: string) => void }) {
+  return <Reveal as="section" className="pricing section" id="pricing"><div className="container"><div className="section-heading centered"><span className="kicker">A SCOPE WE AGREE BEFORE WORK STARTS</span><h2>Small first step.<br /><span>Room to build on it.</span></h2><p>Honest cedis, no surprises. Founding pilot places are limited to our first three clients — after that, standard pricing applies.</p></div>
     <div className="pricing-grid pricing-three">{pricingPlans.map((plan: Plan) => <article className={`price-card${plan.featuredReason ? ' price-featured' : ''}`} key={plan.id}>
       {plan.featuredReason && <span className="featured-ribbon">{plan.featuredReason}</span>}<span className="plan-label">{plan.eyebrow}</span><h3>{plan.title}</h3><p>{plan.suitableFor}</p>
       <div className="scope-price">{plan.priceLine}</div><p className="price-note">{plan.priceNote}</p>
@@ -32,7 +32,7 @@ export function PricingSection({ openAudit, reducedMotion }: { openAudit: (messa
     <div className="price-factors-once"><strong>What affects the final price</strong><ul><li>Number of workflows</li><li>Channels connected</li><li>Languages required</li><li>Support level</li></ul></div>
     <p className="pricing-note">Prices in Ghana cedis. 50% to start, 50% on handover. Meta WhatsApp and AI usage fees are separate and itemised in your written quote after a free audit — the quote fixes the final figure before work begins.</p>
     <p className="conversation-note">Typical first conversation: 15 minutes on WhatsApp. No obligation.</p>
-  </div></motion.section>
+  </div></Reveal>
 }
 
 
@@ -45,7 +45,7 @@ export function NextStepsSection() {
   return <section className="next-steps section" id="next-steps" aria-labelledby="next-steps-title"><div className="container"><div className="section-heading centered"><span className="kicker">WHAT HAPPENS NEXT</span><h2 id="next-steps-title">Saying yes commits you<br /><span>to a conversation, not a contract.</span></h2></div><ol className="next-steps-grid">{steps.map(step => <li key={step.n}><span className="next-step-no">{step.n}</span><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol></div></section>
 }
 
-export function ContactSection({ intakeRef, reducedMotion }: ContactProps) {
+export function ContactSection({ intakeRef }: ContactProps) {
   const [form, setForm] = useState({ businessName: '', email: '', phone: '', businessActivity: '', automationNeeds: '' })
   const [submitted, setSubmitted] = useState(false)
   const [copied, setCopied] = useState<'email' | 'whatsapp' | null>(null)
@@ -76,10 +76,7 @@ export function ContactSection({ intakeRef, reducedMotion }: ContactProps) {
   async function copy(kind: 'email' | 'whatsapp', value: string) {
     try { await navigator.clipboard.writeText(value); setCopyFailed(false); setCopied(kind); window.setTimeout(() => setCopied(null), 1800) } catch { setCopied(null); setCopyFailed(true) }
   }
-  return <motion.section className="intake-section section" id="contact" initial={reducedMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reducedMotion ? 0 : 0.5 }}><div className="container contact-faq"><div><span className="kicker">A FEW THINGS PEOPLE ASK</span><h2>Good to know.</h2></div><div className="faq-list">
-    <details><summary>What happens if the assistant isn’t sure?</summary><p>It sticks to information you approve, asks a follow-up when it needs context, and passes the conversation to your team when a person should take over.</p></details>
-    <details><summary>Will it sound like our business?</summary><p>We shape replies around how you speak to customers, what you offer and the boundaries your team follows. You review answers before anything goes live.</p></details>
-    <details><summary>Do we need to replace our tools?</summary><p>We first look at the tools your team already relies on and explain any connection limits before work begins.</p></details>
+  return <Reveal as="section" className="intake-section section" id="contact"><div className="container contact-faq"><div><span className="kicker">A FEW THINGS PEOPLE ASK</span><h2>Good to know.</h2></div><div className="faq-list">
     {faqItems.filter(item => item.confirmed && item.answer.trim()).map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}
   </div></div><div className="container intake-layout" ref={intakeRef}><div className="intake-intro"><span className="kicker">WHEN YOU’RE READY</span><h2>Tell us where the day gets stuck.</h2><p>Share a few details, then choose whether to prepare an email or WhatsApp message. Nothing is sent until you send it.</p><div className="intake-alt"><a className="button button-primary" href={waConversation} target="_blank" rel="noopener noreferrer">Talk it through on WhatsApp <span aria-hidden="true">↗</span></a><a className="button button-quiet contact-email-cta" href={`mailto:${contactEmail}`}>Email us <span aria-hidden="true">↗</span></a></div></div>
     <div className="intake-card">{submitted ? <div className="intake-success" role="status"><span className="intake-badge">✓ BRIEF READY</span><h3 ref={successHeading} tabIndex={-1}>Thanks, {form.businessName}.</h3><p>Your message is ready. Choose how you’d like to send it. This form does not send anything by itself.</p><div className="intake-summary"><div><b>Business</b><span>{form.businessName}</span></div><div><b>What to make easier</b><span>{form.automationNeeds}</span></div></div><div className="intake-actions"><a className="button button-primary" href={briefWhatsappHref} target="_blank" rel="noopener noreferrer">Continue in WhatsApp <span aria-hidden="true">↗</span></a><a className="button button-quiet" href={emailHref}>Open email draft <span aria-hidden="true">↗</span></a></div><div className="contact-copy-list"><div><b>Email</b><span>{contactEmail}</span><button type="button" onClick={() => copy('email', contactEmail)}>{copied === 'email' ? 'Copied' : 'Copy'}</button></div><div><b>WhatsApp</b><span>{contactWhatsAppDisplay}</span><button type="button" onClick={() => copy('whatsapp', contactWhatsAppDisplay)}>{copied === 'whatsapp' ? 'Copied' : 'Copy'}</button></div></div>{copyFailed && <p className="contact-form-error" role="alert">Copying did not work in this browser. You can select the email or WhatsApp number above and copy it manually.</p>}<p className="no-send-note">This form does not send or store your details. It prepares a draft that opens in WhatsApp or your email app — you review it and press send there.</p><button type="button" className="intake-reset" onClick={editDetails}>Edit details</button></div> : <form className="intake-form" onSubmit={submit} noValidate>
@@ -88,5 +85,5 @@ export function ContactSection({ intakeRef, reducedMotion }: ContactProps) {
       <label><span>What does your business do? <small>optional</small></span><input type="text" maxLength={160} placeholder="For example, a clinic or delivery service" value={form.businessActivity} onChange={event => change('businessActivity', event.target.value)} /></label>
       <label><span>What would you like to make easier?</span><textarea rows={4} required maxLength={1500} placeholder="Tell us about the task" value={form.automationNeeds} onChange={event => change('automationNeeds', event.target.value)} /></label>
       <p className="no-send-note">This form does not send or store anything by itself. It prepares a draft that opens in WhatsApp or your email app — you review it and press send there.</p><button type="submit" className="button button-primary full">Review your brief <span aria-hidden="true">→</span></button>
-  </form>}</div></div></motion.section>
+  </form>}</div></div></Reveal>
 }

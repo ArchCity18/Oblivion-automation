@@ -1,3 +1,6 @@
+/* Design tokens. Imported first; variables only, no cascade conflicts. */
+
+/* --- formerly src/theme.css --- */
 /* Oblivion Automation theme tokens.
    Typography is a deliberate system stack: no webfont download, no third-party
    request, and identical metrics on every device. (Montserrat / DM Serif Display
