@@ -790,3 +790,43 @@ html{scroll-padding-top:110px}
   .reveal{transform:none}
   .button:active,.industry-tab:active,.prompt-button:active{transform:none}
 }
+
+/* --- Animation v2: living hero sequence + signature micro-motion --- */
+.hero-message{display:flex;align-items:center;gap:12px;width:fit-content;max-width:min(640px,92vw);min-height:56px;margin:0 auto 40px;padding:12px 18px 12px 12px;border:1px solid #172f4222;border-radius:18px 18px 18px 6px;background:#fffaf2;box-shadow:0 18px 44px #1732491a;text-align:left;animation:fluid-rise .6s var(--ease-out) both}
+.hero-message-avatar{display:grid;flex:none;width:36px;height:36px;place-items:center;border-radius:50%;background:#347c78;color:#fffaf2;font-size:15px}
+.hero-message-text{color:#24384c;font:500 15px/1.45 var(--font-sans)}
+.hero-message-time{flex:none;align-self:flex-end;color:#8a97a3;font:600 11px var(--font-sans)}
+.hero-caret{display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:#934533;animation:caret-blink 1s steps(1) infinite}
+@keyframes caret-blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.canvas-node{transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out),border-color .45s var(--ease-out)}
+.canvas-node.is-active{transform:translateY(-4px);border-color:#93453388;box-shadow:0 0 0 3px #93453333,0 24px 48px #93453326}
+.canvas-node.is-done{border-color:#347c7866}
+.node-approval.is-active{box-shadow:0 0 0 3px #93453355,0 26px 52px #172f4240}
+.canvas-node-icon{transition:transform .45s var(--ease-out),background-color .45s var(--ease-out)}
+.canvas-node.is-active .canvas-node-icon{transform:scale(1.12)}
+.canvas-check{position:absolute;right:-9px;bottom:-9px;display:grid;width:24px;height:24px;place-items:center;border-radius:50%;background:#347c78;color:#fff;font-size:13px;opacity:0;transform:scale(.4);transition:opacity .35s var(--ease-out),transform .35s var(--ease-out)}
+.canvas-node.is-done .canvas-check{opacity:1;transform:scale(1)}
+.canvas-link{background:linear-gradient(90deg,#934533 50%,#93453340 50%);background-size:200% 100%;background-position:100% 0;transition:background-position .6s var(--ease-inout)}
+.canvas-link.is-live{background-position:0 0}
+@media(max-width:900px){.canvas-link{background:linear-gradient(180deg,#934533 50%,#93453340 50%);background-size:100% 200%;background-position:0 100%}
+.canvas-link.is-live{background-position:0 0}}
+.canvas-wrap{position:relative}
+.canvas-wrap::before{position:absolute;inset:-40px 8% auto;height:340px;border-radius:50%;background:radial-gradient(closest-side,#93453314,transparent);content:"";pointer-events:none;animation:glow-drift 9s ease-in-out infinite alternate}
+@keyframes glow-drift{from{transform:translateX(-4%) scale(1)}to{transform:translateX(4%) scale(1.08)}}
+.canvas-wrap.is-expanded{transform:scale(1.07) translateY(8px)}
+@media(max-width:900px){.canvas-wrap.is-expanded{transform:scale(1.015)}}
+/* Nav settles as you scroll */
+.review-header .site-header-inner{transition:box-shadow .35s var(--ease-out),background-color .35s var(--ease-out)}
+.review-header.is-scrolled .site-header-inner{box-shadow:0 18px 44px #17324926;background:#f8f3e9f5}
+/* Card spotlight follows the cursor */
+.price-card,.service-detail-card,.next-steps-grid li{position:relative}
+.price-card::after,.service-detail-card::after,.next-steps-grid li::after{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),#93453314,transparent 65%);content:"";opacity:0;pointer-events:none;transition:opacity .35s var(--ease-out)}
+.price-card:hover::after,.service-detail-card:hover::after,.next-steps-grid li:hover::after{opacity:1}
+/* Headings rise with a touch more ceremony */
+.reveal.is-visible .section-heading h2,.reveal.is-visible .trust-copy h2{animation:fluid-rise .65s var(--ease-out) both}
+.reveal.is-visible .section-heading p,.reveal.is-visible .trust-lead{animation:fluid-rise .65s var(--ease-out) .1s both}
+@media(prefers-reduced-motion:reduce){
+  .hero-caret{display:none}
+  .canvas-node.is-active{transform:none}
+  .canvas-wrap::before{animation:none}
+}
