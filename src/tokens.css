@@ -13,5 +13,7 @@
   --teal:#347c78;
   --font-sans:Arial,Helvetica,sans-serif;
   --font-display:Georgia,'Times New Roman',serif;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-inout:cubic-bezier(.65,0,.35,1);
 }
 ::selection{background:#e9ad8e;color:#172f42}
