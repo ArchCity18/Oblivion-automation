@@ -26,13 +26,23 @@ export function PricingSection({ openAudit, reducedMotion }: { openAudit: (messa
     <div className="pricing-grid pricing-three">{pricingPlans.map((plan: Plan) => <article className={`price-card${plan.featuredReason ? ' price-featured' : ''}`} key={plan.id}>
       {plan.featuredReason && <span className="featured-ribbon">{plan.featuredReason}</span>}<span className="plan-label">{plan.eyebrow}</span><h3>{plan.title}</h3><p>{plan.suitableFor}</p>
       <div className="scope-price">{plan.priceLine}</div><p className="price-note">{plan.priceNote}</p>
-      <details className="price-more"><summary>Scope details</summary><ul>{plan.includes.map((item: string) => <li key={item}>{item}</li>)}</ul></details>
-      <div className="price-factors"><strong>What affects the price</strong><ul><li>Number of workflows</li><li>Channels connected</li><li>Languages required</li><li>Support level</li></ul></div>
+      <ul className="price-includes">{plan.includes.map((item: string) => <li key={item}>{item}</li>)}</ul>
       <button type="button" className={`button ${plan.featuredReason ? 'button-primary' : 'button-quiet'} full`} onClick={() => openAudit(plan.id === 'starter' ? `Hi Oblivion Automation, I’d like a quote for the First workflow founding pilot (${plan.priceLine}). Is a founding place still available?` : `Hi Oblivion Automation, I’d like a quote for ${plan.title} (${plan.priceLine}).`, 'pricing')}>Request a quote <span aria-hidden="true">↗</span></button>
     </article>)}</div>
+    <div className="price-factors-once"><strong>What affects the final price</strong><ul><li>Number of workflows</li><li>Channels connected</li><li>Languages required</li><li>Support level</li></ul></div>
     <p className="pricing-note">Prices in Ghana cedis. 50% to start, 50% on handover. Meta WhatsApp and AI usage fees are separate and itemised in your written quote after a free audit — the quote fixes the final figure before work begins.</p>
     <p className="conversation-note">Typical first conversation: 15 minutes on WhatsApp. No obligation.</p>
   </div></motion.section>
+}
+
+
+export function NextStepsSection() {
+  const steps = [
+    { n: '01', title: 'A 15-minute WhatsApp chat', body: 'Tell us where the day gets stuck — which enquiries pile up, and what your team answers again and again. No obligation, and no need to understand the technology first.' },
+    { n: '02', title: 'A free audit and a fixed written quote', body: 'We scope one workflow and put the price in writing before work begins: 50% to start, 50% on handover, with Meta WhatsApp and AI usage fees itemised separately. Nothing starts until you agree the scope.' },
+    { n: '03', title: 'A pilot with your team in control', body: 'Replies are drafted from information you approve and reviewed with your team before anything goes live. Exceptions and urgent cases go straight to a person. We expand only after the first workflow proves itself on real enquiries.' },
+  ]
+  return <section className="next-steps section" id="next-steps" aria-labelledby="next-steps-title"><div className="container"><div className="section-heading centered"><span className="kicker">WHAT HAPPENS NEXT</span><h2 id="next-steps-title">Saying yes commits you<br /><span>to a conversation, not a contract.</span></h2></div><ol className="next-steps-grid">{steps.map(step => <li key={step.n}><span className="next-step-no">{step.n}</span><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol></div></section>
 }
 
 export function ContactSection({ intakeRef, reducedMotion }: ContactProps) {
