@@ -830,3 +830,18 @@ html{scroll-padding-top:110px}
   .canvas-node.is-active{transform:none}
   .canvas-wrap::before{animation:none}
 }
+
+/* Animated pause/resume: icon morph + rotation countdown */
+.workflow-pause{position:relative;display:inline-flex;align-items:center;gap:9px;overflow:hidden;transition:border-color .2s var(--ease-out),color .2s var(--ease-out),background-color .2s var(--ease-out),transform .15s var(--ease-out)}
+.workflow-pause:active{transform:scale(.97)}
+.pause-icon{position:relative;width:12px;height:12px;flex:none}
+.pause-icon i{position:absolute;top:1px;width:4px;height:10px;border-radius:2px;background:currentColor;transition:transform .35s var(--ease-out),opacity .25s var(--ease-out),clip-path .35s var(--ease-out)}
+.pause-icon i:first-child{left:1px}
+.pause-icon i:last-child{right:1px}
+.workflow-pause.is-paused .pause-icon i:first-child{transform:translateX(3px) scaleY(1.15);clip-path:polygon(0 0,100% 50%,0 100%);width:9px}
+.workflow-pause.is-paused .pause-icon i:last-child{opacity:0;transform:translateX(-4px) scale(.5)}
+.pause-label{animation:panel-in .3s var(--ease-out) both}
+.pause-progress{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#934533,#347c78);transform-origin:left;animation:pause-countdown 7s linear forwards}
+.workflow-pause.is-hover-paused .pause-progress{animation-play-state:paused;opacity:.45}
+@keyframes pause-countdown{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.pause-progress{display:none}}
