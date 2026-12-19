@@ -125,3 +125,41 @@
   .contact-copy-list>div{grid-template-columns:1fr auto}
   .contact-copy-list b{grid-column:1/-1}
 }
+
+/* P1: pricing inclusions visible, price factors once, next steps, mobile CTA hierarchy */
+.price-includes{display:grid;gap:8px;margin:12px 0 18px;padding:14px 0 0;border-top:1px solid #172f4220;list-style:none}
+.price-includes li{position:relative;padding-left:26px;color:#334b5d;font:400 15px/1.5 var(--font-sans)}
+.price-includes li:before{content:"✓";position:absolute;left:0;top:0;color:#347c78;font-weight:700}
+.pricing-three .price-card>.button{margin-top:auto}
+.price-factors-once{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;max-width:1080px;margin:26px auto 0;padding:16px 20px;border:1px solid #172f4220;border-radius:14px;background:#fffaf2}
+.price-factors-once strong{color:#263f51;font:600 15px/1.4 var(--font-sans)}
+.price-factors-once ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:0;padding:0;list-style:none}
+.price-factors-once li{color:#334b5d;font:400 14px/1.5 var(--font-sans)}
+.price-factors-once li:before{content:"· ";color:#934533;font-weight:700}
+.next-steps{background:#fffaf2}
+.next-steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1080px;margin:0 auto;padding:0;list-style:none}
+.next-steps-grid li{padding:24px;border:1px solid #172f4220;border-radius:16px;background:#f3eee4}
+.next-step-no{display:inline-block;margin-bottom:12px;color:#934533;font:700 14px/1 var(--font-sans);letter-spacing:.14em}
+.next-steps-grid h3{margin:0 0 10px;color:#172f42;font:600 19px/1.35 var(--font-sans)}
+.next-steps-grid p{margin:0;color:#334b5d;font:400 15px/1.6 var(--font-sans)}
+.eyebrow-rest{white-space:normal}
+@media(max-width:820px){.next-steps-grid{grid-template-columns:1fr}}
+@media(max-width:680px){
+  .hero-actions .button-quiet{display:none}
+  .hero-copy .eyebrow{display:block}
+  .eyebrow-rest{display:block;margin-top:4px}
+  .price-factors-once{flex-direction:column;text-align:center}
+}
+/* Visual order must match DOM order (homepage.css legacy order values predate workflows/trust/founder sections) */
+main{display:flex;flex-direction:column}
+main>.hero{order:0}
+main>#sandbox{order:10}
+main>.demo-live-cta{order:11}
+main>.optional-proof{order:12}
+main>#workflows{order:20}
+main>#trust{order:30}
+main>#services{order:40}
+main>#pricing{order:50}
+main>#next-steps{order:60}
+main>.founder{order:70}
+main>#contact{order:80}

@@ -15,8 +15,13 @@ first replies, clear handoffs, and human approval where it matters.
 - Five service offers: customer enquiry automation, lead capture &
   qualification, appointment scheduling, administrative workflow automation,
   and AI-assisted business operations.
-- Published Ghana-cedi pricing (founding pilot, guided pilot, operations
-  support), FAQ, founder section, and a WhatsApp/email intake form that
+- Published Ghana-cedi pricing with inclusions visible on each card
+  (founding pilot, guided pilot, operations support), a "what happens
+  next" section using only confirmed commitments (15-minute chat, free
+  audit, fixed written quote, pilot with human approval — no invented
+  response-time or delivery timeline), FAQ, founder section, a branded
+  `public/404.html`, a `<noscript>` contact fallback, and a WhatsApp/email
+  intake form that
   prepares a draft message. The form does not send or store details by
   itself; the visitor reviews the draft in WhatsApp or their email app and
   presses send there. WhatsApp links carry context and a source tag
@@ -51,6 +56,12 @@ Business content lives in `src/siteContent.ts`: contact email, WhatsApp
 number, pricing plans, founder details, proof, and FAQ. Keep claims honest —
 no invented pricing, testimonials, or client results. The proof section stays
 hidden until there is a real walkthrough, pilot note, or customer quote.
+
+## Analytics and privacy decision
+
+No analytics and no analytics cookies. Conversion attribution is done with
+source-tagged WhatsApp prefills only. Adding analytics later requires a
+privacy note on the site first and an explicit owner decision.
 
 ## Deploy
 
