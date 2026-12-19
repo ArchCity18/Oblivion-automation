@@ -36,22 +36,76 @@ export function Reveal({ as: Tag = 'div', className = '', id, children }: { as?:
 export function Logo() { return <a href="#top" className="brand brand-image" aria-label="Oblivion Automation home"><svg className="brand-mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#172f42" /><circle cx="30" cy="34" r="15" fill="none" stroke="#f3eee4" strokeWidth="6" /><circle cx="47" cy="17" r="6" fill="#d96e56" /></svg><span className="brand-copy"><b>OBLIVION <i>AUTOMATION</i></b></span></a> }
 
 
+const heroMessages = [
+  'Hi, do you open on Saturdays? My tooth has been hurting since yesterday.',
+  'Hello, can you deliver to East Legon today? How much is the fee?',
+  'Good evening, is the 2-bedroom at Osu still available for viewing?',
+]
+
 export function WorkflowCanvas() {
   const [expanded, setExpanded] = useState(false)
+  const reducedMotion = usePrefersReducedMotion()
+  const [typed, setTyped] = useState(heroMessages[0])
+  const [activeStep, setActiveStep] = useState(-1)
+  const [inView, setInView] = useState(true)
+  const wrapRef = useRef<HTMLDivElement | null>(null)
   const nodes = [
     { icon: '✉', label: 'Enquiry arrives', sub: 'WhatsApp · 9:04pm' },
     { icon: '✓', label: 'Check approved info', sub: 'Hours · services · rules' },
     { icon: '✳', label: 'Classify & draft', sub: 'Intent + urgency', agent: true },
     { icon: '✋', label: 'Ask for approval', sub: 'Owner decides', human: true },
   ]
-  return <div className={`canvas-wrap${expanded ? ' is-expanded' : ''}`}>
+  useEffect(() => {
+    const el = wrapRef.current
+    if (!el || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.15 })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    if (reducedMotion || !inView) return
+    let cancelled = false
+    const wait = (ms: number) => new Promise<void>(resolve => window.setTimeout(resolve, ms))
+    async function run() {
+      let index = 0
+      await wait(1400)
+      while (!cancelled) {
+        const message = heroMessages[index % heroMessages.length]
+        setActiveStep(-1)
+        setTyped('')
+        await wait(350)
+        for (let i = 1; i <= message.length && !cancelled; i++) {
+          setTyped(message.slice(0, i))
+          await wait(26)
+        }
+        await wait(420)
+        for (let step = 0; step < 4 && !cancelled; step++) {
+          setActiveStep(step)
+          await wait(680)
+        }
+        if (cancelled) break
+        setActiveStep(4)
+        await wait(2400)
+        index++
+      }
+    }
+    run()
+    return () => { cancelled = true }
+  }, [reducedMotion, inView])
+  return <div ref={wrapRef} className={`canvas-wrap${expanded ? ' is-expanded' : ''}`}>
+    <div className="hero-message" aria-hidden="true">
+      <span className="hero-message-avatar">✉</span>
+      <span className="hero-message-text">{typed}<i className="hero-caret" /></span>
+      <span className="hero-message-time">9:04pm</span>
+    </div>
     <div className="canvas-flow" aria-label="Example workflow: enquiry arrives, approved information is checked, the message is classified and a reply drafted, then the owner approves before anything is sent.">
       {nodes.map((n, i) => <div className="canvas-step" key={n.label} style={{ animationDelay: `${0.15 + i * 0.14}s` }}>
-        {i > 0 && <span className="canvas-link" aria-hidden="true" style={{ animationDelay: `${0.05 + i * 0.14}s` }} />}
-        <div className={`canvas-node${n.human ? ' node-approval' : ''}${n.agent ? ' node-agent' : ''}`}>
+        {i > 0 && <span className={`canvas-link${activeStep >= i ? ' is-live' : ''}`} aria-hidden="true" style={{ animationDelay: `${0.05 + i * 0.14}s` }} />}
+        <div className={`canvas-node${n.human ? ' node-approval' : ''}${n.agent ? ' node-agent' : ''}${activeStep === i ? ' is-active' : ''}${activeStep > i ? ' is-done' : ''}`}>
           <span className="canvas-node-icon" aria-hidden="true">{n.icon}</span>
           <b>{n.label}</b><small>{n.sub}</small>
           <span className="canvas-port port-in" aria-hidden="true" /><span className="canvas-port port-out" aria-hidden="true" />
+          <span className="canvas-check" aria-hidden="true">✓</span>
         </div>
         {n.agent && <div className="canvas-subnodes" aria-hidden="true">
           <span><i>Approved facts</i><em>GROUNDING</em></span>
@@ -60,7 +114,7 @@ export function WorkflowCanvas() {
         </div>}
       </div>)}
       <div className="canvas-step canvas-expand-step" style={{ animationDelay: '0.85s' }}>
-        <span className="canvas-link" aria-hidden="true" style={{ animationDelay: '0.75s' }} />
+        <span className={`canvas-link${activeStep >= 4 ? ' is-live' : ''}`} aria-hidden="true" style={{ animationDelay: '0.75s' }} />
         <span className="canvas-click-tag" aria-hidden="true">CLICK HERE</span>
         <button type="button" className="canvas-expand" aria-expanded={expanded} aria-controls="canvas-branches" aria-label="Reveal what happens after approval" onClick={() => setExpanded(v => !v)}>{expanded ? '−' : '+'}</button>
       </div>

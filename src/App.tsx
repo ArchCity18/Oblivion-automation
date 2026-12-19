@@ -22,6 +22,7 @@ export default function App() {
   const [copiedJson, setCopiedJson] = useState(false)
   const [technicalOpen, setTechnicalOpen] = useState(false)
   const [contactInView, setContactInView] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const timers = useRef<number[]>([])
   const intakeSection = useRef<HTMLDivElement | null>(null)
   const business = businesses[industry]
@@ -34,6 +35,20 @@ export default function App() {
   }, [])
   useEffect(() => { const update = () => setClock(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })); update(); const id = window.setInterval(update, 30000); return () => clearInterval(id) }, [])
   useEffect(() => () => timers.current.forEach(window.clearTimeout), [])
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    const onMove = (event: MouseEvent) => {
+      const card = (event.target as HTMLElement).closest<HTMLElement>('.price-card,.service-detail-card,.next-steps-grid li')
+      if (!card) return
+      const rect = card.getBoundingClientRect()
+      card.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+      card.style.setProperty('--my', `${event.clientY - rect.top}px`)
+    }
+    window.addEventListener('mousemove', onMove, { passive: true })
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('mousemove', onMove) }
+  }, [])
   function openAudit(message: string, source: string) { window.open(whatsappHref(message, source), '_blank', 'noopener,noreferrer') }
   function chooseIndustry(next: Industry) { timers.current.forEach(window.clearTimeout); timers.current = []; setIndustry(next); setConversation(null); setBusy(false); setPipeline(0); setCustomPrompt('') }
   function buildCustomScenario(text: string): Scenario {
@@ -73,7 +88,7 @@ export default function App() {
 
   return <div className="site-shell" id="top">
     <a className="skip-link" href="#main-content">Skip to main content</a>
-    <header className="site-header review-header"><div className="container site-header-inner"><Logo /><nav className="review-nav" aria-label="Main navigation"><a href="#sandbox">Demo</a><a href="#workflows">Workflows</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a className="button button-primary site-header-cta" href={whatsappHref(conversationMessage, 'header')} target="_blank" rel="noopener noreferrer">WhatsApp us</a></nav></div></header>
+    <header className={`site-header review-header${scrolled ? ' is-scrolled' : ''}`}><div className="container site-header-inner"><Logo /><nav className="review-nav" aria-label="Main navigation"><a href="#sandbox">Demo</a><a href="#workflows">Workflows</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a className="button button-primary site-header-cta" href={whatsappHref(conversationMessage, 'header')} target="_blank" rel="noopener noreferrer">WhatsApp us</a></nav></div></header>
     <main id="main-content">
       <section className="hero hero-canvas">
         <div className="container hero-center">
