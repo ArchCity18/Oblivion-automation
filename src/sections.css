@@ -856,3 +856,21 @@ html{scroll-padding-top:110px}
 .workflow-pause.is-hover-paused .pause-live-dot{background:#934533;animation-play-state:paused;opacity:.6}
 .workflow-pause.is-hover-paused .pause-progress{opacity:.85}
 @media(prefers-reduced-motion:reduce){.pause-live-dot,.workflow-pause .pause-icon i{animation:none}}
+
+/* Workflow illustration execution sequence */
+.workflow-node{position:relative;transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out),border-color .45s var(--ease-out)}
+.workflow-node.is-active{transform:translateY(-6px) scale(1.03);box-shadow:0 0 0 3px #e8a58c88,0 28px 52px #00000066}
+.workflow-node-final.is-active{box-shadow:0 0 0 3px #f3d9cf99,0 28px 56px #93453388}
+.workflow-node-icon{transition:transform .45s var(--ease-out)}
+.workflow-node.is-active .workflow-node-icon{transform:scale(1.18) rotate(-4deg)}
+.workflow-check{position:absolute;right:-9px;bottom:-9px;display:grid;width:26px;height:26px;place-items:center;border-radius:50%;background:#35c759;color:#fff;font-size:14px;opacity:0;transform:scale(.4);transition:opacity .35s var(--ease-out),transform .35s var(--ease-out)}
+.workflow-node.is-done .workflow-check{opacity:1;transform:scale(1)}
+.workflow-link{height:3px;border-radius:99px;background:linear-gradient(90deg,#e8a58c 50%,#e8a58c44 50%);background-size:200% 100%;background-position:100% 0;transition:background-position .65s var(--ease-inout)}
+.workflow-link.is-live{background-position:0 0}
+@media(max-width:900px){.workflow-link{width:3px;background:linear-gradient(180deg,#e8a58c 50%,#e8a58c44 50%);background-size:100% 200%;background-position:0 100%}
+.workflow-link.is-live{background-position:0 0}}
+.workflow-subs span{transition:border-color .45s var(--ease-out),color .45s var(--ease-out),background-color .45s var(--ease-out),transform .45s var(--ease-out)}
+.workflow-subs.is-lit span{border-color:#e8a58c;color:#f7f1e6;background:#e8a58c22;transform:translateY(-3px)}
+.workflow-subs.is-lit span:nth-child(2){transition-delay:.12s}
+.workflow-subs.is-lit span:nth-child(3){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.workflow-node.is-active{transform:none}}
