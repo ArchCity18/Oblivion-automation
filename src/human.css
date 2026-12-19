@@ -1,42 +1,42 @@
-:root{font-family:"Montserrat",Arial,sans-serif;--mono:"Montserrat",Arial,sans-serif}
-body,.site-shell,button,input,textarea{font-family:"Montserrat",Arial,sans-serif}
+:root{font-family:var(--font-sans);--mono:var(--font-sans)}
+body,.site-shell,button,input,textarea{font-family:var(--font-sans)}
 .site-shell{background:#f3eee4;color:#172f42}
 .announce{display:none}
 .brand{gap:0}
 .brand-copy b{font-size:12px;letter-spacing:.11em;color:#172f42}
 .brand-copy b i{color:#172f42}
-.brand-copy small{margin-top:4px;color:#697781;font-family:Montserrat,Arial,sans-serif;font-size:8px;letter-spacing:.12em}
-.eyebrow,.kicker,.panel-kicker,.plan-label,.service-no,.service-tags span,.visual-meta,.visual-foot,.window-brand,.window-live,.trace-id,.json-heading,.db-foot,.sandbox-caption,.prompt-title,.chat-channel,.chat-top small,.bubble small,.day-chip,.footer-bottom{font-family:Montserrat,Arial,sans-serif;letter-spacing:.055em}
+.brand-copy small{margin-top:4px;color:#697781;font-family:var(--font-sans);font-size:8px;letter-spacing:.12em}
+.eyebrow,.kicker,.panel-kicker,.plan-label,.service-no,.service-tags span,.visual-meta,.visual-foot,.window-brand,.window-live,.trace-id,.json-heading,.db-foot,.sandbox-caption,.prompt-title,.chat-channel,.chat-top small,.bubble small,.day-chip,.footer-bottom{font-family:var(--font-sans);letter-spacing:.055em}
 .hero{padding-top:55px;padding-bottom:28px}
 .hero-grid{min-height:430px;grid-template-columns:1.04fr .96fr;gap:52px}
-.hero h1{max-width:610px;font-family:Montserrat,Arial,sans-serif;font-size:clamp(43px,5vw,62px);font-weight:600;line-height:1.08;letter-spacing:-.055em}
-.hero h1>span.hero-accent{padding-left:0;font-family:Montserrat,Arial,sans-serif;font-size:1em;font-weight:700;font-style:normal;letter-spacing:-.055em}
-.hero h1 em{margin:0;font-family:Montserrat,Arial,sans-serif;font-size:1em;font-weight:500;font-style:normal;letter-spacing:-.055em}
+.hero h1{max-width:610px;font-family:var(--font-sans);font-size:clamp(43px,5vw,62px);font-weight:600;line-height:1.08;letter-spacing:-.055em}
+.hero h1>span.hero-accent{padding-left:0;font-family:var(--font-sans);font-size:1em;font-weight:700;font-style:normal;letter-spacing:-.055em}
+.hero h1 em{margin:0;font-family:var(--font-sans);font-size:1em;font-weight:500;font-style:normal;letter-spacing:-.055em}
 .hero .accent-dot{color:#d96e56}
 .hero-lead{max-width:490px;color:#526273;font-size:13px;line-height:1.9}
-.hero-proof{gap:18px;color:#526273;font-family:Montserrat,Arial,sans-serif;font-size:9px;letter-spacing:0}
+.hero-proof{gap:18px;color:#526273;font-family:var(--font-sans);font-size:9px;letter-spacing:0}
 .hero-visual{height:414px}
-.trust-strip{padding-block:17px 4px;font-family:Montserrat,Arial,sans-serif;font-size:8px;letter-spacing:.1em}
+.trust-strip{padding-block:17px 4px;font-family:var(--font-sans);font-size:8px;letter-spacing:.1em}
 .problem-section{position:relative;padding:79px 0 73px;border-block:1px solid #172f4219;background:#eae3d7}
 .problem-grid{display:grid;grid-template-columns:1.08fr .72fr;gap:28px 60px;align-items:center}
-.problem-copy .kicker{color:#b85b47;font-family:Montserrat,Arial,sans-serif;font-size:9px;font-weight:700;letter-spacing:.12em}
+.problem-copy .kicker{color:#b85b47;font-family:var(--font-sans);font-size:9px;font-weight:700;letter-spacing:.12em}
 .problem-copy h2{margin:14px 0 13px;color:#172f42;font-size:clamp(30px,3.5vw,43px);font-weight:600;line-height:1.2;letter-spacing:-.045em}
 .problem-copy h2 span{color:#677a84;font-weight:500}
 .problem-copy>p{max-width:540px;margin:0;color:#566774;font-size:12px;line-height:1.9}
 .problem-note{position:relative;padding:27px 25px 24px;border:1px solid #172f4221;border-radius:3px;background:#f7f3eb;box-shadow:0 10px 28px #172f420b}
 .note-mark{height:25px;color:#d96e56;font-family:Georgia,serif;font-size:48px;line-height:1}
 .problem-note p{margin:8px 0 20px;color:#20394b;font-size:15px;font-weight:500;line-height:1.7;letter-spacing:-.02em}
-.problem-note>span{color:#7a858a;font-family:Montserrat,Arial,sans-serif;font-size:7px;font-weight:600;letter-spacing:.11em}
+.problem-note>span{color:#7a858a;font-family:var(--font-sans);font-size:7px;font-weight:600;letter-spacing:.11em}
 .solution-line{grid-column:1/-1;display:grid;grid-template-columns:38px 1fr auto;gap:17px;align-items:center;margin-top:11px;padding-top:23px;border-top:1px solid #172f4220}
 .solution-mark{display:grid;width:34px;height:34px;place-items:center;border:1px solid #d96e5680;border-radius:50%;color:#bd5a45;font-size:14px;font-weight:600}
 .solution-line p{max-width:690px;margin:0;color:#536371;font-size:10px;line-height:1.8}
 .solution-line p b{color:#20394b;font-weight:700}
 .solution-line>a{color:#a84f3d;font-size:9px;font-weight:600;white-space:nowrap}
 .solution-line>a span{padding-left:5px}
-.section-heading h2,.centered h2,.faq-intro h2,.service-card h3,.price-card h3,.contact-modal h2{font-family:Montserrat,Arial,sans-serif;font-weight:600;letter-spacing:-.04em}
+.section-heading h2,.centered h2,.faq-intro h2,.service-card h3,.price-card h3,.contact-modal h2{font-family:var(--font-sans);font-weight:600;letter-spacing:-.04em}
 .section-heading h2{font-size:clamp(30px,3.6vw,43px)}
 .centered h2{font-size:clamp(30px,3.6vw,42px)}
-.section-heading h2 span,.faq-intro h2 em{font-family:Montserrat,Arial,sans-serif;font-style:normal;font-weight:500}
+.section-heading h2 span,.faq-intro h2 em{font-family:var(--font-sans);font-style:normal;font-weight:500}
 .service-card h3{font-size:16px;font-weight:600;line-height:1.45}
 .price-card h3{font-size:19px;font-weight:600}
 .faq-intro h2{font-size:clamp(37px,4vw,48px);font-weight:600}
@@ -44,9 +44,9 @@ body,.site-shell,button,input,textarea{font-family:"Montserrat",Arial,sans-serif
 .contact-modal h2{font-size:29px;font-weight:600}
 .kicker{font-weight:600}
 .service-card{border-radius:4px}
-.button,.service-link,.faq-contact,.footer-whatsapp,.footer-contact>a{font-family:Montserrat,Arial,sans-serif}
+.button,.service-link,.faq-contact,.footer-whatsapp,.footer-contact>a{font-family:var(--font-sans)}
 .sandbox-caption,.prompt-button,.pipeline-step>div>small,.json-view,.db-foot,.chat-channel,.chat-top small,.bubble small,.day-chip{letter-spacing:.015em}
-.site-footer .brand-copy b{font-family:Montserrat,Arial,sans-serif}
+.site-footer .brand-copy b{font-family:var(--font-sans)}
 @media(max-width:900px){.hero-grid{gap:27px}.problem-grid{gap:25px 34px}}
 @media(max-width:680px){.hero{padding-top:33px}.hero-grid{grid-template-columns:1fr;gap:13px;min-height:0}.hero-visual{height:350px}.problem-section{padding:58px 0}.problem-grid{grid-template-columns:1fr;gap:21px}.problem-copy h2{font-size:34px}.problem-note{max-width:500px}.solution-line{grid-column:auto;grid-template-columns:34px 1fr;gap:12px;margin-top:4px;padding-top:19px}.solution-line>a{grid-column:2}.section-heading h2,.centered h2{font-size:34px}}
 @media(max-width:390px){.brand-copy b{font-size:10px}.hero-proof{gap:9px;font-size:8px}.hero-visual{height:320px}}

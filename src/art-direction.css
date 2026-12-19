@@ -3,8 +3,8 @@
 .hero-copy{max-width:590px}
 .eyebrow{letter-spacing:.17em}
 h1{max-width:600px;font-size:clamp(44px,5vw,66px);line-height:1.025;letter-spacing:-.072em}
-h1>span.hero-accent{padding-left:.035em;font-family:"DM Serif Display",Georgia,serif;font-size:1.11em;font-weight:400;font-style:italic;letter-spacing:-.045em}
-h1 em{margin-top:2px;font-family:"DM Serif Display",Georgia,serif;font-size:.94em;font-weight:400;font-style:italic;letter-spacing:-.04em}
+h1>span.hero-accent{padding-left:.035em;font-family:var(--font-display);font-size:1.11em;font-weight:400;font-style:italic;letter-spacing:-.045em}
+h1 em{margin-top:2px;font-family:var(--font-display);font-size:.94em;font-weight:400;font-style:italic;letter-spacing:-.04em}
 .accent-dot{color:#df7359}
 .hero-lead{max-width:475px;font-size:13px;line-height:1.86}
 .hero-actions{margin-top:27px}
@@ -14,7 +14,7 @@ h1 em{margin-top:2px;font-family:"DM Serif Display",Georgia,serif;font-size:.94e
 .scene-wrap{z-index:1}
 .visual-meta,.visual-foot{letter-spacing:.12em}
 .trust-strip{padding-top:20px;padding-bottom:5px;letter-spacing:.12em}
-.section-heading h2,.centered h2{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(34px,4.2vw,49px);font-weight:400;line-height:1.12;letter-spacing:-.035em}
+.section-heading h2,.centered h2{font-family:var(--font-display);font-size:clamp(34px,4.2vw,49px);font-weight:400;line-height:1.12;letter-spacing:-.035em}
 .section-heading h2 span{font-style:italic}
 .kicker{letter-spacing:.15em}
 .sandbox-window{border-radius:5px;box-shadow:0 25px 72px #1732491b,0 2px 5px #1732490b}
@@ -33,23 +33,23 @@ h1 em{margin-top:2px;font-family:"DM Serif Display",Georgia,serif;font-size:.94e
 .service-card:nth-child(3):before{background:linear-gradient(90deg,#172f42,#172f4200)}
 .service-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px #17324918,0 1px 0 #ffffffb0 inset}
 .service-icon{border-radius:50%;background:linear-gradient(145deg,#fffdf8,#f1e8dc);box-shadow:0 4px 12px #17324910}
-.service-card h3{font-family:"DM Serif Display",Georgia,serif;font-size:19px;font-weight:400;letter-spacing:-.015em}
+.service-card h3{font-family:var(--font-display);font-size:19px;font-weight:400;letter-spacing:-.015em}
 .service-card p{max-width:300px;font-size:10px}
 .service-tags span{letter-spacing:.07em}
 .service-link{font-family:var(--mono);letter-spacing:.035em}
 .price-card{border-radius:3px;box-shadow:0 11px 35px #1732490c,0 1px 0 #ffffffbb inset}
 .price-featured{box-shadow:0 18px 48px #d96e561b,0 1px 0 #ffffffc9 inset}
-.price-card h3{font-family:"DM Serif Display",Georgia,serif;font-size:23px;font-weight:400;letter-spacing:-.02em}
+.price-card h3{font-family:var(--font-display);font-size:23px;font-weight:400;letter-spacing:-.02em}
 .featured-ribbon{top:14px;right:-24px;width:126px;letter-spacing:.1em}
 .payment-guarantee{box-shadow:0 4px 14px #56856c10}
 .site-footer{background:radial-gradient(ellipse at 12% 0%,#2c4b5e,#172f42 55%)}
 .contact-modal{border-radius:4px;box-shadow:0 28px 100px #091b2b66,0 1px 0 #fff9 inset}
-.contact-modal h2{font-family:"DM Serif Display",Georgia,serif;font-size:34px;font-weight:400;letter-spacing:-.025em}
+.contact-modal h2{font-family:var(--font-display);font-size:34px;font-weight:400;letter-spacing:-.025em}
 .contact-form input,.contact-form textarea{transition:border-color .18s,box-shadow .18s}
 .contact-form input:focus,.contact-form textarea:focus{border-color:#d96e56;box-shadow:0 0 0 3px #d96e5615;outline:none}
 .questions-section{border-top:1px solid #17324913;background:linear-gradient(180deg,#f3eee4,#ebe4d8)}
 .faq-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:70px;align-items:start}
-.faq-intro h2{margin:13px 0 12px;color:#172f42;font-family:"DM Serif Display",Georgia,serif;font-size:clamp(39px,5vw,54px);font-weight:400;line-height:1.03;letter-spacing:-.04em}
+.faq-intro h2{margin:13px 0 12px;color:#172f42;font-family:var(--font-display);font-size:clamp(39px,5vw,54px);font-weight:400;line-height:1.03;letter-spacing:-.04em}
 .faq-intro h2 em{color:#d96e56;font-weight:400}
 .faq-intro>p{max-width:300px;color:#596a77;font-size:11px;line-height:1.85}
 .faq-contact{margin-top:17px;padding:0;border:0;background:none;color:#395d68;font:9px var(--mono);cursor:pointer}

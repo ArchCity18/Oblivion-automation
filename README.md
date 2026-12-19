@@ -9,21 +9,25 @@ first replies, clear handoffs, and human approval where it matters.
 ## What the site includes
 
 - A clearly labelled sample-enquiry demo for clinics, logistics/dispatch, and
-  real estate. The demo uses example rules on the page; it is not connected to
-  live AI, WhatsApp, a CRM, or a calendar, and nothing typed there is sent or
-  saved.
+  real estate. The demo classifier (`src/demoClassifier.ts`) is deterministic
+  and rule-based; it is not connected to live AI, WhatsApp, a CRM, or a
+  calendar, and nothing typed there is sent or saved.
 - Five service offers: customer enquiry automation, lead capture &
   qualification, appointment scheduling, administrative workflow automation,
   and AI-assisted business operations.
-- Pricing plans quoted after scoping, FAQ, founder section, and a
-  WhatsApp/email intake form that prepares a draft message. The form does not
-  send or store details by itself.
+- Published Ghana-cedi pricing (founding pilot, guided pilot, operations
+  support), FAQ, founder section, and a WhatsApp/email intake form that
+  prepares a draft message. The form does not send or store details by
+  itself; the visitor reviews the draft in WhatsApp or their email app and
+  presses send there. WhatsApp links carry context and a source tag
+  (`src/whatsapp.ts`) so conversations can be attributed to a section.
 
 ## Tech
 
-- React 19 + TypeScript + Vite
-- Three.js decorative hero (skipped on small screens, reduced-motion, and
-  Data Saver)
+- React 19 + TypeScript + Vite, framer-motion for reveal animations
+- System font stack (no webfont download); brand mark and favicon are SVG
+- Security and caching headers in `vercel.json` (strict CSP, immutable
+  caching for hashed `/assets/*`)
 
 ## Run locally
 
@@ -32,9 +36,11 @@ npm install
 npm run dev
 ```
 
-## Build
+## Test and build
 
 ```bash
+npm test          # demo classifier + WhatsApp link unit tests (node:test)
+npm run typecheck # strict TypeScript, unused locals/parameters fail
 npm run build
 npm run preview
 ```
@@ -49,4 +55,5 @@ hidden until there is a real walkthrough, pilot note, or customer quote.
 ## Deploy
 
 Deployed on Vercel from the `main` branch. Build command: `npm run build`.
-Output directory: `dist`.
+Output directory: `dist`. Changes go through a pull request and a Vercel
+preview deployment; production is only updated after owner approval.
