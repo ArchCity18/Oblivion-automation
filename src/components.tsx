@@ -134,7 +134,38 @@ export function IndustryWorkflows() {
   const [paused, setPaused] = useState(false)
   const [hoverPaused, setHoverPaused] = useState(false)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const [execStep, setExecStep] = useState(-1)
+  const [panelInView, setPanelInView] = useState(false)
+  const sectionRef = useRef<HTMLElement | null>(null)
   const rotationPaused = paused || hoverPaused || Boolean(reducedMotion)
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el || !('IntersectionObserver' in window)) { setPanelInView(true); return }
+    const observer = new IntersectionObserver(([entry]) => setPanelInView(entry.isIntersecting), { threshold: 0.2 })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    if (reducedMotion || !panelInView) return
+    let cancelled = false
+    const wait = (ms: number) => new Promise<void>(resolve => window.setTimeout(resolve, ms))
+    async function run() {
+      await wait(700)
+      while (!cancelled) {
+        for (let step = 0; step < 5 && !cancelled; step++) {
+          setExecStep(step)
+          await wait(780)
+        }
+        if (cancelled) break
+        setExecStep(5)
+        await wait(2200)
+        setExecStep(-1)
+        await wait(650)
+      }
+    }
+    run()
+    return () => { cancelled = true }
+  }, [reducedMotion, panelInView, active])
   useEffect(() => { if (rotationPaused) return; const id = window.setInterval(() => setActive(a => (a + 1) % industryWorkflows.length), 7000); return () => window.clearInterval(id) }, [rotationPaused])
   const wf = industryWorkflows[active]
   function onTabKeyDown(event: React.KeyboardEvent, index: number) {
@@ -149,13 +180,13 @@ export function IndustryWorkflows() {
     setPaused(true)
     tabRefs.current[next]?.focus()
   }
-  return <section className="workflows section" id="workflows"><div className="container">
+  return <section ref={sectionRef} className="workflows section" id="workflows"><div className="container">
     <div className="section-heading centered"><span className="kicker">SEE YOUR WORKFLOW</span><h2>Built for the way<br />your customers already message you.</h2><p>Pick your business. This is the exact path every enquiry takes — classified, drafted from information you approve, and sent only when your team says yes.</p></div>
     <div className="workflow-tabs" role="tablist" aria-label="Industry workflows">{industryWorkflows.map((w, i) => <button key={w.id} ref={el => { tabRefs.current[i] = el }} id={`workflow-tab-${w.id}`} type="button" role="tab" aria-selected={i === active} aria-controls={`workflow-panel-${w.id}`} tabIndex={i === active ? 0 : -1} className={i === active ? 'active' : ''} onClick={() => { setActive(i); setPaused(true) }} onKeyDown={event => onTabKeyDown(event, i)}>{w.tab}</button>)}<button type="button" className={`workflow-pause${paused ? ' is-paused' : ''}${hoverPaused && !paused ? ' is-hover-paused' : ''}`} aria-pressed={paused} onClick={() => setPaused(v => !v)}><span className="pause-icon" aria-hidden="true"><i /><i /></span><span className="pause-label">{paused ? 'Resume rotation' : hoverPaused ? 'Rotation held' : 'Pause rotation'}</span>{!paused && <span className="pause-live-dot" aria-hidden="true" />}{!paused && !reducedMotion && <span className="pause-progress" key={active} aria-hidden="true" />}</button></div>
     <div className="workflow-panel" key={wf.id} id={`workflow-panel-${wf.id}`} role="tabpanel" aria-labelledby={`workflow-tab-${wf.id}`} onMouseEnter={() => setHoverPaused(true)} onMouseLeave={() => setHoverPaused(false)} onFocus={() => setHoverPaused(true)} onBlur={() => setHoverPaused(false)}>
       <h3>{wf.title}</h3>
-      <div className="workflow-canvas">{wf.nodes.map((n, i) => <div className="workflow-step" key={n[1]} style={{ animationDelay: `${i * 0.13}s` }}><div className={`workflow-node${i === wf.nodes.length - 1 ? ' workflow-node-final' : ''}`}><span className="workflow-node-icon" aria-hidden="true">{n[0]}</span><b>{n[1]}</b><small>{n[2]}</small></div>{i < wf.nodes.length - 1 && <span className="workflow-link" aria-hidden="true" />}</div>)}</div>
-      <div className="workflow-subs" aria-hidden="true">{wf.subs.map(s2 => <span key={s2}>{s2}</span>)}</div>
+      <div className="workflow-canvas">{wf.nodes.map((n, i) => <div className="workflow-step" key={n[1]} style={{ animationDelay: `${i * 0.13}s` }}><div className={`workflow-node${i === wf.nodes.length - 1 ? ' workflow-node-final' : ''}${execStep === i ? ' is-active' : ''}${execStep > i ? ' is-done' : ''}`}><span className="workflow-node-icon" aria-hidden="true">{n[0]}</span><b>{n[1]}</b><small>{n[2]}</small><span className="workflow-check" aria-hidden="true">✓</span></div>{i < wf.nodes.length - 1 && <span className={`workflow-link${execStep > i ? ' is-live' : ''}`} aria-hidden="true" />}</div>)}</div>
+      <div className={`workflow-subs${execStep >= 2 && execStep <= 3 ? ' is-lit' : ''}`} aria-hidden="true">{wf.subs.map(s2 => <span key={s2}>{s2}</span>)}</div>
       <p className="workflow-outcome">{wf.outcome}</p>
     </div>
   </div></section>
