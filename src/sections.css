@@ -845,3 +845,14 @@ html{scroll-padding-top:110px}
 .workflow-pause.is-hover-paused .pause-progress{animation-play-state:paused;opacity:.45}
 @keyframes pause-countdown{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.pause-progress{display:none}}
+
+/* Pause button visibility: unmissable running state */
+.pause-progress{height:5px;box-shadow:0 -1px 10px #93453366}
+.pause-live-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#347c78;animation:pause-live-pulse 1.4s ease-in-out infinite}
+@keyframes pause-live-pulse{0%,100%{transform:scale(1);opacity:1;box-shadow:0 0 0 0 #347c7855}50%{transform:scale(1.25);opacity:.75;box-shadow:0 0 0 6px #347c7800}}
+.workflow-pause:not(.is-paused) .pause-icon i{animation:pause-bars-breathe 1.4s ease-in-out infinite}
+.workflow-pause:not(.is-paused) .pause-icon i:last-child{animation-delay:.18s}
+@keyframes pause-bars-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.72)}}
+.workflow-pause.is-hover-paused .pause-live-dot{background:#934533;animation-play-state:paused;opacity:.6}
+.workflow-pause.is-hover-paused .pause-progress{opacity:.85}
+@media(prefers-reduced-motion:reduce){.pause-live-dot,.workflow-pause .pause-icon i{animation:none}}
