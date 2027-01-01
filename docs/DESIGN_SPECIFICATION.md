@@ -92,3 +92,11 @@ skill for the checklist.
 
 Plain, warm, Ghanaian-business-owner language; honest limits said
 warmly. Full guide and change list: `docs/HUMAN_VOICE.md`.
+
+## Update 2027-01-01 — composition redesign (preview)
+Owner kept the Oblivion palette and adopted n8n-level composition:
+sticky floating pill nav with mobile menu, oversized centred hero
+(`--type-hero`), large labelled workflow workspace with selectable
+nodes, editorial How-it-works 01–05, final CTA, footer nav, wider
+1280px container, larger section type (`--type-section`). Full
+report: `docs/REDESIGN_REPORT.md`.
