@@ -28,7 +28,12 @@ const PRICING = /\b(price|prices|cost|costs|how much|charge|charges|fee|fees|rat
 const HOURS = /\b(open|opens|opening|close|closes|closing|hours|weekend|saturday|sunday|holiday)\b/
 const BOOKING =
   /\b(book|booking|appointment|schedule|reserve|reservation|viewing|view|collection|collect|pickup|pick up|deliver|delivery|slot|available|availability)\b/
-const BOOKING_NEGATED = /\b(don'?t|do not|not|no need|never)\b[^.?!]{0,24}\b(book|booking|appointment|schedule|reserve|viewing)\b/
+const BOOKING_NEGATED = /\b(don'?t|dont|do not|not|no need|never|won'?t|wont)\b[^.?!]{0,24}\b(book|booking|appointment|schedule|reserve|viewing|view)\b/
+// Negated urgency/pain must not escalate: "no emergency", "not urgent",
+// "not in pain" are reassurances, not alarms. Strip those phrases before
+// testing so a second, real alarm word in the same message still escalates.
+const URGENT_NEGATED = /\b(no|not|non|never)\b[^.?!]{0,16}\b(emergency|urgent|urgently)\b/g
+const PAIN_NEGATED = /\b(not|no|never|without)\b[^.?!]{0,16}\b(pain|painful|hurt|hurts|hurting|ache|aching|swollen|swelling|fever)\b/g
 const HUMAN = /\b(speak|talk|person|human|agent|someone|somebody|call me|phone me|manager|owner|receptionist)\b/
 const LOCATION = /\b(where|located|location|address|directions|find you|near)\b/
 const TRACKING = /\b(track|tracking|parcel|package|where is my|status|delay|delayed|late|rider|driver)\b/
@@ -60,7 +65,7 @@ export function classifyDemoMessage(industry: DemoIndustry, rawText: string): De
   if (day) baseExtracted.preferred_day = capitalise(day)
   if (time) baseExtracted.preferred_time = time.toUpperCase()
 
-  if (URGENT.test(lower)) {
+  if (URGENT.test(lower.replace(URGENT_NEGATED, ' '))) {
     return {
       intent: 'urgent_human_follow_up',
       handling: 'human',
@@ -86,7 +91,7 @@ export function classifyDemoMessage(industry: DemoIndustry, rawText: string): De
   }
 
   const topics: string[] = []
-  if (industry === 'clinic' && PAIN.test(lower)) topics.push('pain or discomfort')
+  if (industry === 'clinic' && PAIN.test(lower.replace(PAIN_NEGATED, ' '))) topics.push('pain or discomfort')
   if (industry === 'property' && MAINTENANCE.test(lower)) topics.push('maintenance issue')
   if (industry === 'logistics' && TRACKING.test(lower)) topics.push('delivery status')
   if (COMPLAINT.test(lower) && industry !== 'clinic') topics.push('complaint')
@@ -103,7 +108,7 @@ export function classifyDemoMessage(industry: DemoIndustry, rawText: string): De
     return {
       intent: 'service_information',
       handling: 'approval',
-      reply: `Thanks for your message. I have noted it for ${team} so they can answer accurately rather than guess. Is there anything specific you would like them to know?`,
+      reply: `Thanks for your message. I’ve passed it to ${team} so they can answer you properly rather than guess. Is there anything else you’d like them to know?`,
       next: `Pass the message to ${team} for an accurate answer`,
       topics: ['general enquiry'],
       extracted: { request: 'General enquiry', ...baseExtracted },
@@ -126,7 +131,7 @@ export function classifyDemoMessage(industry: DemoIndustry, rawText: string): De
         )
         break
       case 'maintenance issue':
-        acknowledgements.push('I have flagged that maintenance issue for an agent to follow up urgently')
+        acknowledgements.push('sorry about that — I’ve flagged it for an agent to follow up urgently')
         break
       case 'delivery status':
         acknowledgements.push(
@@ -138,7 +143,7 @@ export function classifyDemoMessage(industry: DemoIndustry, rawText: string): De
         break
       case 'pricing':
         acknowledgements.push(
-          'on pricing, the right figure depends on exactly what you need, so the team will confirm an accurate price rather than this sample guessing',
+          'on the price, it depends on exactly what you need, so the team will confirm the right figure rather than this sample guessing',
         )
         break
       case 'opening hours':
