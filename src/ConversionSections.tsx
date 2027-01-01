@@ -18,7 +18,7 @@ export function ProofSection() {
 
 export function FounderSection() {
   if (!founder.name) return null
-  return <section className="founder section" aria-labelledby="founder-title"><div className={`container founder-layout${founder.photoUrl ? ' has-photo' : ' no-photo'}`}>{founder.photoUrl && <div className="founder-portrait"><img src={founder.photoUrl} alt={`Portrait of ${founder.name}`} loading="lazy" /></div>}<div><span className="kicker">WHO WE ARE</span><h2 id="founder-title">Who’s behind this</h2><h3>{founder.name}</h3>{founder.role && <p className="founder-role">{founder.role}</p>}{founder.city && <p className="founder-city">{founder.city}</p>}{founder.background && <p className="founder-background">{founder.background}</p>}</div></div></section>
+  return <section className="founder section" id="about" aria-labelledby="founder-title"><div className={`container founder-layout${founder.photoUrl ? ' has-photo' : ' no-photo'}`}>{founder.photoUrl && <div className="founder-portrait"><img src={founder.photoUrl} alt={`Portrait of ${founder.name}`} loading="lazy" /></div>}<div><span className="kicker">WHO WE ARE</span><h2 id="founder-title">Who’s behind this</h2><h3>{founder.name}</h3>{founder.role && <p className="founder-role">{founder.role}</p>}{founder.city && <p className="founder-city">{founder.city}</p>}{founder.background && <p className="founder-background">{founder.background}</p>}</div></div></section>
 }
 
 export function PricingSection({ openAudit }: { openAudit: (message: string, source: string) => void }) {
@@ -86,4 +86,18 @@ export function ContactSection({ intakeRef }: ContactProps) {
       <label><span>What would you like to make easier?</span><textarea rows={4} required maxLength={1500} placeholder="Tell us about the task" value={form.automationNeeds} onChange={event => change('automationNeeds', event.target.value)} /></label>
       <p className="no-send-note">This form does not send or store anything by itself. It prepares a draft that opens in WhatsApp or your email app — you review it and press send there.</p><button type="submit" className="button button-primary full">Review your brief <span aria-hidden="true">→</span></button>
   </form>}</div></div></Reveal>
+}
+export function HowItWorksSection() {
+  const steps = [
+    { n: '01', title: 'Understand the workflow', body: 'We look at the messages your team already answers, where they pile up, and what a good reply looks like in your words.' },
+    { n: '02', title: 'Design the solution', body: 'One workflow, scoped in writing: what it checks, what it drafts, and exactly where a person steps in.' },
+    { n: '03', title: 'Build and integrate', body: 'We connect only what the workflow needs and ground every reply in information you have approved.' },
+    { n: '04', title: 'Test realistic scenarios', body: 'Real enquiry shapes — urgent, unclear, after hours — reviewed with your team before anything goes live.' },
+    { n: '05', title: 'Deploy and improve', body: 'Your team approves replies while accuracy is proven. We tune it with you and expand only when it earns it.' },
+  ]
+  return <Reveal as="section" className="how-it-works section" id="how-it-works"><div className="container"><div className="section-heading"><div><span className="kicker">HOW IT WORKS</span><h2>One workflow first.<br /><span>Proven before it grows.</span></h2></div><p>Every build depends on your actual process — these are the stages, not a template we force on you.</p></div><ol className="how-steps">{steps.map(s => <li key={s.n}><span className="how-no" aria-hidden="true">{s.n}</span><div><h3>{s.title}</h3><p>{s.body}</p></div></li>)}</ol></div></Reveal>
+}
+
+export function FinalCtaSection() {
+  return <section className="final-cta section"><div className="container final-cta-inner"><span className="kicker">START WITH ONE WORKFLOW</span><h2>Nobody left on read.<br />Your team still in control.</h2><p>A free audit, a fixed written quote, and a pilot your team approves reply by reply. Saying yes commits you to a conversation, not a contract.</p><div className="hero-actions final-cta-actions"><a className="button button-primary button-pill" href={whatsappHref('Hi Oblivion Automation, I’d like to book a free workflow audit for my business.', 'final cta')} target="_blank" rel="noopener noreferrer">Book a free workflow audit</a><a className="button button-quiet button-pill" href="#pricing">See pricing</a></div></div></section>
 }

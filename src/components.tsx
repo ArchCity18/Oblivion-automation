@@ -49,11 +49,12 @@ export function WorkflowCanvas() {
   const [activeStep, setActiveStep] = useState(-1)
   const [inView, setInView] = useState(true)
   const wrapRef = useRef<HTMLDivElement | null>(null)
+  const [selected, setSelected] = useState(3)
   const nodes = [
-    { icon: '✉', label: 'Enquiry arrives', sub: 'WhatsApp · 9:04pm' },
-    { icon: '✓', label: 'Check approved info', sub: 'Hours · services · rules' },
-    { icon: '✳', label: 'Classify & draft', sub: 'Intent + urgency', agent: true },
-    { icon: '✋', label: 'Ask for approval', sub: 'Owner decides', human: true },
+    { icon: '✉', label: 'Enquiry arrives', sub: 'WhatsApp · 9:04pm', detail: 'A customer messages the way they already do. Nothing changes for them.' },
+    { icon: '✓', label: 'Check approved info', sub: 'Hours · services · rules', detail: 'Prices, hours and policies come only from information you approved. No approved fact, no invented answer.' },
+    { icon: '✳', label: 'Classify & draft', sub: 'Intent + urgency', agent: true, detail: 'The message is sorted by intent and urgency, and a reply is drafted in your voice — urgent or unclear goes straight to a person.' },
+    { icon: '✋', label: 'Ask for approval', sub: 'Owner decides', human: true, detail: 'Your team reads the draft and approves, edits, or takes over. Nothing goes out until your team says yes.' },
   ]
   useEffect(() => {
     const el = wrapRef.current
@@ -92,7 +93,7 @@ export function WorkflowCanvas() {
     run()
     return () => { cancelled = true }
   }, [reducedMotion, inView])
-  return <div ref={wrapRef} className={`canvas-wrap${expanded ? ' is-expanded' : ''}`}>
+  return <div className="workflow-workspace"><div className="workspace-bar"><span className="workspace-dots" aria-hidden="true"><i /><i /><i /></span><span className="workspace-title">Customer enquiry workflow</span><span className="workspace-label">Illustrative workflow demonstration</span></div><div ref={wrapRef} className={`canvas-wrap workspace-canvas${expanded ? ' is-expanded' : ''}`}>
     <div className="hero-message" aria-hidden="true">
       <span className="hero-message-avatar">✉</span>
       <span className="hero-message-text">{typed}<i className="hero-caret" /></span>
@@ -101,12 +102,12 @@ export function WorkflowCanvas() {
     <div className="canvas-flow" aria-label="Example workflow: enquiry arrives, approved information is checked, the message is classified and a reply drafted, then the owner approves before anything is sent.">
       {nodes.map((n, i) => <div className="canvas-step" key={n.label} style={{ animationDelay: `${0.15 + i * 0.14}s` }}>
         {i > 0 && <span className={`canvas-link${activeStep >= i ? ' is-live' : ''}`} aria-hidden="true" style={{ animationDelay: `${0.05 + i * 0.14}s` }} />}
-        <div className={`canvas-node${n.human ? ' node-approval' : ''}${n.agent ? ' node-agent' : ''}${activeStep === i ? ' is-active' : ''}${activeStep > i ? ' is-done' : ''}`}>
+        <button type="button" aria-pressed={selected === i} aria-label={`${n.label} — show explanation`} onClick={() => setSelected(i)} className={`canvas-node${n.human ? ' node-approval' : ''}${n.agent ? ' node-agent' : ''}${activeStep === i ? ' is-active' : ''}${activeStep > i ? ' is-done' : ''}${selected === i ? ' is-selected' : ''}`}>
           <span className="canvas-node-icon" aria-hidden="true">{n.icon}</span>
           <b>{n.label}</b><small>{n.sub}</small>
           <span className="canvas-port port-in" aria-hidden="true" /><span className="canvas-port port-out" aria-hidden="true" />
           <span className="canvas-check" aria-hidden="true">✓</span>
-        </div>
+        </button>
         {n.agent && <div className="canvas-subnodes" aria-hidden="true">
           <span><i>Approved facts</i><em>GROUNDING</em></span>
           <span><i>Calendar</i><em>TOOL</em></span>
@@ -123,8 +124,9 @@ export function WorkflowCanvas() {
       <div className="branch branch-yes" style={{ animationDelay: '0.15s' }}><b>Approved</b><span>Reply sent → lead logged → follow-up set</span></div>
       <div className="branch branch-no" style={{ animationDelay: '0.3s' }}><b>Not yet</b><span>Draft held → owner reminded → nothing reaches the customer</span></div>
     </div>}
+    <div className="workspace-detail" role="status"><b>{nodes[selected].label}</b><span>{nodes[selected].detail}</span></div>
     <p className="workflow-strip-note">Built for dental &amp; medical clinics, logistics &amp; dispatch, and real estate agencies — <a href="#sandbox">try the sample</a> or <a href="#services">find your task</a>.</p>
-  </div>
+  </div></div>
 }
 
 

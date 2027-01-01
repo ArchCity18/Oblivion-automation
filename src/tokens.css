@@ -17,3 +17,11 @@
   --ease-inout:cubic-bezier(.65,0,.35,1);
 }
 ::selection{background:#e9ad8e;color:#172f42}
+/* Redesign 2027-01-01: composition scale tokens, same Oblivion palette.
+   Owner decision: keep cream/ink/terracotta/teal; no pink/grey palette. */
+:root{
+  --paper:#fffaf2; --panel:#173249; --coral:#d96e56; --muted:#43586a;
+  --dot:rgba(23,47,66,.14); --radius-workspace:28px; --radius-card:18px;
+  --type-hero:clamp(3.5rem,6.2vw,5.8rem); --type-section:clamp(2.3rem,4vw,3.8rem);
+  --type-body:1.0625rem; --space-section:clamp(88px,9vw,132px);
+}

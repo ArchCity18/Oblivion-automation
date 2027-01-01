@@ -4,7 +4,7 @@ import { businesses, workflowSteps, type Industry, type Scenario } from './demoD
 import { IndustryWorkflows, Logo, Reveal, TrustSection, WorkflowCanvas, usePrefersReducedMotion } from './components'
 import { classifyDemoMessage } from './demoClassifier'
 import { conversationMessage, whatsappHref } from './whatsapp'
-import { ContactSection, FounderSection, NextStepsSection, PricingSection, ProofSection } from './ConversionSections'
+import { ContactSection, FinalCtaSection, FounderSection, HowItWorksSection, NextStepsSection, PricingSection, ProofSection } from './ConversionSections'
 
 
 
@@ -23,6 +23,8 @@ export default function App() {
   const [technicalOpen, setTechnicalOpen] = useState(false)
   const [contactInView, setContactInView] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [heroInView, setHeroInView] = useState(true)
   const timers = useRef<number[]>([])
   const intakeSection = useRef<HTMLDivElement | null>(null)
   const business = businesses[industry]
@@ -33,6 +35,7 @@ export default function App() {
     observer.observe(section)
     return () => observer.disconnect()
   }, [])
+  useEffect(() => { const hero = document.querySelector('.hero'); if (!hero || !('IntersectionObserver' in window)) return; const o = new IntersectionObserver(([e]) => setHeroInView(e.isIntersecting), { threshold: 0.12 }); o.observe(hero); return () => o.disconnect() }, [])
   useEffect(() => { const update = () => setClock(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })); update(); const id = window.setInterval(update, 30000); return () => clearInterval(id) }, [])
   useEffect(() => () => timers.current.forEach(window.clearTimeout), [])
   useEffect(() => {
@@ -88,7 +91,7 @@ export default function App() {
 
   return <div className="site-shell" id="top">
     <a className="skip-link" href="#main-content">Skip to main content</a>
-    <header className={`site-header review-header${scrolled ? ' is-scrolled' : ''}`}><div className="container site-header-inner"><Logo /><nav className="review-nav" aria-label="Main navigation"><a href="#sandbox">Demo</a><a href="#workflows">Workflows</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a className="button button-primary site-header-cta" href={whatsappHref(conversationMessage, 'header')} target="_blank" rel="noopener noreferrer">WhatsApp us</a></nav></div></header>
+    <header className={`site-header review-header${scrolled ? ' is-scrolled' : ''}`}><div className="container site-header-inner"><Logo /><button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(v => !v)}><span aria-hidden="true">{menuOpen ? '×' : '☰'}</span></button><nav id="main-nav" className={`review-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation"><a href="#services" onClick={() => setMenuOpen(false)}>Services</a><a href="#workflows" onClick={() => setMenuOpen(false)}>Solutions</a><a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a><a href="#pricing" onClick={() => setMenuOpen(false)}>Pricing</a><a href="#about" onClick={() => setMenuOpen(false)}>About</a><a className="button button-primary site-header-cta" href={whatsappHref('Hi Oblivion Automation, I’d like to book a free workflow audit for my business.', 'header')} target="_blank" rel="noopener noreferrer">Book a free workflow audit</a></nav></div></header>
     <main id="main-content">
       <section className="hero hero-canvas">
         <div className="container hero-center">
@@ -96,7 +99,7 @@ export default function App() {
             <div className="eyebrow"><span className="hero-wordmark">OBLIVION AUTOMATION</span><span className="eyebrow-rest"><span aria-hidden="true">/ </span>CUSTOMER ENQUIRY AUTOMATION FOR SMALL TEAMS IN GHANA</span></div>
             <h1>Reply to the next customer.<br /><span className="hero-accent">Stay in control of every reply.</span></h1>
             <p className="hero-lead">For clinics, dispatch teams and agencies whose customers message while everyone is busy. We sort each enquiry, draft a reply from answers you have approved — and nothing goes out until your team says yes.</p>
-            <div className="hero-actions"><a className="button button-primary button-pill" href="#sandbox">Try a sample enquiry</a><a className="button button-quiet button-pill" href={whatsappHref(conversationMessage, 'hero')} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp</a></div>
+            <div className="hero-actions"><a className="button button-primary button-pill" href={whatsappHref('Hi Oblivion Automation, I’d like to book a free workflow audit for my business.', 'hero')} target="_blank" rel="noopener noreferrer">Book a free workflow audit</a><a className="button button-quiet button-pill" href="#sandbox">Try a sample enquiry</a></div>
             <ul className="hero-proof" aria-label="How the service works"><li><span className="hero-check" aria-hidden="true">✓</span>Answers use information you approve</li><li><span className="hero-check" aria-hidden="true">✓</span>Your team handles the exceptions</li><li><span className="hero-check" aria-hidden="true">✓</span>Urgent cases go straight to a person</li></ul>
           </div>
           <WorkflowCanvas />
@@ -121,6 +124,7 @@ export default function App() {
       <ProofSection />
 
       <IndustryWorkflows />
+      <HowItWorksSection />
       <TrustSection />
       <Reveal as="section" className="services section" id="services"><div className="container"><div className="section-heading centered"><span className="kicker">THE WORK WE CAN TAKE OFF YOUR PLATE</span><h2>Five useful places<br />to begin.</h2><p>Choose the task that sounds familiar. Open a service for the details; you don’t need to understand all five to get started.</p></div><div className="service-grid">{offers.map(offer => <article className="service-card service-detail-card" key={offer.n}><div className="service-top"><span className="service-no">{offer.n} / SERVICE</span></div><h3>{offer.title}</h3><p className="service-summary">{offer.problem}</p><details className="service-more"><summary>How it could work <span aria-hidden="true">＋</span></summary><dl className="service-details"><div><dt>How it works</dt><dd>{offer.works}</dd></div><div><dt>What improves</dt><dd>{offer.gain}</dd></div><div><dt>Where a person steps in</dt><dd>{offer.human}</dd></div></dl><div className="service-flow" role="img" aria-label={`Example process: ${offer.flow}`}>{offer.flow.split(' → ').map((step, j) => <span key={step}>{j > 0 && <i aria-hidden="true">→</i>}{step}</span>)}</div></details><button type="button" className="service-link" onClick={() => openAudit(`Hi Oblivion Automation, I’d like to talk through ${offer.title.toLowerCase()} for my business.`, 'services')}>Talk through this task <span aria-hidden="true">↗</span></button></article>)}</div></div></Reveal>
 
@@ -128,10 +132,11 @@ export default function App() {
       <NextStepsSection />
       <FounderSection />
 
+      <FinalCtaSection />
       <ContactSection intakeRef={intakeSection} />
     </main>
-    <footer className="site-footer"><div className="container footer-main"><div><Logo /><p>Built in Accra, for the teams who answer the messages.</p></div><div className="footer-contact"><a className="button button-primary footer-whatsapp" href={whatsappHref(conversationMessage, 'footer')} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp <span aria-hidden="true">↗</span></a><span className="footer-phone">WhatsApp: {contactWhatsAppDisplay}</span><a className="footer-email" href={`mailto:${contactEmail}`}>Email us at {contactEmail}</a></div></div><div className="container footer-bottom"><span>© 2026 OBLIVION AUTOMATION</span><span>BUILT AROUND PEOPLE. MADE TO HELP.</span><span>NO ANALYTICS COOKIES ON THIS SITE</span></div></footer>
-    <div className={`mobile-contact-bar${contactInView ? ' is-hidden' : ''}`} aria-hidden={contactInView}><a className="button button-primary" href={whatsappHref(conversationMessage, 'mobile bar')} target="_blank" rel="noopener noreferrer" tabIndex={contactInView ? -1 : 0}>WhatsApp us <span aria-hidden="true">↗</span></a></div>
+    <footer className="site-footer"><div className="container footer-main"><div><Logo /><p>Built in Accra, for the teams who answer the messages.</p></div><nav className="footer-nav" aria-label="Footer"><a href="#services">Services</a><a href="#workflows">Solutions</a><a href="#how-it-works">How it works</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></nav><div className="footer-contact"><a className="button button-primary footer-whatsapp" href={whatsappHref(conversationMessage, 'footer')} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp <span aria-hidden="true">↗</span></a><span className="footer-phone">WhatsApp: {contactWhatsAppDisplay}</span><a className="footer-email" href={`mailto:${contactEmail}`}>Email us at {contactEmail}</a></div></div><div className="container footer-bottom"><span>© 2026 OBLIVION AUTOMATION</span><span>BUILT AROUND PEOPLE. MADE TO HELP.</span><span>NO ANALYTICS COOKIES ON THIS SITE</span></div></footer>
+    <div className={`mobile-contact-bar${contactInView || heroInView ? ' is-hidden' : ''}`} aria-hidden={contactInView || heroInView}><a className="button button-primary" href={whatsappHref(conversationMessage, 'mobile bar')} target="_blank" rel="noopener noreferrer" tabIndex={contactInView || heroInView ? -1 : 0}>WhatsApp us <span aria-hidden="true">↗</span></a></div>
   </div>
 }
 
