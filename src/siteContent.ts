@@ -19,7 +19,7 @@ export const founder = {
   role: 'Founder, Oblivion Automation',
   city: 'Accra, Ghana',
   background:
-    'I build practical automation for small teams: helpful first replies, clear handoffs, and human approval for decisions that need a person. We start with one workflow, prove it on real enquiries, and only then expand.',
+    'I’m Archilles. I build automation for small teams here in Ghana — the kind that drafts the first reply and then stops, so a person still makes the calls that matter. We start with one workflow, see how it handles real enquiries, and only grow from there.',
   photoUrl: '',
 }
 
@@ -37,7 +37,7 @@ export const pricingPlans = [
       'One customer-enquiry workflow',
       'Replies based on information you approve',
       'Human handoff for exceptions',
-      'Monthly tuning and support included in care plan',
+      'We tune it with you each month, and support is included',
       'Handover notes for your team',
     ],
   },
@@ -71,7 +71,7 @@ export const pricingPlans = [
       'Additional agreed workflows',
       'Channel connections where available',
       'Support level agreed in the quote',
-      'Periodic review of failures and exceptions',
+      'We sit with you and review what went wrong and what got handed over',
     ],
   },
 ]
@@ -79,12 +79,12 @@ export const pricingPlans = [
 export const faqItems: { question: string; answer: string; confirmed: boolean }[] = [
   {
     question: 'What happens if the assistant isn’t sure?',
-    answer: 'It sticks to information you approve, asks a follow-up when it needs context, and passes the conversation to your team when a person should take over.',
+    answer: 'Then it says so. It only uses information you have approved, asks a follow-up if something is missing, and hands the conversation to your team whenever a person should take over.',
     confirmed: true,
   },
   {
     question: 'Will it sound like our business?',
-    answer: 'We shape replies around how you speak to customers, what you offer and the boundaries your team follows. You review answers before anything goes live.',
+    answer: 'That is the point. We write the replies the way you already talk to customers, inside the boundaries you set — and you read and approve them before anything goes live.',
     confirmed: true,
   },
   {
@@ -101,7 +101,7 @@ export const faqItems: { question: string; answer: string; confirmed: boolean }[
   {
     question: 'Will automation replace my team?',
     answer:
-      'No. The goal is to handle routine first replies and follow-up prompts so your team can focus on customers and exceptions. Decisions that need a person are handed to a person.',
+      'No. It takes the routine first replies off their plate so they can look after the customer in front of them. Anything that needs judgement still goes to a person.',
     confirmed: true,
   },
   {
@@ -122,10 +122,10 @@ export const faqItems: { question: string; answer: string; confirmed: boolean }[
 // rest of the business content so there is a single content source.
 
 export const offers = [
-  { n: '01', title: 'Customer enquiry automation', problem: 'Messages arrive while the team is serving someone else.', works: 'A prepared first reply answers common questions from information you approve.', gain: 'Customers get a timely response and know what to do next.', human: 'Unclear, sensitive or unusual questions can be passed to your team.', flow: 'ENQUIRY → FIRST REPLY → TEAM WHEN NEEDED' },
-  { n: '02', title: 'Lead capture & qualification', problem: 'Useful details get buried in chats, calls or email threads.', works: 'A short guided conversation collects the details your team needs.', gain: 'A clearer handoff, with the customer’s request summarised.', human: 'Your team reviews the request and decides how to follow up.', flow: 'MESSAGE → KEY DETAILS → FOLLOW-UP' },
-  { n: '03', title: 'Appointment scheduling', problem: 'Back-and-forth messages make arranging a visit harder than it should be.', works: 'The assistant can collect preferred days, times and contact details.', gain: 'Less manual coordination and a clearer appointment request.', human: 'Without a confirmed calendar connection, your team confirms availability.', flow: 'PREFERENCE → AVAILABILITY CHECK → CONFIRMATION' },
-  { n: '04', title: 'Administrative workflow automation', problem: 'Routine copying and sorting takes time away from customer work.', works: 'A defined workflow can structure information from the documents and inputs you choose.', gain: 'Information arrives in a more consistent format for review.', human: 'A person checks exceptions and approves consequential records.', flow: 'DOCUMENT → STRUCTURED DETAILS → HUMAN REVIEW' },
+  { n: '01', title: 'Customer enquiry automation', problem: 'Messages arrive while the team is serving someone else.', works: 'A prepared first reply answers common questions from information you approve.', gain: 'Nobody is left on read, and every customer knows what happens next.', human: 'Unclear, sensitive or unusual questions can be passed to your team.', flow: 'ENQUIRY → FIRST REPLY → TEAM WHEN NEEDED' },
+  { n: '02', title: 'Lead capture & qualification', problem: 'Useful details get buried in chats, calls or email threads.', works: 'A short guided conversation collects the details your team needs.', gain: 'Your team opens one short summary instead of scrolling a long chat.', human: 'Your team reviews the request and decides how to follow up.', flow: 'MESSAGE → KEY DETAILS → FOLLOW-UP' },
+  { n: '03', title: 'Appointment scheduling', problem: 'Back-and-forth messages make arranging a visit harder than it should be.', works: 'The assistant can collect preferred days, times and contact details.', gain: 'Fewer “what time suits you?” messages, and requests that arrive complete.', human: 'Without a confirmed calendar connection, your team confirms availability.', flow: 'PREFERENCE → AVAILABILITY CHECK → CONFIRMATION' },
+  { n: '04', title: 'Administrative workflow automation', problem: 'Routine copying and sorting takes time away from customer work.', works: 'A defined workflow can structure information from the documents and inputs you choose.', gain: 'The details land in the same tidy format every time, ready to check.', human: 'A person checks exceptions and approves consequential records.', flow: 'DOCUMENT → STRUCTURED DETAILS → HUMAN REVIEW' },
   { n: '05', title: 'AI-assisted business operations', problem: 'Small process gaps can create repeated follow-ups and handoff confusion.', works: 'We map one process with your team and identify where a rule-based assistant can help.', gain: 'A practical, clearly scoped workflow that fits the way you work.', human: 'Your team sets the rules, reviews the outcome and owns the decisions.', flow: 'YOUR PROCESS → AGREED RULES → TEAM-LED WORKFLOW' },
 ]
 export const industryWorkflows = [
@@ -134,7 +134,7 @@ export const industryWorkflows = [
   { id:'realestate', tab:'Real Estate Agency', title:'Viewing requests qualified while your agents are out showing homes.', nodes:[['✉','Buyer enquires','WhatsApp · listing link'],['✓','Check listings','Price · area · availability'],['✳','Qualify the buyer','Budget + timeline'],['✎','Draft viewing options','Times that fit the agent'],['✋','Agent approves','Owner decides']], subs:['Listings','Agent calendar','Lead log'], outcome:'Every enquiry captured with budget and area, viewing options drafted, and the agent walks in already knowing who is serious.' },
 ] as const
 export const trustPoints = [
-  { title:'Full visibility on every enquiry', body:'Watch each message move through the workflow, or open any past enquiry and see exactly what was checked, drafted and approved.', note:['WHAT DID IT DO?','Checked your approved price list twice before drafting.'] },
+  { title:'You can see everything it did', body:'Open any enquiry and read exactly what was checked, what was drafted, and who approved it. No black box.', note:['WHAT DID IT DO?','Checked your approved price list twice before drafting.'] },
   { title:'Rules around every reply', body:'Structured classification, approved facts only, and human approval before anything reaches the customer. No invented prices, no silent sends.', note:["WHAT DIDN'T IT DO?",'Quote a discount. That needs the owner, so it asked first.'] },
-  { title:'Urgent means a person, fast', body:'Pain, complaints and anything ambiguous escalate to your team immediately with the full context attached — never a generic bot answer.', note:['ESCALATED IN 40 SECONDS','Severe pain flagged. Reception alerted with the summary.'] },
+  { title:'Urgent means a person, fast', body:'Pain, a complaint, anything unclear — that goes straight to your team with the full message attached. Never a generic bot answer.', note:['ESCALATED IN 40 SECONDS','Severe pain flagged. Reception alerted with the summary.'] },
 ] as const
