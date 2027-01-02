@@ -73,9 +73,7 @@ img{max-width:100%}
 .intake-section{background:#eae3d7}
 .intake-layout{display:grid;grid-template-columns:.88fr 1.12fr;gap:46px;align-items:start}
 .intake-card{padding:24px;border:1px solid #172f4224;border-radius:7px;background:#fffaf2}
-.intake-form{display:grid;gap:16px}
 .intake-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.intake-form input,.intake-form textarea{width:100%;border:1px solid #172f4233;border-radius:5px;background:#fffdf9;padding:12px}
 .contact-faq{display:grid;grid-template-columns:.7fr 1.3fr;gap:42px;margin-bottom:54px}
 .faq-list details{border-bottom:1px solid #172f4226}
 .site-footer{background:#172f42;color:#fffaf2;padding:46px 0 24px}
@@ -185,14 +183,7 @@ body,.site-shell,button,input,textarea{font-family:var(--font-sans)}
 .intake-intro p{max-width:430px;margin:0 0 22px;color:#526273;font-size:12px;line-height:1.85}
 .intake-alt{display:flex;flex-wrap:wrap;gap:10px}
 .intake-card{padding:28px;border:1px solid #172f4222;border-radius:4px;background:#f7f3eb;box-shadow:0 12px 32px #172f420c}
-.intake-form{display:grid;gap:14px}
 .intake-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.intake-form label{display:grid;gap:6px}
-.intake-form label>span{color:#20394b;font-size:10px;font-weight:600;letter-spacing:.03em}
-.intake-form input,.intake-form textarea{width:100%;padding:11px 12px;border:1px solid #172f4228;border-radius:4px;background:#fffdf9;color:#172f42;font-size:12px;transition:border-color .2s,box-shadow .2s;resize:vertical}
-.intake-form input::placeholder,.intake-form textarea::placeholder{color:#86939d}
-.intake-form input:focus,.intake-form textarea:focus{border-color:#d96e56;outline:none;box-shadow:0 0 0 3px #d96e5624}
-.intake-form .button{margin-top:4px}
 .intake-success{display:grid;gap:14px}
 .intake-badge{justify-self:start;padding:4px 9px;border:1px solid #1f7a5a44;border-radius:3px;background:#1f7a5a12;color:#1b6b4f;font-size:9px;font-weight:700;letter-spacing:.09em}
 .intake-success h3{margin:0;color:#172f42;font-size:22px;font-weight:600;letter-spacing:-.03em}

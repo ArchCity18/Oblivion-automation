@@ -215,7 +215,7 @@ export function WorkflowCanvas() {
         <div className="branch branch-yes" style={{ animationDelay: '0.15s' }}><b>Approved in the morning</b><span>Reply sent → lead logged → follow-up set</span></div>
         <div className="branch branch-no" style={{ animationDelay: '0.3s' }}><b>Not yet</b><span>Draft held → owner reminded → nothing reaches the customer</span></div>
       </div>}
-      <div className="workspace-detail" role="status"><b>{nodes[selected].label}</b><span>{nodes[selected].detail}</span></div>
+      <div className="workspace-detail" role="status" key={selected}><b>{nodes[selected].label}</b><span>{nodes[selected].detail}</span></div>
     </section>
     <section className={panelClass(2)} aria-hidden={panelHidden(2)} aria-label="Phase 3: a pre-approved after-hours note sends at once, then the drafted reply is approved by the owner in the morning and sent">
       <div className="story-chat">

@@ -15,6 +15,11 @@
   --font-display:Georgia,'Times New Roman',serif;
   --ease-out:cubic-bezier(.22,1,.36,1);
   --ease-inout:cubic-bezier(.65,0,.35,1);
+  /* Motion scale (2027-01-02 references audit): one vocabulary.
+     Hover enters faster than it leaves; press is quickest; panels
+     and settles are slower. No bounce anywhere. */
+  --motion-press:140ms; --motion-hover-in:180ms; --motion-hover-out:280ms;
+  --motion-panel:380ms; --motion-settle:520ms; --motion-distance:8px;
 }
 ::selection{background:#e9ad8e;color:#172f42}
 /* Redesign 2027-01-01: composition scale tokens, same Oblivion palette.

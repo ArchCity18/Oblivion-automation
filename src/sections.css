@@ -1060,3 +1060,76 @@ body{background-image:none}
 .pipeline-details{margin-top:10px}
 .pipeline-details summary{cursor:pointer;font:700 13px var(--font-sans);color:#245c55;padding:8px 0;min-height:44px;display:flex;align-items:center}
 .pipeline-details summary:focus-visible{outline:3px solid #934533;outline-offset:3px}
+
+/* ===== Motion references audit 2027-01-02 (adapted, not installed) =====
+   Patterns adapted in our own CSS from transitions.dev (origin-aware
+   menu, success settle, token scale), uselayouts (micro-interaction
+   hover/press feel) and Motion Brew (pill-tab/accordion polish).
+   No code copied, no dependencies. See docs/MOTION_REFERENCES.md. */
+
+/* Hover asymmetry: arrive quickly, leave gently. */
+.button,.story-phase,.story-pause,.workflow-tabs button,.industry-tab,.prompt-button,.workflow-pause{
+  transition-duration:var(--motion-hover-out)}
+.button:hover,.story-phase:hover,.story-pause:hover,.workflow-tabs button:hover,
+.industry-tab:hover,.prompt-button:hover,.workflow-pause:hover{
+  transition-duration:var(--motion-hover-in)}
+.price-card,.service-detail-card,.service-rows li{
+  transition:transform var(--motion-hover-out) var(--ease-out),box-shadow var(--motion-hover-out) var(--ease-out),border-color var(--motion-hover-out) var(--ease-out),background-color var(--motion-hover-out) var(--ease-out)}
+.price-card:hover,.service-detail-card:hover,.service-rows li:hover{
+  transition-duration:var(--motion-hover-in)}
+.service-rows li:hover{background:#fffaf280}
+.button:active,.story-phase:active,.story-pause:active{transition-duration:var(--motion-press)}
+
+/* Mobile menu: origin-aware reveal from the toggle corner, links
+   stagger in; closing is quicker than opening. */
+.menu-toggle span{display:inline-block;transition:transform var(--motion-panel) var(--ease-out)}
+.menu-toggle[aria-expanded="true"] span{transform:rotate(90deg) scale(1.08)}
+@media(max-width:860px){
+  .review-nav{display:flex;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.99);
+    transform-origin:top right;max-height:0;overflow:hidden;padding-block:0;
+    transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),max-height var(--motion-panel) var(--ease-out),visibility 0s 200ms,padding-block var(--motion-panel) var(--ease-out)}
+  .review-nav.is-open{opacity:1;visibility:visible;transform:none;max-height:420px;padding-block:10px 14px;
+    transition:opacity var(--motion-panel) var(--ease-out),transform var(--motion-panel) var(--ease-out),max-height var(--motion-panel) var(--ease-out),padding-block var(--motion-panel) var(--ease-out)}
+  .review-nav a{flex:none}
+  .review-nav a:not(.site-header-cta){display:flex;align-items:center;min-height:44px}
+  .review-nav.is-open a{animation:panel-in var(--motion-panel) var(--ease-out) both}
+  .review-nav.is-open a:nth-child(2){animation-delay:.04s}
+  .review-nav.is-open a:nth-child(3){animation-delay:.08s}
+  .review-nav.is-open a:nth-child(4){animation-delay:.12s}
+  .review-nav.is-open a:nth-child(5){animation-delay:.16s}
+}
+
+/* Accordions and disclosures: marker turns, answer settles in. */
+.faq-list summary,.pipeline-details summary{transition:color var(--motion-hover-out) var(--ease-out)}
+.faq-list summary:hover,.pipeline-details summary:hover{color:#7c3a2b;transition-duration:var(--motion-hover-in)}
+.faq-list details[open]>p,.pipeline-details[open]>.pipeline{
+  animation:panel-in var(--motion-panel) var(--ease-out) both;transform-origin:top left}
+.trust-item button span{display:inline-block;transition:transform var(--motion-panel) var(--ease-out)}
+.trust-item.active button span{transform:rotate(180deg)}
+
+/* Selected-node detail crossfades instead of snapping (keyed remount). */
+.workspace-detail{animation:panel-in var(--motion-panel) var(--ease-out) both}
+
+/* Approval settle: one calm confirmation moment, no confetti. */
+@keyframes approval-settle{from{transform:scale(.94)}55%{transform:scale(1.03)}to{transform:scale(1)}}
+.story-approval.is-approved{animation:approval-settle var(--motion-settle) var(--ease-out) both}
+.story-approval.is-sent{box-shadow:0 8px 22px #347c7833}
+
+/* Phase/tab current state glides: number badge and pill share timing. */
+.story-phase b{transition:background-color var(--motion-panel) var(--ease-out),color var(--motion-panel) var(--ease-out),transform var(--motion-panel) var(--ease-out)}
+.story-phase.is-current b{transform:scale(1.08)}
+.workflow-tabs button.active{transition-duration:var(--motion-panel)}
+
+@media(prefers-reduced-motion:reduce){
+  .review-nav,.review-nav.is-open a,.faq-list details[open]>p,
+  .pipeline-details[open]>.pipeline,.workspace-detail,.story-approval.is-approved{animation:none;transition:none}
+  .menu-toggle span,.trust-item button span,.story-phase.is-current b{transform:none;transition:none}
+}
+
+/* transitions-ds/polish applied: hover only where hover exists, so a
+   tap never leaves a stuck highlight on touch. */
+@media(hover:none){
+  .price-card:hover,.service-detail-card:hover{transform:none}
+  .price-card:hover::after,.service-detail-card:hover::after,.next-steps-grid li:hover::after{opacity:0}
+  .button:hover span[aria-hidden="true"]{transform:none}
+}
