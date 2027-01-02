@@ -37,8 +37,7 @@ export const pricingPlans = [
       'One customer-enquiry workflow',
       'Replies based on information you approve',
       'Human handoff for exceptions',
-      'We tune it with you each month, and support is included',
-      'Handover notes for your team',
+      'Monthly tuning, support and handover notes included',
     ],
   },
   {
@@ -54,8 +53,7 @@ export const pricingPlans = [
       'Everything in First workflow',
       'Lead summary for follow-up',
       'Calendar or availability checks',
-      'Review of sample replies with your team',
-      'Adjustments during the pilot',
+      'Sample replies reviewed with your team, adjustments included',
     ],
   },
   {
@@ -88,11 +86,6 @@ export const faqItems: { question: string; answer: string; confirmed: boolean }[
     confirmed: true,
   },
   {
-    question: 'Do we need to replace our tools?',
-    answer: 'We first look at the tools your team already relies on and explain any connection limits before work begins.',
-    confirmed: true,
-  },
-  {
     question: 'Is the demo on this page connected to a live AI or WhatsApp?',
     answer:
       'No. The demo is a sample using example rules so you can see the shape of a reply, a team summary, and a human handoff. Nothing you type there is sent or saved. A real pilot is connected only after we agree the workflow, the approved information, and who approves replies.',
@@ -102,12 +95,6 @@ export const faqItems: { question: string; answer: string; confirmed: boolean }[
     question: 'Will automation replace my team?',
     answer:
       'No. It takes the routine first replies off their plate so they can look after the customer in front of them. Anything that needs judgement still goes to a person.',
-    confirmed: true,
-  },
-  {
-    question: 'What do you need from us to start?',
-    answer:
-      'Examples of common enquiries, the answers your team already gives, your opening hours and booking rules, and one person who can approve replies during the pilot. We scope one workflow first instead of automating everything at once.',
     confirmed: true,
   },
   {
@@ -122,11 +109,11 @@ export const faqItems: { question: string; answer: string; confirmed: boolean }[
 // rest of the business content so there is a single content source.
 
 export const offers = [
-  { n: '01', title: 'Customer enquiry automation', problem: 'Messages arrive while the team is serving someone else.', works: 'A prepared first reply answers common questions from information you approve.', gain: 'Nobody is left on read, and every customer knows what happens next.', human: 'Unclear, sensitive or unusual questions can be passed to your team.', flow: 'ENQUIRY → FIRST REPLY → TEAM WHEN NEEDED' },
-  { n: '02', title: 'Lead capture & qualification', problem: 'Useful details get buried in chats, calls or email threads.', works: 'A short guided conversation collects the details your team needs.', gain: 'Your team opens one short summary instead of scrolling a long chat.', human: 'Your team reviews the request and decides how to follow up.', flow: 'MESSAGE → KEY DETAILS → FOLLOW-UP' },
-  { n: '03', title: 'Appointment scheduling', problem: 'Back-and-forth messages make arranging a visit harder than it should be.', works: 'The assistant can collect preferred days, times and contact details.', gain: 'Fewer “what time suits you?” messages, and requests that arrive complete.', human: 'Without a confirmed calendar connection, your team confirms availability.', flow: 'PREFERENCE → AVAILABILITY CHECK → CONFIRMATION' },
-  { n: '04', title: 'Administrative workflow automation', problem: 'Routine copying and sorting takes time away from customer work.', works: 'A defined workflow can structure information from the documents and inputs you choose.', gain: 'The details land in the same tidy format every time, ready to check.', human: 'A person checks exceptions and approves consequential records.', flow: 'DOCUMENT → STRUCTURED DETAILS → HUMAN REVIEW' },
-  { n: '05', title: 'AI-assisted business operations', problem: 'Small process gaps can create repeated follow-ups and handoff confusion.', works: 'We map one process with your team and identify where a rule-based assistant can help.', gain: 'A practical, clearly scoped workflow that fits the way you work.', human: 'Your team sets the rules, reviews the outcome and owns the decisions.', flow: 'YOUR PROCESS → AGREED RULES → TEAM-LED WORKFLOW' },
+  { n: '01', title: 'Customer enquiry automation', problem: 'Messages arrive while the team is serving someone else.', works: 'A prepared first reply answers common questions from information you approve.', gain: 'Nobody left on read.', human: 'Unclear, sensitive or unusual questions can be passed to your team.', flow: 'ENQUIRY → FIRST REPLY → TEAM WHEN NEEDED' },
+  { n: '02', title: 'Lead capture & qualification', problem: 'Useful details get buried in chats, calls or email threads.', works: 'A short guided conversation collects the details your team needs.', gain: 'One short summary, not a long chat scroll.', human: 'Your team reviews the request and decides how to follow up.', flow: 'MESSAGE → KEY DETAILS → FOLLOW-UP' },
+  { n: '03', title: 'Appointment scheduling', problem: 'Back-and-forth messages make arranging a visit harder than it should be.', works: 'The assistant can collect preferred days, times and contact details.', gain: 'Requests arrive complete.', human: 'Without a confirmed calendar connection, your team confirms availability.', flow: 'PREFERENCE → AVAILABILITY CHECK → CONFIRMATION' },
+  { n: '04', title: 'Administrative workflow automation', problem: 'Routine copying and sorting takes time away from customer work.', works: 'A defined workflow can structure information from the documents and inputs you choose.', gain: 'Same tidy format every time.', human: 'A person checks exceptions and approves consequential records.', flow: 'DOCUMENT → STRUCTURED DETAILS → HUMAN REVIEW' },
+  { n: '05', title: 'AI-assisted business operations', problem: 'Small process gaps can create repeated follow-ups and handoff confusion.', works: 'We map one process with your team and identify where a rule-based assistant can help.', gain: 'Scoped to how you already work.', human: 'Your team sets the rules, reviews the outcome and owns the decisions.', flow: 'YOUR PROCESS → AGREED RULES → TEAM-LED WORKFLOW' },
 ]
 export const industryWorkflows = [
   { id:'clinic', tab:'Dental & Medical Clinic', title:'The 9pm tooth-pain message, handled before morning.', nodes:[['✉','Patient messages','WhatsApp · 9:04pm'],['✓','Check approved info','Hours · services · rules'],['✳','Classify urgency','Pain level + intent'],['✎','Draft reply','Next open slot offered'],['✋','Reception approves','Owner decides']], subs:['Approved facts','Calendar','Patient log'], outcome:'Urgent cases escalate to a person immediately. Routine questions get a drafted reply your receptionist approves in one tap.' },

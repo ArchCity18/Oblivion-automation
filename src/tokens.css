@@ -21,7 +21,7 @@
    Owner decision: keep cream/ink/terracotta/teal; no pink/grey palette. */
 :root{
   --paper:#fffaf2; --panel:#173249; --coral:#d96e56; --muted:#43586a;
-  --dot:rgba(23,47,66,.14); --radius-workspace:28px; --radius-card:18px;
+  --dot:rgba(23,47,66,.10); --radius-workspace:28px; --radius-card:18px;
   --type-hero:clamp(3.5rem,6.2vw,5.8rem); --type-section:clamp(2.3rem,4vw,3.8rem);
-  --type-body:1.0625rem; --space-section:clamp(88px,9vw,132px);
+  --type-body:1.0625rem; --space-section:clamp(52px,6vw,76px);
 }
