@@ -36,26 +36,49 @@ export function Reveal({ as: Tag = 'div', className = '', id, children }: { as?:
 export function Logo() { return <a href="#top" className="brand brand-image" aria-label="Oblivion Automation home"><svg className="brand-mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#172f42" /><circle cx="30" cy="34" r="15" fill="none" stroke="#f3eee4" strokeWidth="6" /><circle cx="47" cy="17" r="6" fill="#d96e56" /></svg><span className="brand-copy"><b>OBLIVION <i>AUTOMATION</i></b></span></a> }
 
 
-const heroMessages = [
-  'Hi, do you open on Saturdays? My tooth has been hurting since yesterday.',
-  'Hello, can you deliver to East Legon today? How much is the fee?',
-  'Good evening, is the 2-bedroom at Osu still available for viewing?',
+const heroStories = [
+  {
+    message: 'Hi, do you open on Saturdays? My tooth has been hurting since yesterday.',
+    reply: 'Hello, thanks for messaging. Yes, we are open on Saturdays. Sorry your tooth is hurting — I have passed this to the team to confirm the earliest time we can see you.',
+  },
+  {
+    message: 'Hello, can you deliver to East Legon today? How much is the fee?',
+    reply: 'Hello, thanks for messaging. Yes, we can deliver to East Legon today. The team will confirm the delivery fee and time before anything is dispatched.',
+  },
+  {
+    message: 'Good evening, is the 2-bedroom at Osu still available for viewing?',
+    reply: 'Good evening, thanks for asking. The team will confirm whether the Osu 2-bedroom is still available and arrange a viewing time with you.',
+  },
 ]
+
+const storyPhases = ['Prompt', 'Workflow', 'Reply']
 
 export function WorkflowCanvas() {
   const [expanded, setExpanded] = useState(false)
   const reducedMotion = usePrefersReducedMotion()
-  const [typed, setTyped] = useState(heroMessages[0])
+  const [mounted, setMounted] = useState(false)
+  const [phase, setPhase] = useState(0)
+  const [story, setStory] = useState(0)
+  const [typed, setTyped] = useState(heroStories[0].message)
   const [activeStep, setActiveStep] = useState(-1)
+  const [chatStep, setChatStep] = useState(0)
+  const [paused, setPaused] = useState(false)
   const [inView, setInView] = useState(true)
+  const [restart, setRestart] = useState(0)
   const wrapRef = useRef<HTMLDivElement | null>(null)
   const [selected, setSelected] = useState(3)
+  const pausedRef = useRef(false)
+  pausedRef.current = paused
+  const inViewRef = useRef(true)
+  inViewRef.current = inView
+  const jumpRef = useRef<{ phase: number; story: number } | null>(null)
   const nodes = [
     { icon: '✉', label: 'Enquiry arrives', sub: 'WhatsApp · 9:04pm', detail: 'A customer messages the way they already do. Nothing changes for them.' },
     { icon: '✓', label: 'Check approved info', sub: 'Hours · services · rules', detail: 'Prices, hours and policies come only from information you approved. No approved fact, no invented answer.' },
     { icon: '✳', label: 'Classify & draft', sub: 'Intent + urgency', agent: true, detail: 'The message is sorted by intent and urgency, and a reply is drafted in your voice — urgent or unclear goes straight to a person.' },
     { icon: '✋', label: 'Ask for approval', sub: 'Owner decides', human: true, detail: 'Your team reads the draft and approves, edits, or takes over. Nothing goes out until your team says yes.' },
   ]
+  useEffect(() => { setMounted(true) }, [])
   useEffect(() => {
     const el = wrapRef.current
     if (!el || !('IntersectionObserver' in window)) return
@@ -64,69 +87,149 @@ export function WorkflowCanvas() {
     return () => observer.disconnect()
   }, [])
   useEffect(() => {
-    if (reducedMotion || !inView) return
+    if (!mounted || reducedMotion) return
     let cancelled = false
-    const wait = (ms: number) => new Promise<void>(resolve => window.setTimeout(resolve, ms))
+    const tick = (ms: number) => new Promise<void>(resolve => window.setTimeout(resolve, ms))
+    // Pause and off-screen both freeze the story mid-beat; resume
+    // continues from the same spot instead of restarting.
+    async function wait(ms: number) {
+      let elapsed = 0
+      while (elapsed < ms && !cancelled) {
+        const slice = Math.min(25, ms - elapsed)
+        await tick(slice)
+        if (!pausedRef.current && inViewRef.current) elapsed += slice
+      }
+    }
     async function run() {
-      let index = 0
-      await wait(1400)
+      let index = jumpRef.current?.story ?? 0
+      let startPhase = jumpRef.current?.phase ?? 0
+      jumpRef.current = null
+      if (startPhase === 0) await wait(600)
       while (!cancelled) {
-        const message = heroMessages[index % heroMessages.length]
-        setActiveStep(-1)
-        setTyped('')
-        await wait(350)
-        for (let i = 1; i <= message.length && !cancelled; i++) {
-          setTyped(message.slice(0, i))
-          await wait(26)
-        }
-        await wait(420)
-        for (let step = 0; step < 4 && !cancelled; step++) {
-          setActiveStep(step)
-          await wait(680)
+        const current = heroStories[index % heroStories.length]
+        setStory(index % heroStories.length)
+        if (startPhase <= 0) {
+          setPhase(0)
+          setActiveStep(-1)
+          setChatStep(0)
+          setTyped('')
+          await wait(400)
+          for (let i = 1; i <= current.message.length && !cancelled; i++) {
+            setTyped(current.message.slice(0, i))
+            await wait(32)
+          }
+          await wait(800)
+        } else {
+          setTyped(current.message)
         }
         if (cancelled) break
-        setActiveStep(4)
-        await wait(2400)
+        if (startPhase <= 1) {
+          setPhase(1)
+          for (let step = 0; step < 4 && !cancelled; step++) {
+            setActiveStep(step)
+            await wait(800)
+          }
+          if (cancelled) break
+          setActiveStep(4)
+          await wait(1000)
+        } else {
+          setActiveStep(4)
+        }
+        if (cancelled) break
+        setPhase(2)
+        setChatStep(0)
+        await wait(1200)
+        if (cancelled) break
+        setChatStep(1)
+        await wait(1700)
+        if (cancelled) break
+        setChatStep(2)
+        await wait(1100)
+        if (cancelled) break
+        setChatStep(3)
+        await wait(2000)
         index++
+        startPhase = 0
       }
     }
     run()
     return () => { cancelled = true }
-  }, [reducedMotion, inView])
-  return <div className="workflow-workspace"><div className="workspace-bar"><span className="workspace-dots" aria-hidden="true"><i /><i /><i /></span><span className="workspace-title">Customer enquiry workflow</span><span className="workspace-label">Illustrative workflow demonstration</span></div><div ref={wrapRef} className={`canvas-wrap workspace-canvas${expanded ? ' is-expanded' : ''}`}>
-    <div className="hero-message" aria-hidden="true">
-      <span className="hero-message-avatar">✉</span>
-      <span className="hero-message-text">{typed}<i className="hero-caret" /></span>
-      <span className="hero-message-time">9:04pm</span>
+  }, [mounted, reducedMotion, restart])
+  function jumpTo(nextPhase: number) {
+    jumpRef.current = { phase: nextPhase, story }
+    setPhase(nextPhase)
+    setRestart(r => r + 1)
+  }
+  const animated = mounted && !reducedMotion
+  const current = heroStories[story]
+  const panelClass = (p: number) => `story-panel${animated && phase === p ? ' is-current' : ''}`
+  const panelHidden = (p: number) => animated && phase !== p
+  return <div className={`workflow-workspace${paused ? ' is-story-paused' : ''}`}><div className="workspace-bar"><span className="workspace-dots" aria-hidden="true"><i /><i /><i /></span><span className="workspace-title">Customer enquiry workflow</span><span className="workspace-label">Illustrative workflow demonstration</span></div>
+  <div className="story-controls">
+    <div className="story-phases" role="group" aria-label="Story phases">
+      {storyPhases.map((label, i) => <button key={label} type="button" className={`story-phase${phase === i ? ' is-current' : ''}`} aria-pressed={phase === i} onClick={() => jumpTo(i)}><b>{i + 1}</b> {label}</button>)}
     </div>
-    <div className="canvas-flow" aria-label="Example workflow: enquiry arrives, approved information is checked, the message is classified and a reply drafted, then the owner approves before anything is sent.">
-      {nodes.map((n, i) => <div className="canvas-step" key={n.label} style={{ animationDelay: `${0.15 + i * 0.14}s` }}>
-        {i > 0 && <span className={`canvas-link${activeStep >= i ? ' is-live' : ''}`} aria-hidden="true" style={{ animationDelay: `${0.05 + i * 0.14}s` }} />}
-        <button type="button" aria-pressed={selected === i} aria-label={`${n.label} — show explanation`} onClick={() => setSelected(i)} className={`canvas-node${n.human ? ' node-approval' : ''}${n.agent ? ' node-agent' : ''}${activeStep === i ? ' is-active' : ''}${activeStep > i ? ' is-done' : ''}${selected === i ? ' is-selected' : ''}`}>
-          <span className="canvas-node-icon" aria-hidden="true">{n.icon}</span>
-          <b>{n.label}</b><small>{n.sub}</small>
-          <span className="canvas-port port-in" aria-hidden="true" /><span className="canvas-port port-out" aria-hidden="true" />
-          <span className="canvas-check" aria-hidden="true">✓</span>
-        </button>
-        {n.agent && <div className="canvas-subnodes" aria-hidden="true">
-          <span><i>Approved facts</i><em>GROUNDING</em></span>
-          <span><i>Calendar</i><em>TOOL</em></span>
-          <span><i>Lead log</i><em>TOOL</em></span>
-        </div>}
-      </div>)}
-      <div className="canvas-step canvas-expand-step" style={{ animationDelay: '0.85s' }}>
-        <span className={`canvas-link${activeStep >= 4 ? ' is-live' : ''}`} aria-hidden="true" style={{ animationDelay: '0.75s' }} />
-        <span className="canvas-click-tag" aria-hidden="true">CLICK HERE</span>
-        <button type="button" className="canvas-expand" aria-expanded={expanded} aria-controls="canvas-branches" aria-label="Reveal what happens after approval" onClick={() => setExpanded(v => !v)}>{expanded ? '−' : '+'}</button>
+    <button type="button" className={`story-pause${paused ? ' is-paused' : ''}`} aria-pressed={paused} onClick={() => setPaused(v => !v)}>
+      <span className="pause-icon" aria-hidden="true"><i /><i /></span>
+      <span>{paused ? 'Resume story' : 'Pause story'}</span>
+      {!paused && !reducedMotion && <span className="pause-live-dot" aria-hidden="true" />}
+    </button>
+  </div>
+  <div ref={wrapRef} className={`canvas-wrap workspace-canvas story-stage${animated ? ' is-animated' : ' is-static'}${expanded ? ' is-expanded' : ''}`} data-phase={phase} data-story={story} data-chat-step={chatStep} data-active-step={activeStep}>
+    <section className={panelClass(0)} aria-hidden={panelHidden(0)} aria-label="Phase 1: a customer message is typed">
+      <div className="story-prompt">
+        <p className="story-eyebrow">Customer message · 9:04pm</p>
+        <div className="story-prompt-box" aria-hidden="true">
+          <span className="story-prompt-text">{typed}<i className="hero-caret" /></span>
+          <span className="story-prompt-send">↑</span>
+        </div>
+        <p className="story-caption">A customer types the way they already do. Nothing changes for them.</p>
       </div>
-    </div>
-    {expanded && <div className="canvas-branches" id="canvas-branches" role="status">
-      <div className="branch branch-yes" style={{ animationDelay: '0.15s' }}><b>Approved</b><span>Reply sent → lead logged → follow-up set</span></div>
-      <div className="branch branch-no" style={{ animationDelay: '0.3s' }}><b>Not yet</b><span>Draft held → owner reminded → nothing reaches the customer</span></div>
-    </div>}
-    <div className="workspace-detail" role="status"><b>{nodes[selected].label}</b><span>{nodes[selected].detail}</span></div>
-    <p className="workflow-strip-note">Built for dental &amp; medical clinics, logistics &amp; dispatch, and real estate agencies — <a href="#sandbox">try the sample</a> or <a href="#services">find your task</a>.</p>
-  </div></div>
+    </section>
+    <section className={panelClass(1)} aria-hidden={panelHidden(1)} aria-label="Phase 2: the workflow checks, classifies, drafts and asks for approval">
+      <div className="canvas-flow" aria-label="Example workflow: enquiry arrives, approved information is checked, the message is classified and a reply drafted, then the owner approves before anything is sent.">
+        {nodes.map((n, i) => <div className="canvas-step" key={n.label} style={{ animationDelay: `${0.15 + i * 0.14}s` }}>
+          {i > 0 && <span className={`canvas-link${activeStep >= i ? ' is-live' : ''}`} aria-hidden="true" style={{ animationDelay: `${0.05 + i * 0.14}s` }} />}
+          <button type="button" tabIndex={panelHidden(1) ? -1 : 0} aria-pressed={selected === i} aria-label={`${n.label} — show explanation`} onClick={() => setSelected(i)} className={`canvas-node${n.human ? ' node-approval' : ''}${n.agent ? ' node-agent' : ''}${activeStep === i ? ' is-active' : ''}${activeStep > i ? ' is-done' : ''}${selected === i ? ' is-selected' : ''}`}>
+            <span className="canvas-node-icon" aria-hidden="true">{n.icon}</span>
+            <b>{n.label}</b><small>{n.sub}</small>
+            <span className="canvas-port port-in" aria-hidden="true" /><span className="canvas-port port-out" aria-hidden="true" />
+            <span className="canvas-check" aria-hidden="true">✓</span>
+          </button>
+          {n.agent && <div className="canvas-subnodes" aria-hidden="true">
+            <span><i>Approved facts</i><em>GROUNDING</em></span>
+            <span><i>Calendar</i><em>TOOL</em></span>
+            <span><i>Lead log</i><em>TOOL</em></span>
+          </div>}
+        </div>)}
+        <div className="canvas-step canvas-expand-step" style={{ animationDelay: '0.85s' }}>
+          <span className={`canvas-link${activeStep >= 4 ? ' is-live' : ''}`} aria-hidden="true" style={{ animationDelay: '0.75s' }} />
+          <span className="canvas-click-tag" aria-hidden="true">CLICK HERE</span>
+          <button type="button" tabIndex={panelHidden(1) ? -1 : 0} className="canvas-expand" aria-expanded={expanded} aria-controls="canvas-branches" aria-label="Reveal what happens after approval" onClick={() => setExpanded(v => !v)}>{expanded ? '−' : '+'}</button>
+        </div>
+      </div>
+      {expanded && <div className="canvas-branches" id="canvas-branches" role="status">
+        <div className="branch branch-yes" style={{ animationDelay: '0.15s' }}><b>Approved</b><span>Reply sent → lead logged → follow-up set</span></div>
+        <div className="branch branch-no" style={{ animationDelay: '0.3s' }}><b>Not yet</b><span>Draft held → owner reminded → nothing reaches the customer</span></div>
+      </div>}
+      <div className="workspace-detail" role="status"><b>{nodes[selected].label}</b><span>{nodes[selected].detail}</span></div>
+    </section>
+    <section className={panelClass(2)} aria-hidden={panelHidden(2)} aria-label="Phase 3: the drafted reply is approved by the owner, then sent">
+      <div className="story-chat">
+        <div className="story-chat-head"><span className="story-chat-avatar" aria-hidden="true">✉</span><span><b>Customer chat</b><small>Draft first. A person approves before anything sends.</small></span></div>
+        <div className="story-bubble story-bubble-customer"><span className="story-bubble-tag">Customer</span><p>{current.message}</p></div>
+        {chatStep === 0 && animated
+          ? <div className="story-bubble story-bubble-draft story-typing" aria-hidden="true"><span className="typing-bubble"><i /><i /><i /></span><span>Drafting from approved information…</span></div>
+          : <div className="story-bubble story-bubble-draft"><span className="story-bubble-tag">Draft reply</span><p>{current.reply}</p>
+              <span className={`story-approval${chatStep >= 2 ? ' is-approved' : ''}${chatStep >= 3 ? ' is-sent' : ''}`}>
+                {chatStep >= 3 ? '✓ Approved by owner · Sent' : chatStep >= 2 ? '✓ Approved by owner' : 'Waiting for owner approval'}
+              </span>
+            </div>}
+      </div>
+    </section>
+  </div>
+  <p className="workflow-strip-note story-note">Built for dental &amp; medical clinics, logistics &amp; dispatch, and real estate agencies — <a href="#sandbox">try the sample</a> or <a href="#services">find your task</a>.</p>
+  </div>
 }
 
 
