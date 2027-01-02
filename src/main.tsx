@@ -14,7 +14,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean
     if (!this.state.failed) return this.props.children
     return (
       <div style={{ maxWidth: 640, margin: '48px auto', padding: '0 24px', fontFamily: 'Arial, Helvetica, sans-serif', color: '#172f42', lineHeight: 1.6 }}>
-        <h1 style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontWeight: 400 }}>Oblivion Automation</h1>
+        <p style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontWeight: 400, fontSize: '2em', margin: '.67em 0' }}>Oblivion Automation</p>
         <p>Something went wrong loading this page. You can still reach us directly:</p>
         <p>
           <strong>WhatsApp:</strong> <a href="https://wa.me/233505121863">+233 50 512 1863</a><br />

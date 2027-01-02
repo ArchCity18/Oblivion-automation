@@ -1,31 +1,24 @@
-/* Design tokens. Imported first; variables only, no cascade conflicts. */
 
-/* --- formerly src/theme.css --- */
-/* Oblivion Automation theme tokens.
-   Typography is a deliberate system stack: no webfont download, no third-party
-   request, and identical metrics on every device. (Montserrat / DM Serif Display
-   were previously named in CSS but never loaded, so visitors already saw these
-   fallbacks; self-hosting the designed fonts is a separate visual decision.) */
+
+
+
 :root{
   --ink:#172f42;
-  --cream:#f3eee4;
+  
   --terracotta:#934533;
   --teal:#347c78;
   --font-sans:Arial,Helvetica,sans-serif;
   --font-display:Georgia,'Times New Roman',serif;
   --ease-out:cubic-bezier(.22,1,.36,1);
   --ease-inout:cubic-bezier(.65,0,.35,1);
-  /* Motion scale (2027-01-02 references audit): one vocabulary.
-     Hover enters faster than it leaves; press is quickest; panels
-     and settles are slower. No bounce anywhere. */
+  
   --motion-press:140ms; --motion-hover-in:180ms; --motion-hover-out:280ms;
-  --motion-panel:380ms; --motion-settle:520ms; --motion-distance:8px;
+  --motion-panel:380ms; --motion-settle:520ms; 
 }
 ::selection{background:#e9ad8e;color:#172f42}
-/* Redesign 2027-01-01: composition scale tokens, same Oblivion palette.
-   Owner decision: keep cream/ink/terracotta/teal; no pink/grey palette. */
+
 :root{
-  --paper:#fffaf2; --panel:#173249; --coral:#d96e56; --muted:#43586a;
+  --paper:#fffaf2;  --coral:#d96e56; --muted:#43586a;
   --dot:rgba(23,47,66,.10); --radius-workspace:28px; --radius-card:18px;
   --type-hero:clamp(3.5rem,6.2vw,5.8rem); --type-section:clamp(2.3rem,4vw,3.8rem);
   --type-body:1.0625rem; --space-section:clamp(52px,6vw,76px);
