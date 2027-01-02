@@ -30,10 +30,11 @@ export function PricingSection({ openAudit }: { openAudit: (message: string, sou
       {plan.featuredReason && <span className="featured-ribbon">{plan.featuredReason}</span>}<span className="plan-label">{plan.eyebrow}</span><h3>{plan.title}</h3><p>{plan.suitableFor}</p>
       <div className="scope-price">{plan.priceLine}</div><p className="price-note">{plan.priceNote}</p>
       <ul className="price-includes">{plan.includes.map((item: string) => <li key={item}>{item}</li>)}</ul>
-      <button type="button" className={`button ${plan.featuredReason ? 'button-primary' : 'button-quiet'} full`} onClick={() => openAudit(plan.id === 'starter' ? `Hi Oblivion Automation, I’d like a quote for the First workflow founding pilot (${plan.priceLine}). Is a founding place still available?` : `Hi Oblivion Automation, I’d like a quote for ${plan.title} (${plan.priceLine}).`, 'pricing')}>Book your free workflow audit <span aria-hidden="true">↗</span></button>
+      <ul className="price-limits" aria-label={`${plan.title} limits`}>{plan.limits.map((item: string) => <li key={item}>{item}</li>)}</ul>
+      <button type="button" className={`button ${plan.featuredReason ? 'button-primary' : 'button-quiet'} full`} onClick={() => openAudit(plan.id === 'starter' ? `Hi Oblivion Automation, I’d like a quote for the Founding pilot (${plan.priceLine}). Is a founding place still available?` : `Hi Oblivion Automation, I’d like a quote for ${plan.title} (${plan.priceLine}).`, 'pricing')}>Book your free workflow audit <span aria-hidden="true">↗</span></button>
     </article>)}</div>
     <div className="price-factors-once"><strong>What affects the final price</strong><ul><li>Number of workflows</li><li>Channels connected</li><li>Languages required</li><li>Support level</li></ul></div>
-    <p className="pricing-note">Prices in Ghana cedis. 50% to start, 50% on handover. Meta WhatsApp and AI usage fees are separate and itemised in your written quote after a free audit — the quote fixes the final figure before work begins.</p>
+    <p className="pricing-note">Prices in Ghana cedis. 50% to start, 50% on handover. Meta WhatsApp and AI usage fees are separate and itemised in your written quote after a free audit — the quote fixes the final figure before work begins. For guidance, Meta includes the first 1,000 service replies per business number each month free, then charges about $0.004 per reply to Ghana numbers; your quote shows the expected figure for your volume.</p>
     <p className="conversation-note">Typical first conversation: 15 minutes on WhatsApp. No obligation.</p>
   </div></Reveal>
 }
@@ -43,7 +44,7 @@ export function NextStepsSection() {
   const steps = [
     { n: '01', title: 'A 15-minute WhatsApp chat', body: 'Tell us where enquiries pile up. No obligation, no tech knowledge needed.' },
     { n: '02', title: 'A free audit and a fixed written quote', body: 'One workflow, price in writing before work begins: 50% to start, 50% on handover, Meta/AI fees itemised. Nothing starts until you agree.' },
-    { n: '03', title: 'A pilot with your team in control', body: 'Drafted from information you approve, reviewed with your team. Urgent cases go to a person. We expand only after it proves itself.' },
+    { n: '03', title: 'A pilot with your team in control', body: 'Your after-hours note approved word for word, replies drafted from information you approve, urgent cases to a person. We expand only after it proves itself.' },
   ]
   return <section className="next-steps section" id="next-steps" aria-labelledby="next-steps-title"><div className="container"><div className="section-heading centered"><span className="kicker">WHAT HAPPENS NEXT</span><h2 id="next-steps-title">Saying yes commits you to a conversation, not a contract.</h2></div><ol className="next-steps-grid">{steps.map(step => <li key={step.n}><span className="next-step-no">{step.n}</span><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol></div></section>
 }
