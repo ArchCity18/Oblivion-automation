@@ -100,3 +100,12 @@ sticky floating pill nav with mobile menu, oversized centred hero
 nodes, editorial How-it-works 01–05, final CTA, footer nav, wider
 1280px container, larger section type (`--type-section`). Full
 report: `docs/REDESIGN_REPORT.md`.
+
+## Update 2027-01-02 — hero story (preview)
+Owner asked to show the work: the hero workspace now loops three
+phases — 1 Prompt (customer message types itself), 2 Workflow
+(nodes execute, selectable), 3 Reply (chat draft, owner approval,
+then sent) — with phase buttons, a pause control that freezes all
+phases, off-screen pause, and a static all-phases state under
+reduced motion / no-JS. Illustrative label stays visible; no live
+AI or WhatsApp integration is implied.
