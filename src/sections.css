@@ -1050,3 +1050,13 @@ body{background-image:none}
   .sandbox-window{padding:0}
   .act-cta{padding-inline:16px}
 }
+
+/* Fix pack: after-hours ack bubble, price limits, demo steps disclosure */
+.story-bubble-ack{margin:14px 0 0 auto;background:#fdf3e3;border:1px solid #d29a3f66;border-bottom-right-radius:6px;color:#3d2c14}
+.story-bubble-ack .story-bubble-tag{color:#805c20}
+.price-limits{display:grid;gap:6px;margin:0 0 18px;padding:12px 0 0;border-top:1px dashed #172f4230;list-style:none}
+.price-limits li{position:relative;padding-left:26px;color:#5b6b78;font:400 14px/1.5 var(--font-sans)}
+.price-limits li:before{content:"·";position:absolute;left:8px;top:0;color:#934533;font-weight:700}
+.pipeline-details{margin-top:10px}
+.pipeline-details summary{cursor:pointer;font:700 13px var(--font-sans);color:#245c55;padding:8px 0;min-height:44px;display:flex;align-items:center}
+.pipeline-details summary:focus-visible{outline:3px solid #934533;outline-offset:3px}

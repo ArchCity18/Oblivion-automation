@@ -39,14 +39,17 @@ export function Logo() { return <a href="#top" className="brand brand-image" ari
 const heroStories = [
   {
     message: 'Hi, do you open on Saturdays? My tooth has been hurting since yesterday.',
+    ack: 'Hello, thanks for messaging. We’ve received your message and open at 8am. If the pain gets severe tonight, please call the clinic number or go to the nearest emergency unit. We’ll reply properly in the morning.',
     reply: 'Hello, thanks for messaging. Yes, we are open on Saturdays. Sorry your tooth is hurting — I have passed this to the team to confirm the earliest time we can see you.',
   },
   {
     message: 'Hello, can you deliver to East Legon today? How much is the fee?',
+    ack: 'Hello, thanks for messaging. We’ve received your request and open at 8am — we’ll confirm the fee and time first thing in the morning.',
     reply: 'Hello, thanks for messaging. Yes, we can deliver to East Legon today. The team will confirm the delivery fee and time before anything is dispatched.',
   },
   {
     message: 'Good evening, is the 2-bedroom at Osu still available for viewing?',
+    ack: 'Good evening, thanks for messaging. We’ve received your enquiry and open at 8am — an agent will confirm availability in the morning.',
     reply: 'Good evening, thanks for asking. The team will confirm whether the Osu 2-bedroom is still available and arrange a viewing time with you.',
   },
 ]
@@ -75,8 +78,8 @@ export function WorkflowCanvas() {
   const nodes = [
     { icon: '✉', label: 'Enquiry arrives', sub: 'WhatsApp · 9:04pm', detail: 'A customer messages the way they already do. Nothing changes for them.' },
     { icon: '✓', label: 'Check approved info', sub: 'Hours · services · rules', detail: 'Prices, hours and policies come only from information you approved. No approved fact, no invented answer.' },
-    { icon: '✳', label: 'Classify & draft', sub: 'Intent + urgency', agent: true, detail: 'The message is sorted by intent and urgency, and a reply is drafted in your voice — urgent or unclear goes straight to a person.' },
-    { icon: '✋', label: 'Ask for approval', sub: 'Owner decides', human: true, detail: 'Your team reads the draft and approves, edits, or takes over. Nothing goes out until your team says yes.' },
+    { icon: '✳', label: 'Sort & draft', sub: 'Urgent or routine', agent: true, detail: 'The message is sorted by what the customer needs and how urgent it is, and a reply is drafted in your voice — urgent or unclear goes straight to a person.' },
+    { icon: '✋', label: 'Ask for approval', sub: 'Owner decides', human: true, detail: 'After hours, only your pre-approved note has sent. The real reply waits as a draft — your team approves, edits, or takes over in the morning.' },
   ]
   useEffect(() => { setMounted(true) }, [])
   useEffect(() => {
@@ -186,8 +189,8 @@ export function WorkflowCanvas() {
         <p className="story-caption">A customer types the way they already do. Nothing changes for them.</p>
       </div>
     </section>
-    <section className={panelClass(1)} aria-hidden={panelHidden(1)} aria-label="Phase 2: the workflow checks, classifies, drafts and asks for approval">
-      <div className="canvas-flow" aria-label="Example workflow: enquiry arrives, approved information is checked, the message is classified and a reply drafted, then the owner approves before anything is sent.">
+    <section className={panelClass(1)} aria-hidden={panelHidden(1)} aria-label="Phase 2: the workflow checks your approved information, sorts the message, drafts a reply and asks for approval">
+      <div className="canvas-flow" aria-label="Example workflow: enquiry arrives, approved information is checked, the message is sorted and a reply drafted, then the owner approves the real reply before it is sent. After hours, only a note the owner approved in advance sends on its own.">
         {nodes.map((n, i) => <div className="canvas-step" key={n.label} style={{ animationDelay: `${0.15 + i * 0.14}s` }}>
           {i > 0 && <span className={`canvas-link${activeStep >= i ? ' is-live' : ''}`} aria-hidden="true" style={{ animationDelay: `${0.05 + i * 0.14}s` }} />}
           <button type="button" tabIndex={panelHidden(1) ? -1 : 0} aria-pressed={selected === i} aria-label={`${n.label} — show explanation`} onClick={() => setSelected(i)} className={`canvas-node${n.human ? ' node-approval' : ''}${n.agent ? ' node-agent' : ''}${activeStep === i ? ' is-active' : ''}${activeStep > i ? ' is-done' : ''}${selected === i ? ' is-selected' : ''}`}>
@@ -197,9 +200,9 @@ export function WorkflowCanvas() {
             <span className="canvas-check" aria-hidden="true">✓</span>
           </button>
           {n.agent && <div className="canvas-subnodes" aria-hidden="true">
-            <span><i>Approved facts</i><em>GROUNDING</em></span>
-            <span><i>Calendar</i><em>TOOL</em></span>
-            <span><i>Lead log</i><em>TOOL</em></span>
+            <span><i>Approved facts</i><em>YOUR INFO</em></span>
+            <span><i>Calendar</i><em>CHECKED</em></span>
+            <span><i>Lead log</i><em>SAVED</em></span>
           </div>}
         </div>)}
         <div className="canvas-step canvas-expand-step" style={{ animationDelay: '0.85s' }}>
@@ -209,20 +212,21 @@ export function WorkflowCanvas() {
         </div>
       </div>
       {expanded && <div className="canvas-branches" id="canvas-branches" role="status">
-        <div className="branch branch-yes" style={{ animationDelay: '0.15s' }}><b>Approved</b><span>Reply sent → lead logged → follow-up set</span></div>
+        <div className="branch branch-yes" style={{ animationDelay: '0.15s' }}><b>Approved in the morning</b><span>Reply sent → lead logged → follow-up set</span></div>
         <div className="branch branch-no" style={{ animationDelay: '0.3s' }}><b>Not yet</b><span>Draft held → owner reminded → nothing reaches the customer</span></div>
       </div>}
       <div className="workspace-detail" role="status"><b>{nodes[selected].label}</b><span>{nodes[selected].detail}</span></div>
     </section>
-    <section className={panelClass(2)} aria-hidden={panelHidden(2)} aria-label="Phase 3: the drafted reply is approved by the owner, then sent">
+    <section className={panelClass(2)} aria-hidden={panelHidden(2)} aria-label="Phase 3: a pre-approved after-hours note sends at once, then the drafted reply is approved by the owner in the morning and sent">
       <div className="story-chat">
-        <div className="story-chat-head"><span className="story-chat-avatar" aria-hidden="true">✉</span><span><b>Customer chat</b><small>Draft first. A person approves before anything sends.</small></span></div>
-        <div className="story-bubble story-bubble-customer"><span className="story-bubble-tag">Customer</span><p>{current.message}</p></div>
+        <div className="story-chat-head"><span className="story-chat-avatar" aria-hidden="true">✉</span><span><b>Customer chat</b><small>Your pre-approved note sends at once. The real reply waits for morning approval.</small></span></div>
+        <div className="story-bubble story-bubble-customer"><span className="story-bubble-tag">Customer · 9:04pm</span><p>{current.message}</p></div>
+        {(!animated || chatStep >= 1) && <div className="story-bubble story-bubble-ack"><span className="story-bubble-tag">Sent at once · words you approved in advance</span><p>{current.ack}</p></div>}
         {chatStep === 0 && animated
           ? <div className="story-bubble story-bubble-draft story-typing" aria-hidden="true"><span className="typing-bubble"><i /><i /><i /></span><span>Drafting from approved information…</span></div>
           : <div className="story-bubble story-bubble-draft"><span className="story-bubble-tag">Draft reply</span><p>{current.reply}</p>
               <span className={`story-approval${chatStep >= 2 ? ' is-approved' : ''}${chatStep >= 3 ? ' is-sent' : ''}`}>
-                {chatStep >= 3 ? '✓ Approved by owner · Sent' : chatStep >= 2 ? '✓ Approved by owner' : 'Waiting for owner approval'}
+                {chatStep >= 3 ? '✓ Approved this morning · Sent' : chatStep >= 2 ? '✓ Approved by owner this morning' : 'Draft ready · waiting for morning approval'}
               </span>
             </div>}
       </div>
@@ -299,7 +303,7 @@ export function IndustryWorkflows() {
     tabRefs.current[next]?.focus()
   }
   return <section ref={sectionRef} className="workflows section" id="workflows"><div className="container">
-    <div className="section-heading centered"><span className="kicker">SEE YOUR WORKFLOW</span><h2>Built for the way<br />your customers already message you.</h2><p>Pick your business. This is the exact path every enquiry takes — classified, drafted from information you approve, and sent only when your team says yes.</p></div>
+    <div className="section-heading centered"><span className="kicker">SEE YOUR WORKFLOW</span><h2>Built for the way<br />your customers already message you.</h2><p>Pick your business. This is the path every enquiry takes — sorted, drafted from information you approve, and checked by your team before the real reply sends.</p></div>
     <div className="workflow-tabs" role="tablist" aria-label="Industry workflows">{industryWorkflows.map((w, i) => <button key={w.id} ref={el => { tabRefs.current[i] = el }} id={`workflow-tab-${w.id}`} type="button" role="tab" aria-selected={i === active} aria-controls={`workflow-panel-${w.id}`} tabIndex={i === active ? 0 : -1} className={i === active ? 'active' : ''} onClick={() => { setActive(i); setPaused(true) }} onKeyDown={event => onTabKeyDown(event, i)}>{w.tab}</button>)}<button type="button" className={`workflow-pause${paused ? ' is-paused' : ''}${hoverPaused && !paused ? ' is-hover-paused' : ''}`} aria-pressed={paused} onClick={() => setPaused(v => !v)}><span className="pause-icon" aria-hidden="true"><i /><i /></span><span className="pause-label">{paused ? 'Resume rotation' : hoverPaused ? 'Rotation held' : 'Pause rotation'}</span>{!paused && <span className="pause-live-dot" aria-hidden="true" />}{!paused && !reducedMotion && <span className="pause-progress" key={active} aria-hidden="true" />}</button></div>
     <div className="workflow-panel" key={wf.id} id={`workflow-panel-${wf.id}`} role="tabpanel" aria-labelledby={`workflow-tab-${wf.id}`} onMouseEnter={() => setHoverPaused(true)} onMouseLeave={() => setHoverPaused(false)} onFocus={() => setHoverPaused(true)} onBlur={() => setHoverPaused(false)}>
       <h3>{wf.title}</h3>
@@ -318,7 +322,7 @@ export function TrustSection() {
     <div className="trust-copy">
       <span className="kicker">SEE + UNDERSTAND + TRUST</span>
       <h2>See every decision.<br />Approve every reply.</h2>
-      <p className="trust-lead">Every enquiry is classified, drafted from information you approve, and held for a person when it matters.</p>
+      <p className="trust-lead">Every enquiry is sorted, drafted from information you approve, and held for a person when it matters.</p>
       <div className="trust-accordions">{trustPoints.map((t, i) => <div key={t.title} className={`trust-item${i === active ? ' active' : ''}`}><button type="button" id={`trust-button-${i}`} aria-expanded={i === active} aria-controls={`trust-panel-${i}`} onClick={() => setActive(i === active ? -1 : i)}>{t.title}<span aria-hidden="true">{i === active ? '−' : '+'}</span></button><div className={`trust-panel${i === active ? ' is-open' : ''}`}><div className="trust-panel-inner"><p id={`trust-panel-${i}`} role="region" aria-labelledby={`trust-button-${i}`} aria-hidden={i !== active}>{t.body}</p></div></div></div>)}</div>
     </div>
     <div className="trust-canvas" aria-label="Example workflow run showing checks and human approval">
@@ -326,7 +330,7 @@ export function TrustSection() {
       <div className="trust-flow">
         <div className="trust-node trust-step-1"><span aria-hidden="true">✉</span><b>New enquiry</b><small>WhatsApp</small><i className="trust-check" aria-hidden="true">✓</i></div>
         <span className="trust-link" aria-hidden="true" />
-        <div className="trust-node trust-node-wide trust-step-2"><span aria-hidden="true">✳</span><b>Classify &amp; draft</b><small>Approved facts only</small><i className="trust-check" aria-hidden="true">✓</i></div>
+        <div className="trust-node trust-node-wide trust-step-2"><span aria-hidden="true">✳</span><b>Sort &amp; draft</b><small>Approved facts only</small><i className="trust-check" aria-hidden="true">✓</i></div>
         <span className="trust-link" aria-hidden="true" />
         <div className="trust-node trust-node-final trust-step-3"><span aria-hidden="true">✋</span><b>Ask the owner</b><small>Approve · edit · take over</small><i className="trust-check" aria-hidden="true">✓</i></div>
       </div>

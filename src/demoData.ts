@@ -24,4 +24,4 @@ export const businesses: Record<Industry, { name: string; icon: string; chatName
     { prompt: 'I’d like to speak with someone about a custom request.', reply: 'Of course. I’ll pass this to an agent so they can discuss the details with you. What would you like me to include?', intent: 'custom_request', value: 'Not provided', next: 'Human follow-up requested', handling: 'human', extracted: { request: 'Custom property enquiry', human_follow_up: 'Requested' } },
   ] },
 }
-export const workflowSteps = ['Incoming enquiry', 'Intent identified', 'Key details extracted', 'Approved information checked', 'Draft reply prepared', 'Human handoff decision', 'Lead summary ready']
+export const workflowSteps = ['Message arrives', 'What they need', 'Key details noted', 'Checked against your approved information', 'Draft reply written', 'Person needed, or ready to approve?', 'Summary for your team']
