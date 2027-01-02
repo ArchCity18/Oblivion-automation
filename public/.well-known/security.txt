@@ -1,0 +1,6 @@
+Contact: mailto:obilivionautomation@gmail.com
+Contact: https://oblivion-automation.vercel.app/
+Expires: 2028-01-02T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://oblivion-automation.vercel.app/.well-known/security.txt
+Policy: https://oblivion-automation.vercel.app/privacy
