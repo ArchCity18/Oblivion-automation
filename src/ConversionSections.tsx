@@ -1,5 +1,6 @@
 import type { Ref } from 'react'
-import { Reveal } from './components'
+import { CopyButton, Icon, Reveal } from './components'
+import { useEffect, useRef, useState } from 'react'
 import { contactEmail, contactWhatsAppDisplay, faqItems, founder, pricingPlans, proof } from './siteContent'
 import { whatsappHref } from './whatsapp'
 
@@ -31,7 +32,8 @@ export function PricingSection({ openAudit }: { openAudit: (message: string, sou
       <div className="scope-price">{plan.priceLine}</div><p className="price-note">{plan.priceNote}</p>
       <ul className="price-includes">{plan.includes.map((item: string) => <li key={item}>{item}</li>)}</ul>
       <ul className="price-limits" aria-label={`${plan.title} limits`}>{plan.limits.map((item: string) => <li key={item}>{item}</li>)}</ul>
-      <button type="button" className={`button ${plan.featuredReason ? 'button-primary' : 'button-quiet'} full`} onClick={() => openAudit(plan.id === 'starter' ? `Hi Oblivion Automation, I’d like a quote for the Founding pilot (${plan.priceLine}). Is a founding place still available?` : `Hi Oblivion Automation, I’d like a quote for ${plan.title} (${plan.priceLine}).`, 'pricing')}>Book your free workflow audit <span aria-hidden="true">↗</span></button>
+      <details className="cap-hint"><summary>What do these limits mean?</summary><p>They are the guardrails that keep the price honest: the enquiry limit is how many customer conversations the workflow handles each month, support hours are when you can reach us on WhatsApp, and tuning hours are the time we spend adjusting replies with your team. If you outgrow a limit, we agree the change in writing first — no surprise bill.</p></details>
+      <button type="button" data-cta className={`button ${plan.featuredReason ? 'button-primary' : 'button-quiet'} full`} onClick={() => openAudit(plan.id === 'starter' ? `Hi Oblivion Automation, I’d like a quote for the Founding pilot (${plan.priceLine}). Is a founding place still available?` : `Hi Oblivion Automation, I’d like a quote for ${plan.title} (${plan.priceLine}).`, 'pricing')}>Book your free workflow audit <Icon name="arrow-up-right" size={15} /></button>
     </article>)}</div>
     <div className="price-factors-once"><strong>What affects the final price</strong><ul><li>Number of workflows</li><li>Channels connected</li><li>Languages required</li><li>Support level</li></ul></div>
     <p className="pricing-note">Prices in Ghana cedis. 50% to start, 50% on handover. Meta WhatsApp and AI usage fees are separate and itemised in your written quote after a free audit — the quote fixes the final figure before work begins. For guidance, Meta includes the first 1,000 service replies per business number each month free, then charges about $0.004 per reply to Ghana numbers; your quote shows the expected figure for your volume.</p>
@@ -41,16 +43,25 @@ export function PricingSection({ openAudit }: { openAudit: (message: string, sou
 
 
 export function NextStepsSection() {
+  const ref = useRef<HTMLElement | null>(null)
+  const [filled, setFilled] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !('IntersectionObserver' in window)) { setFilled(true); return }
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setFilled(true); observer.disconnect() } }, { threshold: 0.35 })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
   const steps = [
     { n: '01', title: 'A 15-minute WhatsApp chat', body: 'Tell us where enquiries pile up. No obligation, no tech knowledge needed.' },
     { n: '02', title: 'A free audit and a fixed written quote', body: 'One workflow, price in writing before work begins: 50% to start, 50% on handover, Meta/AI fees itemised. Nothing starts until you agree.' },
     { n: '03', title: 'A pilot with your team in control', body: 'Your after-hours note approved word for word, replies drafted from information you approve, urgent cases to a person. We expand only after it proves itself.' },
   ]
-  return <section className="next-steps section" id="next-steps" aria-labelledby="next-steps-title"><div className="container"><div className="section-heading centered"><span className="kicker">WHAT HAPPENS NEXT</span><h2 id="next-steps-title">Saying yes commits you to a conversation, not a contract.</h2></div><ol className="next-steps-grid">{steps.map(step => <li key={step.n}><span className="next-step-no">{step.n}</span><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol></div></section>
+  return <section ref={ref} className="next-steps section" id="next-steps" aria-labelledby="next-steps-title"><div className="container"><div className="section-heading centered"><span className="kicker">WHAT HAPPENS NEXT</span><h2 id="next-steps-title">Saying yes commits you to a conversation, not a contract.</h2></div><ol className={`next-steps-grid${filled ? ' is-filled' : ''}`}>{steps.map(step => <li key={step.n}><span className="next-step-no">{step.n}</span><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol></div></section>
 }
 
 export function ContactSection({ intakeRef }: ContactProps) {
-  return <Reveal as="section" className="intake-section section" id="contact"><div className="container contact-faq"><div><span className="kicker">ACT 4 · BEFORE YOU DECIDE</span><h2>Good to know.</h2><p className="contact-lead">Straight answers, then one clear next step. Prefer email? <a href={`mailto:${contactEmail}`}>{contactEmail}</a> · WhatsApp {contactWhatsAppDisplay}</p></div><div className="faq-list">
+  return <Reveal as="section" className="intake-section section" id="contact"><div className="container contact-faq"><div><span className="kicker">ACT 4 · BEFORE YOU DECIDE</span><h2>Good to know.</h2><p className="contact-lead">Straight answers, then one clear next step. Prefer email? <a href={`mailto:${contactEmail}`}>{contactEmail}</a> <CopyButton value={contactEmail} label="Email address" /> · WhatsApp {contactWhatsAppDisplay} <CopyButton value={contactWhatsAppDisplay} label="WhatsApp number" /></p></div><div className="faq-list">
     {faqItems.filter(item => item.confirmed && item.answer.trim()).map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}
   </div></div><div ref={intakeRef} /></Reveal>
 }
